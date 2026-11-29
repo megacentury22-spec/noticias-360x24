@@ -21,7 +21,7 @@ Las plantas se comunican por un ascensor panorámico de vidrio con una antena St
 | Planta baja | Soporte          | Sofía    | Atención al cliente EN/ES y chat     |
 | Planta baja | Técnico          | Iris     | Técnica de cámaras y grabadores      |
 | Planta baja | Técnico          | Tomás    | Técnico de Starlink y Wi‑Fi mesh     |
-| Planta baja | Técnico          | Leila    | Ventas y evaluaciones en sitio       |
+| Planta baja | Técnico          | Virginia | Ventas y evaluaciones en sitio       |
 
 Además: Sala de juntas (planta 1), Cafetería y Sala de equipos (planta baja).
 

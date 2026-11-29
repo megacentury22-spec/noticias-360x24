@@ -187,7 +187,7 @@ const AGENTS = [
   {id:'sofia',   name:'Sofía',   role:'Atención al cliente EN/ES y chat',             f:0, x:2.5,  y:4.7, color:'#22c55e'},
   {id:'iris',    name:'Iris',    role:'Técnica de cámaras y grabadores',        f:0, x:1.6,  y:1.7, color:'#ec4899'},
   {id:'tomas',   name:'Tomás',   role:'Técnico de Starlink y Wi‑Fi mesh',          f:0, x:3.8,  y:1.7, color:'#64748b'},
-  {id:'leila',   name:'Leila',   role:'Ventas y evaluaciones en sitio',           f:0, x:5.9,  y:1.7, color:'#a16207'},
+  {id:'virginia', name:'Virginia', role:'Ventas y evaluaciones en sitio',          f:0, x:5.9,  y:1.7, color:'#a16207'},
 ];
 AGENTS.forEach(a => { a.status = a.ceo ? 'ceo' : 'idle'; a.bubble = null; a.phase = Math.random()*6; a.room = roomAt(a.f, a.x, a.y).name; });
 const byId = id => AGENTS.find(a => a.id === id);
@@ -207,11 +207,11 @@ const PROPS = [
 // Flujos de trabajo: [de, a, mensaje, segundos de trabajo del receptor]
 const FLOWS = {
   homecams:[
-    ['sofia','leila','Chat en vivo: cliente en Katy quiere cámaras en casa',1],
-    ['leila','lars','Evaluación en sitio: puerta, entrada y patio',3],
+    ['sofia','virginia','Chat en vivo: cliente en Katy quiere cámaras en casa',1],
+    ['virginia','lars','Evaluación en sitio: puerta, entrada y patio',3],
     ['lars','amara','Diseño: kit de 4 cámaras + grabador NVR',2],
-    ['amara','leila','Presupuesto por escrito listo',1],
-    ['leila','nora','Cliente aprobó el presupuesto',0],
+    ['amara','virginia','Presupuesto por escrito listo',1],
+    ['virginia','nora','Cliente aprobó el presupuesto',0],
     ['nora','arturo','Agenda la instalación esta semana',2],
     ['arturo','iris','Instalación el jueves a las 9:00',3],
     ['iris','kenji','Cámaras y NVR conectados a la TV por HDMI',1],
@@ -221,26 +221,26 @@ const FLOWS = {
     ['sofia','nora','Cliente feliz: alertas llegando a su teléfono',0],
   ],
   starlink:[
-    ['sofia','leila','Rancho en Fulshear sin internet estable',1],
-    ['leila','tomas','Evalúa techo, poste y cobertura del patio',3],
+    ['sofia','virginia','Rancho en Fulshear sin internet estable',1],
+    ['virginia','tomas','Evalúa techo, poste y cobertura del patio',3],
     ['tomas','amara','Starlink en poste + 3 nodos Wi‑Fi mesh',2],
-    ['amara','leila','Presupuesto escrito con equipo oficial',1],
-    ['leila','arturo','Aprobado: pide el equipo y agenda',2],
+    ['amara','virginia','Presupuesto escrito con equipo oficial',1],
+    ['virginia','arturo','Aprobado: pide el equipo y agenda',2],
     ['arturo','tomas','Equipo Starlink recibido, instalación el lunes',3],
     ['tomas','iris','Cableado oculto listo, prueba de velocidad',2],
     ['iris','nora','220 Mbps en casa y patio',0],
     ['nora','sofia','Confirma con el cliente y cierra el servicio',0],
   ],
   business:[
-    ['leila','nora','Almacén en Houston: muelles, mostrador y stock',1],
+    ['virginia','nora','Almacén en Houston: muelles, mostrador y stock',1],
     ['nora','lars','Diseña sistema de 8 cámaras + PTZ',3],
     ['lars','tomas','¿La red aguanta 9 cámaras PoE?',2],
     ['tomas','lars','Sí, con un switch PoE de 16 puertos',0],
     ['lars','amara','Kit de 8 + Reolink Omvi PTZ con zoom óptico',2],
     ['amara','nora','Presupuesto escrito para el almacén',1],
     ['nora','alex','Proyecto grande: ¿apruebas el presupuesto?',2],
-    ['alex','leila','Aprobado. Adelante con el cliente',0],
-    ['leila','arturo','Firmado: coordina instalación en 2 días',2],
+    ['alex','virginia','Aprobado. Adelante con el cliente',0],
+    ['virginia','arturo','Firmado: coordina instalación en 2 días',2],
     ['arturo','iris','Equipo técnico asignado',3],
     ['iris','kenji','Grabación 24/7 funcionando',1],
     ['kenji','nora','App del equipo con alertas de personas y vehículos',0],
@@ -255,14 +255,14 @@ const FLOWS = {
     ['amara','nora','Caso cerrado en 25 minutos',0],
   ],
   web:[
-    ['leila','nora','Un cliente quiere web y casa inteligente',1],
+    ['virginia','nora','Un cliente quiere web y casa inteligente',1],
     ['nora','camille','Diseña la web del negocio',3],
     ['camille','kenji','Diseños listos para programar',3],
     ['nora','lars','Planifica luces, cerraduras y sensores inteligentes',2],
     ['lars','kenji','Integra la casa inteligente con la app',3],
     ['kenji','iris','Web y automatizaciones para probar',2],
     ['iris','arturo','Todo funciona: agenda la entrega',1],
-    ['arturo','leila','Entrega hecha: puedes facturar',0],
+    ['arturo','virginia','Entrega hecha: puedes facturar',0],
   ],
 };
 
