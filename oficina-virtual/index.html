@@ -80,17 +80,17 @@ button:disabled{opacity:.5;cursor:default}
 <body>
 <header>
   <h1>Mega Soft Link</h1>
-  <p>Oficina virtual operada por inteligencia artificial: un edificio moderno de dos plantas con departamentos de vidrio y 10 empleados de inteligencia artificial. Asigna una tarea y observa cómo colaboran entre plantas a través del ascensor.</p>
+  <p>Empresa de informática operada por inteligencia artificial: un edificio moderno de dos plantas con departamentos de vidrio y 10 empleados de IA. Asigna una tarea y observa cómo colaboran entre plantas a través del ascensor.</p>
 </header>
 <main>
   <section class="card" id="stage">
     <canvas id="office" aria-label="Edificio isométrico de dos plantas con departamentos de vidrio"></canvas>
     <div class="toolbar">
       <select id="task" aria-label="Tarea">
-        <option value="breaking">Cubrir noticia de última hora</option>
-        <option value="campaign">Campaña de redes sociales</option>
-        <option value="audience">Informe semanal de audiencia</option>
-        <option value="bug">Error en la web reportado por un lector</option>
+        <option value="incident">Incidencia: servidor de un cliente caído</option>
+        <option value="webapp">Proyecto: tienda online para un cliente</option>
+        <option value="quote">Presupuesto de red y software</option>
+        <option value="security">Auditoría de ciberseguridad</option>
       </select>
       <button class="primary" id="run">Asignar tarea</button>
       <button id="speed">Velocidad ×1</button>
@@ -121,30 +121,30 @@ const readColors = () => { const s = getComputedStyle(document.documentElement);
 // Departamentos de vidrio por planta (x, y, ancho, fondo en la cuadrícula)
 const ROOMS = [
   {f:1, name:'Dirección',      x:0,  y:0, w:4, d:3},
-  {f:1, name:'Ingeniería',     x:4,  y:0, w:6, d:3},
-  {f:1, name:'Análisis',       x:10, y:0, w:4, d:3},
-  {f:1, name:'Redacción',      x:0,  y:3, w:5, d:3},
+  {f:1, name:'Desarrollo',     x:4,  y:0, w:6, d:3},
+  {f:1, name:'Datos',          x:10, y:0, w:4, d:3},
+  {f:1, name:'Proyectos',      x:0,  y:3, w:5, d:3},
   {f:1, name:'Sala de juntas', x:5,  y:3, w:4, d:3},
-  {f:1, name:'Estudio',        x:9,  y:3, w:5, d:3},
-  {f:0, name:'Operaciones',    x:0,  y:0, w:8, d:3},
-  {f:0, name:'Servidores',     x:8,  y:0, w:6, d:3},
-  {f:0, name:'Recepción',      x:0,  y:3, w:5, d:3},
+  {f:1, name:'Diseño',         x:9,  y:3, w:5, d:3},
+  {f:0, name:'Técnico',        x:0,  y:0, w:8, d:3},
+  {f:0, name:'Centro de datos', x:8,  y:0, w:6, d:3},
+  {f:0, name:'Soporte',        x:0,  y:3, w:5, d:3},
   {f:0, name:'Cafetería',      x:5,  y:3, w:9, d:3},
 ];
 const ELEV = {x:-1.5, y:0.6, w:1.1, d:1.1}; // ascensor panorámico de vidrio adosado al edificio
 
 // 10 empleados IA
 const AGENTS = [
-  {id:'nora',    name:'Nora',    role:'Directora · orquestadora',       f:1, x:2,    y:1.7, color:'#8b5cf6'},
-  {id:'lars',    name:'Lars',    role:'Ingeniería · backend',           f:1, x:6,    y:1.7, color:'#2563eb'},
-  {id:'kenji',   name:'Kenji',   role:'Ingeniería · frontend',          f:1, x:7.6,  y:1.7, color:'#0ea5e9'},
-  {id:'amara',   name:'Amara',   role:'Análisis de datos y audiencia',  f:1, x:12,   y:1.7, color:'#14b8a6'},
-  {id:'arturo',  name:'Arturo',  role:'Editor jefe',                    f:1, x:2.5,  y:4.7, color:'#e11d48'},
-  {id:'camille', name:'Camille', role:'Marketing y diseño',             f:1, x:11.5, y:4.7, color:'#f59e0b'},
-  {id:'sofia',   name:'Sofía',   role:'Atención al lector',             f:0, x:2.5,  y:4.7, color:'#22c55e'},
-  {id:'iris',    name:'Iris',    role:'Control de calidad (QA)',        f:0, x:1.6,  y:1.7, color:'#ec4899'},
-  {id:'tomas',   name:'Tomás',   role:'Verificación de datos',          f:0, x:3.8,  y:1.7, color:'#64748b'},
-  {id:'leila',   name:'Leila',   role:'Comercial y alianzas',           f:0, x:5.9,  y:1.7, color:'#a16207'},
+  {id:'nora',    name:'Nora',    role:'Directora general · orquestadora',       f:1, x:2,    y:1.7, color:'#8b5cf6'},
+  {id:'lars',    name:'Lars',    role:'Desarrollo backend y APIs',           f:1, x:6,    y:1.7, color:'#2563eb'},
+  {id:'kenji',   name:'Kenji',   role:'Desarrollo web y apps',          f:1, x:7.6,  y:1.7, color:'#0ea5e9'},
+  {id:'amara',   name:'Amara',   role:'Datos, costes e informes',  f:1, x:12,   y:1.7, color:'#14b8a6'},
+  {id:'arturo',  name:'Arturo',  role:'Jefe de proyectos',                    f:1, x:2.5,  y:4.7, color:'#e11d48'},
+  {id:'camille', name:'Camille', role:'Diseño UX y marketing',             f:1, x:11.5, y:4.7, color:'#f59e0b'},
+  {id:'sofia',   name:'Sofía',   role:'Atención al cliente y soporte',             f:0, x:2.5,  y:4.7, color:'#22c55e'},
+  {id:'iris',    name:'Iris',    role:'Calidad y pruebas (QA)',        f:0, x:1.6,  y:1.7, color:'#ec4899'},
+  {id:'tomas',   name:'Tomás',   role:'Redes y ciberseguridad',          f:0, x:3.8,  y:1.7, color:'#64748b'},
+  {id:'leila',   name:'Leila',   role:'Ventas y presupuestos',           f:0, x:5.9,  y:1.7, color:'#a16207'},
 ];
 AGENTS.forEach(a => { a.status = 'idle'; a.bubble = null; a.phase = Math.random()*6; a.room = roomAt(a.f, a.x, a.y).name; });
 const byId = id => AGENTS.find(a => a.id === id);
@@ -163,52 +163,53 @@ const PROPS = [
 
 // Flujos de trabajo: [de, a, mensaje, segundos de trabajo del receptor]
 const FLOWS = {
-  breaking:[
-    ['sofia','nora','Alerta de un lector: incendio en el puerto',1],
-    ['nora','tomas','Confirma fuentes antes de publicar',2],
-    ['tomas','nora','Dos fuentes oficiales lo confirman',0],
-    ['nora','arturo','Redacta la nota breve, 300 palabras',3],
-    ['nora','amara','¿Qué tendencia hay en búsquedas?',2],
-    ['amara','arturo','Pico de búsquedas: usa "puerto" en el titular',1],
-    ['arturo','kenji','Nota lista: publícala en portada',2],
-    ['arturo','camille','Necesito tarjeta para redes',2],
-    ['camille','kenji','Tarjeta y miniatura listas',1],
-    ['kenji','iris','Revisa la portada en móvil',1],
-    ['iris','nora','Portada validada en 6 dispositivos',0],
-    ['nora','sofia','Avisa al lector: ya está publicada',0],
+  incident:[
+    ['sofia','nora','Cliente urgente: su servidor no responde',1],
+    ['nora','tomas','Diagnostica la red y el servidor del cliente',3],
+    ['tomas','nora','Disco lleno y un ataque de fuerza bruta bloqueado',0],
+    ['nora','lars','Libera espacio y rota los registros',3],
+    ['lars','tomas','Servicio levantado, ¿refuerzas el firewall?',2],
+    ['tomas','iris','Firewall actualizado: verifica el servicio',2],
+    ['iris','nora','Todo operativo, tiempo de caída: 18 min',0],
+    ['nora','amara','Informe de la incidencia para el cliente',2],
+    ['amara','sofia','Informe listo para enviar',0],
+    ['sofia','nora','Cliente informado y conforme',0],
   ],
-  campaign:[
-    ['nora','camille','Campaña para el especial de elecciones',2],
-    ['camille','amara','¿A qué público y a qué hora apuntamos?',2],
-    ['amara','camille','25-40 años, 19:00-22:00, Instagram',1],
-    ['camille','arturo','Necesito 5 textos cortos',3],
-    ['arturo','camille','Textos aprobados',2],
-    ['camille','leila','Propuesta para patrocinador',2],
-    ['leila','nora','Patrocinador confirmado',0],
-    ['camille','kenji','Landing del especial',3],
-    ['kenji','nora','Campaña programada',0],
+  webapp:[
+    ['leila','nora','Contrato firmado: tienda online para un cliente',1],
+    ['nora','arturo','Planifica el proyecto: 6 semanas',3],
+    ['arturo','camille','Diseña la interfaz y la identidad',3],
+    ['camille','kenji','Diseños aprobados, a maquetar',3],
+    ['arturo','lars','API de pagos, catálogo y pedidos',3],
+    ['lars','kenji','API publicada en el entorno de pruebas',2],
+    ['kenji','iris','Tienda lista para pruebas',3],
+    ['iris','arturo','Pruebas superadas: 0 errores críticos',1],
+    ['arturo','tomas','Despliega en producción con SSL',2],
+    ['tomas','leila','Tienda en línea: puedes facturar',0],
   ],
-  audience:[
-    ['nora','amara','Informe semanal de audiencia',3],
-    ['amara','lars','Necesito la exportación de eventos',2],
-    ['lars','amara','Datos en el almacén, 1,2 M de filas',3],
-    ['amara','tomas','Valida las cifras clave',1],
-    ['tomas','amara','Cifras cuadradas',0],
-    ['amara','camille','Gráficos para el informe',2],
-    ['camille','amara','Gráficos listos',1],
-    ['amara','leila','Datos para anunciantes',1],
-    ['amara','nora','Informe entregado: +12 % lectores',0],
+  quote:[
+    ['sofia','leila','Una empresa pide presupuesto de red y software',1],
+    ['leila','arturo','¿Cuántas horas estimas?',2],
+    ['arturo','lars','Estima el desarrollo a medida',2],
+    ['arturo','tomas','Estima red, cableado y equipos',2],
+    ['lars','arturo','120 horas de desarrollo',0],
+    ['tomas','arturo','24 puntos de red y 2 servidores',0],
+    ['arturo','amara','Calcula costes y margen',2],
+    ['amara','leila','Total: 14.800 €, margen del 32 %',1],
+    ['leila','nora','¿Apruebas el presupuesto?',1],
+    ['nora','leila','Aprobado, envíalo',0],
+    ['leila','sofia','Presupuesto enviado al cliente',0],
   ],
-  bug:[
-    ['sofia','nora','Un lector no puede abrir artículos en móvil',1],
-    ['nora','kenji','Investiga el fallo en móvil',2],
-    ['kenji','lars','¿Ha cambiado la API de artículos?',2],
-    ['lars','kenji','Sí: campo renombrado en el despliegue',2],
-    ['kenji','iris','Corrección lista, ¿pruebas?',3],
-    ['iris','lars','Regresión superada: despliega',2],
-    ['lars','nora','Corrección desplegada',0],
-    ['nora','sofia','Responde al lector con disculpas',1],
-    ['sofia','nora','Lector contactado y satisfecho',0],
+  security:[
+    ['nora','tomas','Auditoría de ciberseguridad para un cliente',3],
+    ['tomas','lars','Revisa vulnerabilidades del código',3],
+    ['lars','tomas','2 dependencias desactualizadas',0],
+    ['tomas','iris','Prueba de intrusión controlada',3],
+    ['iris','tomas','Contraseñas débiles en 3 cuentas',0],
+    ['tomas','amara','Prepara el informe de riesgos',2],
+    ['amara','camille','Dale formato de presentación',2],
+    ['camille','nora','Informe de auditoría listo',0],
+    ['nora','leila','Ofrece el plan de mantenimiento',0],
   ],
 };
 
