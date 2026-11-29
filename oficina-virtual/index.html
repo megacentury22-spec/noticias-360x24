@@ -75,6 +75,23 @@ button:disabled{opacity:.5;cursor:default}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:10px 6px}
 .stats b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
 .stats span{font-size:11px;color:var(--muted)}
+.ask{padding:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.ask label{font-weight:600;font-size:14px}
+.ask textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:76px;resize:vertical;width:100%}
+.ask .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pill.on{color:var(--ok);border-color:var(--ok)}
+#answer{border-top:1px solid var(--line);padding:4px 16px 16px;display:none}
+#answer.show{display:block}
+#answer h2{font-size:16px;margin:16px 0 6px}
+#answer h3{font-size:14px;margin:12px 0 4px}
+#answer p,#answer li{max-width:75ch}
+#answer ul,#answer ol{padding-left:20px}
+#answer code{background:var(--bg);padding:1px 5px;border-radius:4px}
+#answer table{border-collapse:collapse;display:block;overflow-x:auto}
+#answer td,#answer th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+#answer .meta{font-size:12px;color:var(--muted);margin-top:12px}
+#answer .err{color:#d92d20}
 </style>
 </head>
 <body>
@@ -96,6 +113,16 @@ button:disabled{opacity:.5;cursor:default}
       <button class="primary" id="run">Asignar tarea</button>
       <button id="speed">Velocidad ×1</button>
     </div>
+    <form class="ask" id="askForm">
+      <label for="ask">Pregúntale al equipo o encárgale una tarea</label>
+      <textarea id="ask" maxlength="4000" placeholder="Ej.: Tengo una tienda en Katy con almacén y quiero ver mostrador, muelles y estacionamiento desde el teléfono. ¿Qué me recomiendan y cómo sería el proceso?"></textarea>
+      <div class="row">
+        <button class="primary" id="askBtn" type="submit">Enviar al equipo</button>
+        <button id="newChat" type="button">Nueva conversación</button>
+        <span class="pill" id="mode">Comprobando agentes…</span>
+      </div>
+    </form>
+    <div id="answer" aria-live="polite"></div>
   </section>
   <aside class="side">
     <div class="card">
@@ -301,6 +328,7 @@ function drawAgent(a){
   ctx.fillStyle = C['label-bg']; roundRect(x - w/2, y + 6, w, 16, 8); ctx.fill();
   ctx.fillStyle = C.label; ctx.fillText(a.name, x, y + 18);
   if (a.bubble && a.bubble.until > t) bubbles.push([x, y - 52 + bob, a.bubble.text]);
+  else if (a.status === 'working') bubbles.push([x, y - 52 + bob, 'Trabajando…']);
 }
 function drawProp(p){
   const z = fz(p.f);
@@ -465,6 +493,97 @@ async function runFlow(key){
   running = false; document.getElementById('run').disabled = false;
 }
 
+// ---------- Agentes reales (servidor con Claude) ----------
+const USER = {id:'usuario', name:'Tú', f:0, x:2.5, y:6.4, color:'#64748b'};
+const who = id => id === 'usuario' ? USER : byId(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+function inline(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>'); }
+function md(src){
+  const out = []; let list = null, para = [], table = null;
+  const flush = () => { if (para.length){ out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
+    if (list){ out.push(`<${list.t}>${list.items.map(i => `<li>${inline(i)}</li>`).join('')}</${list.t}>`); list = null; }
+    if (table){ out.push('<table>' + table.map((r, i) => '<tr>' + r.map(c => i ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join('') + '</tr>').join('') + '</table>'); table = null; } };
+  for (const raw of String(src).split('\n')){
+    const l = raw.trim(); let m;
+    if (!l){ flush(); continue; }
+    if (/^\|.*\|$/.test(l)){ if (/^\|[\s:|-]+\|$/.test(l)) continue; if (!table){ flush(); table = []; } table.push(l.slice(1, -1).split('|').map(c => c.trim())); continue; }
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))){ flush(); out.push(m[1].length <= 2 ? `<h2>${inline(m[2])}</h2>` : `<h3>${inline(m[2])}</h3>`); continue; }
+    if ((m = l.match(/^[-*•]\s+(.*)/)) || (m = l.match(/^\d+[.)]\s+(.*)/))){
+      const t = /^\d/.test(l) ? 'ol' : 'ul'; if (para.length || table || (list && list.t !== t)) flush();
+      if (!list) list = {t, items: []}; list.items.push(m[1]); continue; }
+    if (list || table) flush(); para.push(l);
+  }
+  flush(); return out.join('');
+}
+let live = false, sesion = 'web';
+try { sesion = localStorage.getItem('msl-sesion') || (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('msl-sesion', sesion); } catch {}
+const modeEl = document.getElementById('mode'), answerEl = document.getElementById('answer');
+async function checkLive(){
+  if (!location.protocol.startsWith('http')) return setMode(false);
+  try { const r = await fetch('/api/estado'); const j = await r.json(); setMode(j.ia, j.modelo); } catch { setMode(false); }
+}
+function setMode(on, modelo){
+  live = !!on; modeEl.className = 'pill' + (live ? ' on' : '');
+  modeEl.textContent = live ? `Agentes reales conectados · ${modelo}` : 'Modo demostración (sin servidor de IA)';
+}
+function showAnswer(html){ answerEl.innerHTML = html; answerEl.classList.add('show'); }
+function busy(on){ running = on; for (const id of ['run','askBtn']) document.getElementById(id).disabled = on; }
+const LIVE_STATUS = {trabajando:'working', disponible:'idle'};
+function askTeam(q){
+  if (!live){
+    showAnswer(`<h2>Agentes reales no conectados</h2><p>Para que el equipo responda de verdad, inicia el servidor con tu clave de Anthropic:</p>
+      <p><code>cd servidor && npm install && ANTHROPIC_API_KEY=tu_clave npm start</code></p><p>Después abre <code>http://localhost:3000</code>. Mientras tanto puedes ver una demostración con «Asignar tarea».</p>`);
+    return;
+  }
+  busy(true);
+  showAnswer('<p class="meta">El equipo está trabajando en tu petición…</p>');
+  log(`Nueva petición: ${esc(cut(q, 120))}`, true);
+  const url = `/api/tarea?q=${encodeURIComponent(q)}&sesion=${encodeURIComponent(sesion)}`;
+  const terminar = () => { busy(false); AGENTS.forEach(a => a.status = 'idle'); renderRoster(); };
+  const manejar = e => {
+    if (e.tipo === 'mensaje'){
+      const from = who(e.de), to = who(e.para); if (!from || !to) return;
+      send(from, to, cut(e.texto, 60));
+      log(`<b>${esc(from.name)}</b> → <b>${esc(to.name)}</b>${e.interno ? ' <i>(consulta)</i>' : ''}: ${esc(cut(e.texto, 280))}`);
+    } else if (e.tipo === 'estado'){
+      const a = byId(e.agente); if (a) setStatus(a, LIVE_STATUS[e.estado] || 'idle');
+    } else if (e.tipo === 'final'){
+      doneCount++; updateStats();
+      showAnswer(md(e.texto) + `<p class="meta">${e.uso.llamadas} llamadas al modelo · ${e.uso.entrada.toLocaleString('es')} tokens de entrada · ${e.uso.salida.toLocaleString('es')} de salida</p>`);
+      log('Respuesta entregada', true);
+    } else if (e.tipo === 'error'){
+      showAnswer(`<p class="err">${esc(e.texto)}</p>`); log(`Error: ${esc(e.texto)}`, true);
+    }
+  };
+  (async () => {
+    try {
+      const r = await fetch(url);
+      if (!r.ok){ let m = `Error ${r.status}`; try { m = (await r.json()).error || m; } catch {} showAnswer(`<p class="err">${esc(m)}</p>`); return; }
+      const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+      for (;;){
+        const {value, done} = await reader.read(); if (done) break;
+        buf += dec.decode(value, {stream: true});
+        let i; while ((i = buf.indexOf('\n\n')) >= 0){
+          const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+          for (const line of chunk.split('\n')) if (line.startsWith('data: ')) manejar(JSON.parse(line.slice(6)));
+        }
+      }
+    } catch (err) {
+      showAnswer('<p class="err">Se perdió la conexión con el servidor de agentes. Inténtalo de nuevo.</p>');
+    } finally { terminar(); }
+  })();
+}
+document.getElementById('askForm').onsubmit = ev => {
+  ev.preventDefault(); const q = document.getElementById('ask').value.trim();
+  if (q && !running) askTeam(q);
+};
+document.getElementById('newChat').onclick = () => {
+  if (live) fetch(`/api/historial/borrar?sesion=${encodeURIComponent(sesion)}`).catch(() => {});
+  document.getElementById('ask').value = ''; answerEl.classList.remove('show'); answerEl.innerHTML = '';
+  log('Nueva conversación', true);
+};
+
 // ---------- Interfaz ----------
 const logEl = document.getElementById('log');
 function log(html, sys){
@@ -494,6 +613,7 @@ window.addEventListener('resize', resize);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColors);
 resize(); renderRoster();
 log('Oficina abierta: 10 empleados IA en 2 plantas', true);
+checkLive();
 requestAnimationFrame(frame);
 })();
 </script>

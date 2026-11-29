@@ -25,4 +25,31 @@ Además: Sala de juntas (planta 1), Cafetería y Sala de equipos (planta baja).
 Trabajos de ejemplo: kit de 4 cámaras para una casa, Starlink y Wi‑Fi mesh en un rancho, cámaras 24/7
 para un almacén, soporte de cámaras sin imagen en la app, y web con casa inteligente.
 
-Siguiente fase: sustituir los flujos guionizados por agentes reales (LLM) que decidan a quién delegar.
+## Agentes reales con IA
+
+La carpeta `servidor/` convierte a los 10 empleados en agentes reales que usan Claude (modelo `claude-opus-5-5`):
+
+- **Nora (directora)** analiza cada pregunta o tarea, decide qué especialistas intervienen, les reparte el trabajo
+  (en paralelo cuando las partes son independientes), revisa los resultados y entrega la respuesta final con
+  *Respuesta*, *Reparto del trabajo* y *Próximos pasos*.
+- **Los 9 especialistas** trabajan con su perfil profesional y con la información real de la empresa
+  (servicios, zona, promesa al cliente, pasos de soporte). Pueden consultarse entre sí (hasta 2 consultas cada uno).
+- **Normas comunes:** responden en español o inglés, no inventan precios, fechas ni existencias (todo se presupuesta
+  por escrito tras la evaluación en sitio) y no piden contraseñas.
+- La oficina muestra en vivo quién habla con quién, quién está trabajando y la respuesta final, con el consumo de tokens.
+- Recuerda los últimos 6 intercambios de cada visitante; «Nueva conversación» borra ese historial.
+
+### Puesta en marcha
+
+```bash
+cd servidor
+npm install
+ANTHROPIC_API_KEY=tu_clave npm start
+# abre http://localhost:3000
+```
+
+Variables opcionales: `PORT` (3000), `HOST` (127.0.0.1) y `MODELO` (claude-opus-5-5).
+Sin clave, la oficina funciona en modo demostración con los flujos guionizados. Pruebas: `npm test`.
+
+Cada petición hace varias llamadas al modelo (normalmente entre 4 y 12), así que tiene un coste en la API de Anthropic.
+El servidor escucha solo en `127.0.0.1`: si lo publicas en Internet, añade autenticación y un límite de uso.
