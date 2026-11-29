@@ -4,24 +4,26 @@ Proyecto de noticias 360 x 24.
 
 ## Oficina Virtual IA (experimento)
 
-Prototipo de una redacción operada por 10 agentes de IA especializados, en `oficina-virtual/index.html`
-(archivo único, sin dependencias: ábrelo en el navegador).
+Edificio moderno de **dos plantas** con departamentos de **vidrio** y **10 empleados de IA**,
+en `oficina-virtual/index.html` (archivo único, sin dependencias: ábrelo en el navegador).
+Las plantas se comunican por un ascensor panorámico de vidrio.
 
-| Agente  | Rol                              | Área        |
-|---------|----------------------------------|-------------|
-| Nora    | Directora · orquestadora         | Despacho    |
-| Lars    | Ingeniería · backend             | Ingeniería  |
-| Kenji   | Ingeniería · frontend            | Ingeniería  |
-| Amara   | Análisis de datos y audiencia    | Análisis    |
-| Arturo  | Redacción · editor jefe          | Redacción   |
-| Camille | Estudio · marketing y diseño     | Estudio     |
-| Sofía   | Recepción · atención al lector   | Recepción   |
-| Vacante | Control de calidad (QA)          | Operaciones |
-| Vacante | Verificación de datos            | Operaciones |
-| Vacante | Comercial y alianzas             | Operaciones |
+| Planta      | Departamento   | Empleado | Rol                            |
+|-------------|----------------|----------|--------------------------------|
+| Planta 1    | Dirección      | Nora     | Directora · orquestadora       |
+| Planta 1    | Ingeniería     | Lars     | Backend                        |
+| Planta 1    | Ingeniería     | Kenji    | Frontend                       |
+| Planta 1    | Análisis       | Amara    | Datos y audiencia              |
+| Planta 1    | Redacción      | Arturo   | Editor jefe                    |
+| Planta 1    | Estudio        | Camille  | Marketing y diseño             |
+| Planta baja | Recepción      | Sofía    | Atención al lector             |
+| Planta baja | Operaciones    | Iris     | Control de calidad (QA)        |
+| Planta baja | Operaciones    | Tomás    | Verificación de datos          |
+| Planta baja | Operaciones    | Leila    | Comercial y alianzas           |
+
+Además: Sala de juntas (planta 1), Cafetería y Sala de servidores (planta baja).
 
 Se asigna una tarea (noticia de última hora, campaña, informe de audiencia, error en la web) y se ve
-cómo los agentes se pasan mensajes en el plano isométrico. Los pasos que dependen de un puesto vacante
-se omiten hasta que se "contrata" a ese agente.
+cómo los empleados se pasan mensajes entre escritorios y entre plantas.
 
 Siguiente fase: sustituir los flujos guionizados por agentes reales (LLM) que decidan a quién delegar.
