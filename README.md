@@ -23,7 +23,10 @@ Las plantas se comunican por un ascensor panorámico de vidrio con una antena St
 | Planta baja | Técnico          | Tomás    | Técnico de Starlink y Wi‑Fi mesh     |
 | Planta baja | Técnico          | Virginia | Ventas y evaluaciones en sitio       |
 
-Además: Sala de juntas (planta 1), Cafetería y Sala de equipos (planta baja).
+Además: Sala de juntas (planta 1), Cafetería y Sala de equipos (planta baja) y una **azotea** para despejarse, con
+café al aire libre (barra y sombrillas) y zona deportiva (ping-pong, canasta, esterillas de yoga y futbolín). Cuando no
+tienen trabajo, los empleados suben por el ascensor a tomar un café o jugar un rato, y vuelven a su puesto en cuanto
+llega una tarea.
 
 Trabajos de ejemplo: kit de 4 cámaras para una casa, Starlink y Wi‑Fi mesh en un rancho, cámaras 24/7
 para un almacén, soporte de cámaras sin imagen en la app, y web con casa inteligente.
@@ -42,6 +45,11 @@ La carpeta `servidor/` convierte a los 10 empleados en agentes reales que usan C
 - **Normas comunes:** responden en español o inglés, no inventan precios, fechas ni existencias (todo se presupuesta
   por escrito tras la evaluación en sitio) y no piden contraseñas.
 - La oficina muestra en vivo quién habla con quién, quién está trabajando y la respuesta final, con el consumo de tokens.
+- **Búsqueda de clientes en Fulshear, Katy y Houston:** Virginia (ventas) dirige la prospección por segmentos
+  (urbanizaciones y HOA, comercios, almacenes, ranchos, administradoras, constructoras e inmobiliarias) y Camille
+  propone canales locales. Con el servidor propio ambas usan búsqueda web (centrada en Fulshear, TX) y citan la fuente
+  de cada prospecto; sin búsqueda web no inventan nombres: describen perfiles y dónde encontrarlos. El contacto
+  comercial respeta CAN-SPAM, la TCPA y el registro Do Not Call. Para desactivar la búsqueda: `BUSQUEDA_WEB=no`.
 - Recuerda los últimos 6 intercambios de cada visitante; «Nueva conversación» borra ese historial.
 
 ### Verlos trabajar

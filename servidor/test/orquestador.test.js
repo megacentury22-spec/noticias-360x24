@@ -28,6 +28,9 @@ function clienteSimulado() {
     }
     if (sys.startsWith('Eres Iris')) return r([{ type: 'text', text: 'Sí, PoE' }], 'end_turn');
     if (sys.startsWith('Eres Tomás')) return r([{ type: 'text', text: 'Red OK' }], 'end_turn');
+    if (sys.startsWith('Eres Virginia')) return r([
+      { type: 'server_tool_use', id: 's1', name: 'web_search', input: { query: 'nuevas urbanizaciones Fulshear TX' } },
+      { type: 'text', text: 'Prospectos con fuente' }], 'end_turn');
     if (sys.startsWith('Eres Amara')) return r([{ type: 'text', text: 'Presupuesto [a confirmar]' }], 'end_turn');
     throw new Error('inesperado');
   };
@@ -56,6 +59,28 @@ test('Nora reparte, los especialistas trabajan y se entrega la respuesta', async
     assert.equal(p.fallbacks, 'default');
     assert.ok(!('thinking' in p) && !('tool_choice' in p));
   }
+});
+
+test('Virginia busca clientes con búsqueda web y se avisa a la oficina', async () => {
+  const { cliente, llamadas } = clienteSimulado();
+  // Nora asigna directamente a Virginia
+  const base = cliente.beta.messages.create;
+  let primera = true;
+  cliente.beta.messages.create = async (p) => {
+    if (p.system[0].text.startsWith('Eres Nora')) {
+      if (primera) { primera = false; return { content: [{ type: 'tool_use', id: 'v1', name: 'asignar_tarea', input: { empleado: 'virginia', instrucciones: 'Busca clientes' } }], stop_reason: 'tool_use', usage: {} }; }
+      return { content: [{ type: 'text', text: '## Respuesta\nPlan' }], stop_reason: 'end_turn', usage: {} };
+    }
+    return base(p);
+  };
+  const eventos = [];
+  await ejecutarPeticion({ peticion: 'Busquen clientes en Katy', emitir: (e) => eventos.push(e), cliente });
+  const b = eventos.find((e) => e.tipo === 'busqueda');
+  assert.ok(b && b.agente === 'virginia' && /Fulshear/.test(b.consulta));
+  const pv = llamadas.find((p) => p.system[0].text.startsWith('Eres Virginia'));
+  assert.ok(pv.tools.some((t) => t.type === 'web_search_20260209'));
+  const pl = llamadas.find((p) => p.system[0].text.startsWith('Eres Lars'));
+  assert.ok(!pl || !pl.tools.some((t) => t.type === 'web_search_20260209'));
 });
 
 test('una negativa del modelo no rompe el flujo', async () => {

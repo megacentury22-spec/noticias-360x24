@@ -6,6 +6,16 @@ export const MODELO = process.env.MODELO || 'claude-opus-5-5';
 const MAX_TURNOS = 8;           // vueltas máximas del bucle de cada agente
 const MAX_ASIGNACIONES = 12;    // tareas máximas que Nora puede repartir por petición
 const MAX_CONSULTAS = 2;        // consultas internas por especialista
+const CON_BUSQUEDA = ['virginia', 'camille']; // especialistas con búsqueda web (prospección de clientes)
+const BUSQUEDA_WEB = process.env.BUSQUEDA_WEB !== 'no';
+
+// Herramienta de búsqueda web de Anthropic, centrada en la zona de la empresa.
+const HERRAMIENTA_BUSCAR = {
+  type: 'web_search_20260209',
+  name: 'web_search',
+  max_uses: 6,
+  user_location: { type: 'approximate', city: 'Fulshear', region: 'Texas', country: 'US', timezone: 'America/Chicago' },
+};
 
 const HERRAMIENTA_ASIGNAR = {
   name: 'asignar_tarea',
@@ -56,7 +66,7 @@ export async function ejecutarPeticion({ peticion, historial = [], emitir, signa
   const ocupar = (id) => { const n = (ocupados.get(id) || 0) + 1; ocupados.set(id, n); if (n === 1) emitir({ tipo: 'estado', agente: id, estado: 'trabajando' }); };
   const liberar = (id) => { const n = (ocupados.get(id) || 1) - 1; ocupados.set(id, n); if (n === 0) emitir({ tipo: 'estado', agente: id, estado: 'disponible' }); };
 
-  async function llamar({ system, messages, tools, effort }) {
+  async function llamar({ system, messages, tools, effort, quien }) {
     if (signal?.aborted) throw new Error('Petición cancelada');
     const resp = await cliente.beta.messages.create({
       model: MODELO,
@@ -71,14 +81,17 @@ export async function ejecutarPeticion({ peticion, historial = [], emitir, signa
     uso.llamadas++;
     uso.entrada += (resp.usage?.input_tokens || 0) + (resp.usage?.cache_read_input_tokens || 0) + (resp.usage?.cache_creation_input_tokens || 0);
     uso.salida += resp.usage?.output_tokens || 0;
+    if (quien) for (const b of resp.content || []) {
+      if (b.type === 'server_tool_use' && b.name === 'web_search') emitir({ tipo: 'busqueda', agente: quien, consulta: String(b.input?.query || '') });
+    }
     return resp;
   }
 
   // Bucle de agente con herramientas propias.
-  async function agente({ system, texto, tools, manejadores, effort }) {
+  async function agente({ system, texto, tools, manejadores, effort, quien }) {
     const messages = [{ role: 'user', content: texto }];
     for (let turno = 1; turno <= MAX_TURNOS; turno++) {
-      const resp = await llamar({ system, messages, tools, effort });
+      const resp = await llamar({ system, messages, tools, effort, quien });
       if (resp.stop_reason === 'refusal') return 'No puedo ayudar con esta parte de la solicitud.';
       if (resp.stop_reason === 'pause_turn') { messages.push({ role: 'assistant', content: resp.content }); continue; }
       const usos = resp.content.filter((b) => b.type === 'tool_use');
@@ -121,7 +134,9 @@ export async function ejecutarPeticion({ peticion, historial = [], emitir, signa
         } finally { liberar(empleado); }
       },
     };
-    return agente({ system: promptEspecialista(id), texto: instrucciones, tools: [HERRAMIENTA_CONSULTAR], manejadores, effort: 'medium' });
+    const tools = [HERRAMIENTA_CONSULTAR];
+    if (BUSQUEDA_WEB && CON_BUSQUEDA.includes(id)) tools.push(HERRAMIENTA_BUSCAR);
+    return agente({ system: promptEspecialista(id), texto: instrucciones, tools, manejadores, effort: 'medium', quien: id });
   }
 
   let asignaciones = 0;
