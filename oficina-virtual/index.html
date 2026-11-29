@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina Virtual IA</title>
+<style>
+:root{
+  --bg:#f4f1ea; --panel:#ffffff; --ink:#1d2330; --muted:#6b7280; --line:#e3ded3;
+  --accent:#2f6fed; --ok:#1f9d6b; --warn:#d98a1c; --vac:#b9b3a6;
+  --floor-a:#e9e3d6; --floor-b:#e2dbcc; --wall:#cfc6b4; --wall-side:#bdb3a0;
+  --desk-top:#f7f3ea; --desk-l:#d8cfbd; --desk-r:#c6bba6; --label:#1d2330; --label-bg:rgba(255,255,255,.9);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f131b; --panel:#171c26; --ink:#e7eaf0; --muted:#9aa3b2; --line:#283041;
+    --accent:#6c9bff; --ok:#3fcf95; --warn:#f0b04a; --vac:#4b5466;
+    --floor-a:#1d2433; --floor-b:#1a2030; --wall:#2a3346; --wall-side:#232b3c;
+    --desk-top:#2f394e; --desk-l:#252e40; --desk-r:#1f2737; --label:#e7eaf0; --label-bg:rgba(15,19,27,.88);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f131b; --panel:#171c26; --ink:#e7eaf0; --muted:#9aa3b2; --line:#283041;
+  --accent:#6c9bff; --ok:#3fcf95; --warn:#f0b04a; --vac:#4b5466;
+  --floor-a:#1d2433; --floor-b:#1a2030; --wall:#2a3346; --wall-side:#232b3c;
+  --desk-top:#2f394e; --desk-l:#252e40; --desk-r:#1f2737; --label:#e7eaf0; --label-bg:rgba(15,19,27,.88);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:1240px;margin:0 auto}
+header h1{margin:0;font-size:22px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+main{max-width:1240px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+#stage{position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:center}
+select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.side h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}
+#roster{list-style:none;margin:0;padding:6px 0}
+#roster li{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:6px 14px}
+#roster .dot{width:10px;height:10px;border-radius:50%}
+#roster .who{min-width:0}
+#roster .who b{display:block;font-size:14px}
+#roster .who span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.st.working{color:var(--warn);border-color:var(--warn)}
+.st.talking{color:var(--accent);border-color:var(--accent)}
+.st.vacant{border-style:dashed}
+#roster button{font-size:12px;padding:3px 8px}
+#log{list-style:none;margin:0;padding:8px 14px;height:300px;overflow:auto;font-size:13px}
+#log li{padding:5px 0;border-bottom:1px dashed var(--line)}
+#log li:last-child{border-bottom:0}
+#log .t{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+#log .sys{color:var(--ok);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:10px 6px}
+.stats b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stats span{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Oficina Virtual IA · Noticias 360×24</h1>
+  <p>Experimento: una redacción completa operada por 10 agentes de IA especializados. Asigna una tarea y observa cómo la orquestadora la divide, la reparte y el equipo colabora hasta entregarla.</p>
+</header>
+<main>
+  <section class="card" id="stage">
+    <canvas id="office" width="960" height="600" aria-label="Plano isométrico de la oficina virtual"></canvas>
+    <div class="toolbar">
+      <select id="task" aria-label="Tarea">
+        <option value="breaking">Cubrir noticia de última hora</option>
+        <option value="campaign">Campaña de redes sociales</option>
+        <option value="audience">Informe semanal de audiencia</option>
+        <option value="bug">Error en la web reportado por un lector</option>
+      </select>
+      <button class="primary" id="run">Asignar tarea</button>
+      <button id="speed">Velocidad ×1</button>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="card">
+      <div class="stats">
+        <div><b id="sActive">0</b><span>Agentes activos</span></div>
+        <div><b id="sDone">0</b><span>Tareas entregadas</span></div>
+        <div><b id="sMsgs">0</b><span>Mensajes</span></div>
+      </div>
+    </div>
+    <div class="card"><h2>Plantilla</h2><ul id="roster"></ul></div>
+    <div class="card"><h2>Registro de colaboración</h2><ul id="log"></ul></div>
+  </aside>
+</main>
+<script>
+(() => {
+const TW = 56, TH = 28, GRID = 16;
+const cv = document.getElementById('office'), ctx = cv.getContext('2d');
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// Áreas de la oficina (coordenadas en la cuadrícula)
+const ROOMS = [
+  {name:'Despacho',    x:0,  y:0,  w:5, h:5},
+  {name:'Ingeniería',  x:5,  y:0,  w:6, h:5},
+  {name:'Análisis',    x:11, y:0,  w:5, h:5},
+  {name:'Redacción',   x:0,  y:5,  w:5, h:6},
+  {name:'Sala común',  x:5,  y:5,  w:6, h:6},
+  {name:'Estudio',     x:11, y:5,  w:5, h:6},
+  {name:'Recepción',   x:0,  y:11, w:6, h:5},
+  {name:'Operaciones', x:6,  y:11, w:10,h:5},
+];
+
+// 10 puestos: 7 agentes activos y 3 vacantes
+const AGENTS = [
+  {id:'nora',    name:'Nora',    role:'Directora · orquestadora',     room:'Despacho',    x:2.5, y:2.5, color:'#8b5cf6'},
+  {id:'lars',    name:'Lars',    role:'Ingeniería · backend',          room:'Ingeniería',  x:6.8, y:2.2, color:'#2f6fed'},
+  {id:'kenji',   name:'Kenji',   role:'Ingeniería · frontend',         room:'Ingeniería',  x:9.2, y:2.8, color:'#0ea5e9'},
+  {id:'amara',   name:'Amara',   role:'Análisis de datos y audiencia', room:'Análisis',    x:13.5,y:2.5, color:'#14b8a6'},
+  {id:'arturo',  name:'Arturo',  role:'Redacción · editor jefe',       room:'Redacción',   x:2.5, y:8,   color:'#e11d48'},
+  {id:'camille', name:'Camille', role:'Estudio · marketing y diseño',  room:'Estudio',     x:13.5,y:8,   color:'#f59e0b'},
+  {id:'sofia',   name:'Sofía',   role:'Recepción · atención al lector',room:'Recepción',   x:3,   y:13.5,color:'#22c55e'},
+  {id:'v1',      name:'Vacante', role:'Control de calidad (QA)',       room:'Operaciones', x:8,   y:13.5,vacant:true, hire:{name:'Iris', color:'#ec4899'}},
+  {id:'v2',      name:'Vacante', role:'Verificación de datos',         room:'Operaciones', x:11,  y:13.5,vacant:true, hire:{name:'Tomás',color:'#64748b'}},
+  {id:'v3',      name:'Vacante', role:'Comercial y alianzas',          room:'Operaciones', x:14,  y:13.5,vacant:true, hire:{name:'Leila',color:'#a16207'}},
+];
+AGENTS.forEach(a => { a.status = a.vacant ? 'vacant' : 'idle'; a.bubble = null; a.phase = Math.random()*6; });
+const byId = id => AGENTS.find(a => a.id === id);
+
+// Flujos de trabajo: [de, a, mensaje, segundos de trabajo del receptor]
+// "?v1" = paso opcional que solo ocurre si el puesto está cubierto
+const FLOWS = {
+  breaking:[
+    ['sofia','nora','Alerta de un lector: incendio en el puerto',1],
+    ['nora','?v2','Confirma fuentes antes de publicar',2],
+    ['nora','arturo','Redacta la nota breve, 300 palabras',3],
+    ['nora','amara','¿Qué tendencia hay en búsquedas?',2],
+    ['amara','arturo','Pico de búsquedas: usa "puerto" en el titular',1],
+    ['arturo','kenji','Nota lista: publícala en portada',2],
+    ['arturo','camille','Necesito tarjeta para redes',2],
+    ['camille','kenji','Tarjeta y miniatura listas',1],
+    ['kenji','?v1','Revisa la portada en móvil',1],
+    ['kenji','nora','Publicado en portada y redes',0],
+    ['nora','sofia','Avisa al lector: ya está publicada',0],
+  ],
+  campaign:[
+    ['nora','camille','Campaña para el especial de elecciones',2],
+    ['camille','amara','¿A qué público y a qué hora apuntamos?',2],
+    ['amara','camille','25-40 años, 19:00-22:00, Instagram',1],
+    ['camille','arturo','Necesito 5 textos cortos',3],
+    ['arturo','camille','Textos aprobados',2],
+    ['camille','?v3','Propuesta para patrocinador',2],
+    ['camille','kenji','Landing del especial',3],
+    ['kenji','nora','Campaña programada',0],
+  ],
+  audience:[
+    ['nora','amara','Informe semanal de audiencia',3],
+    ['amara','lars','Necesito la exportación de eventos',2],
+    ['lars','amara','Datos en el almacén, 1,2 M de filas',3],
+    ['amara','?v2','Valida las cifras clave',1],
+    ['amara','arturo','Lo más leído: política y clima',1],
+    ['amara','camille','Gráficos para el informe',2],
+    ['camille','amara','Gráficos listos',1],
+    ['amara','nora','Informe entregado: +12 % lectores',0],
+  ],
+  bug:[
+    ['sofia','nora','Un lector no puede abrir artículos en móvil',1],
+    ['nora','kenji','Investiga el fallo en móvil',2],
+    ['kenji','lars','¿Ha cambiado la API de artículos?',2],
+    ['lars','kenji','Sí: campo renombrado en el despliegue',2],
+    ['kenji','lars','Corrijo el cliente, ¿revisas?',3],
+    ['lars','?v1','Pruebas de regresión, por favor',2],
+    ['lars','nora','Corrección desplegada',0],
+    ['nora','sofia','Responde al lector con disculpas',1],
+    ['sofia','nora','Lector contactado y satisfecho',0],
+  ],
+};
+
+// ---------- Proyección isométrica ----------
+let OX = 0, OY = 0, scale = 1;
+function iso(x, y, z = 0){ return [(x - y) * TW/2 + OX, (x + y) * TH/2 + OY - z]; }
+function resize(){
+  const w = cv.parentElement.clientWidth, dpr = window.devicePixelRatio || 1;
+  const worldW = GRID * TW + 60, worldH = GRID * TH + 90;
+  scale = Math.min(w / worldW, 1.4);
+  const cssH = Math.round(worldH * scale + 20);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(cssH * dpr);
+  cv.style.height = cssH + 'px';
+  ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
+  OX = (w / scale) / 2; OY = 70;
+}
+function poly(pts, fill, stroke){
+  ctx.beginPath(); pts.forEach(([x,y],i)=> i?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.closePath();
+  if (fill){ ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke){ ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+}
+function box(x, y, w, d, h, top, left, right){
+  const a=iso(x,y,h), b=iso(x+w,y,h), c=iso(x+w,y+d,h), e=iso(x,y+d,h);
+  const b0=iso(x+w,y), c0=iso(x+w,y+d), e0=iso(x,y+d);
+  poly([e,c,c0,e0], left); poly([c,b,b0,c0], right); poly([a,b,c,e], top);
+}
+
+// ---------- Mensajes en tránsito ----------
+const packets = [];
+let msgCount = 0, doneCount = 0, speed = 1, running = false;
+
+function drawFloor(){
+  const fa = css('--floor-a'), fb = css('--floor-b'), line = css('--line');
+  for (const r of ROOMS){
+    for (let i=r.x;i<r.x+r.w;i++) for (let j=r.y;j<r.y+r.h;j++){
+      poly([iso(i,j),iso(i+1,j),iso(i+1,j+1),iso(i,j+1)], (i+j)%2?fa:fb);
+    }
+    poly([iso(r.x,r.y),iso(r.x+r.w,r.y),iso(r.x+r.w,r.y+r.h),iso(r.x,r.y+r.h)], null, line);
+  }
+  // Paredes traseras
+  const wall = css('--wall'), side = css('--wall-side'), H = 34;
+  for (let i=0;i<GRID;i++){
+    const p=iso(i,0), q=iso(i+1,0);
+    poly([p,q,[q[0],q[1]-H],[p[0],p[1]-H]], i%5===0?side:wall);
+    const s=iso(0,i), t=iso(0,i+1);
+    poly([s,t,[t[0],t[1]-H],[s[0],s[1]-H]], side);
+  }
+}
+function drawRoomLabels(){
+  ctx.font = '600 11px system-ui,sans-serif'; ctx.textAlign = 'center';
+  for (const r of ROOMS){ const [x,y] = iso(r.x + 0.6, r.y + 0.6); const n = r.name.toUpperCase(), w = ctx.measureText(n).width + 10;
+    ctx.fillStyle = css('--label-bg'); roundRect(x - w/2, y - 7, w, 15, 4); ctx.fill(); ctx.fillStyle = css('--muted'); ctx.fillText(n, x, y + 4); }
+}
+function drawDesk(a){
+  box(a.x-0.55, a.y-1.1, 1.1, 0.55, 12, css('--desk-top'), css('--desk-l'), css('--desk-r'));
+  // Monitor
+  const [mx,my] = iso(a.x, a.y-0.85, 12);
+  ctx.fillStyle = a.vacant ? css('--vac') : (a.status==='working' ? a.color : css('--wall-side'));
+  ctx.globalAlpha = a.status==='working' ? 0.6 + 0.4*Math.abs(Math.sin(t*4)) : 1;
+  ctx.fillRect(mx-9, my-16, 18, 12);
+  ctx.globalAlpha = 1;
+}
+function drawAgent(a){
+  const bob = a.vacant ? 0 : Math.sin(t*2 + a.phase) * (a.status==='idle'?1:2.5);
+  const [x,y] = iso(a.x, a.y);
+  ctx.fillStyle = 'rgba(0,0,0,.15)'; ctx.beginPath(); ctx.ellipse(x, y, 11, 5, 0, 0, Math.PI*2); ctx.fill();
+  if (a.vacant){
+    ctx.setLineDash([3,3]); ctx.strokeStyle = css('--vac'); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(x, y-14, 8, 13, 0, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+  } else {
+    ctx.fillStyle = a.color;
+    ctx.beginPath(); ctx.ellipse(x, y-12+bob, 9, 12, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#f1d3b3'; ctx.beginPath(); ctx.arc(x, y-29+bob, 7, 0, Math.PI*2); ctx.fill();
+    // Antena de agente IA
+    ctx.strokeStyle = a.color; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y-36+bob); ctx.lineTo(x, y-42+bob); ctx.stroke();
+    ctx.fillStyle = a.status==='idle' ? css('--muted') : a.color;
+    ctx.beginPath(); ctx.arc(x, y-43+bob, 2.5, 0, Math.PI*2); ctx.fill();
+  }
+  // Etiqueta con nombre
+  const label = a.vacant ? 'VACANTE' : a.name;
+  ctx.font = '600 11px system-ui,sans-serif'; ctx.textAlign = 'center';
+  const w = ctx.measureText(label).width + 10;
+  ctx.fillStyle = css('--label-bg'); roundRect(x - w/2, y + 6, w, 16, 8); ctx.fill();
+  ctx.fillStyle = a.vacant ? css('--muted') : css('--label'); ctx.fillText(label, x, y + 18);
+  if (a.bubble && a.bubble.until > t) drawBubble(x, y - 52 + bob, a.bubble.text);
+}
+function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawBubble(x, y, text){
+  ctx.font = '12px system-ui,sans-serif';
+  const s = text.length > 34 ? text.slice(0,33)+'…' : text;
+  const w = ctx.measureText(s).width + 16;
+  ctx.fillStyle = css('--panel'); ctx.strokeStyle = css('--line');
+  roundRect(x - w/2, y - 22, w, 22, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = css('--ink'); ctx.textAlign = 'center'; ctx.fillText(s, x, y - 7);
+}
+function drawPackets(){
+  for (const p of packets){
+    const [x1,y1] = iso(p.from.x, p.from.y), [x2,y2] = iso(p.to.x, p.to.y);
+    const k = Math.min(p.k, 1), mx = (x1+x2)/2, my = Math.min(y1,y2) - 70;
+    ctx.strokeStyle = p.from.color; ctx.globalAlpha = .25; ctx.setLineDash([4,4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(x1,y1-25); ctx.quadraticCurveTo(mx,my,x2,y2-25); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    const px = (1-k)*(1-k)*x1 + 2*(1-k)*k*mx + k*k*x2;
+    const py = (1-k)*(1-k)*(y1-25) + 2*(1-k)*k*my + k*k*(y2-25);
+    ctx.fillStyle = p.from.color; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = css('--panel'); ctx.lineWidth = 2; ctx.stroke();
+  }
+}
+
+// ---------- Bucle principal ----------
+let t = 0, last = performance.now();
+function frame(now){
+  const dt = Math.min((now - last)/1000, .05) * speed; last = now; t += dt;
+  for (let i = packets.length-1; i >= 0; i--){
+    const p = packets[i]; p.k += dt / p.dur;
+    if (p.k >= 1){ packets.splice(i,1); p.resolve(); }
+  }
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  drawFloor();
+  const order = [...AGENTS].sort((a,b) => (a.x+a.y) - (b.x+b.y));
+  for (const a of order){ drawDesk(a); drawAgent(a); }
+  drawRoomLabels();
+  drawPackets();
+  requestAnimationFrame(frame);
+}
+
+// ---------- Simulación de colaboración ----------
+const wait = s => new Promise(r => { const end = t + s; (function chk(){ t >= end ? r() : requestAnimationFrame(chk); })(); });
+function send(from, to, text){
+  return new Promise(resolve => {
+    packets.push({from, to, k:0, dur:1.1, resolve});
+    from.bubble = {text, until: t + 2.2};
+    msgCount++; updateStats();
+  });
+}
+function setStatus(a, s){ a.status = s; renderRoster(); }
+async function runFlow(key){
+  running = true; document.getElementById('run').disabled = true;
+  const label = document.querySelector(`#task option[value="${key}"]`).textContent;
+  log(`Nueva tarea: ${label}`, true);
+  for (const [f, rawTo, text, work] of FLOWS[key]){
+    const optional = rawTo.startsWith('?'), to = byId(rawTo.replace('?','')), from = byId(f);
+    if (to.vacant){ if (optional) log(`<i>Paso omitido: puesto vacante (${to.role})</i>`); continue; }
+    setStatus(from, 'talking');
+    await send(from, to, text);
+    log(`<b>${from.name}</b> → <b>${to.name}</b>: ${text}`);
+    setStatus(from, 'idle');
+    if (work > 0){ setStatus(to, 'working'); to.bubble = {text:'Trabajando…', until: t + work}; await wait(work); setStatus(to, 'idle'); }
+    else await wait(.3);
+  }
+  doneCount++; updateStats();
+  log(`Tarea entregada: ${label}`, true);
+  running = false; document.getElementById('run').disabled = false;
+}
+
+// ---------- Interfaz ----------
+const logEl = document.getElementById('log');
+function log(html, sys){
+  const li = document.createElement('li');
+  const m = Math.floor(t/60), s = Math.floor(t%60);
+  li.innerHTML = `<span class="t">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</span>` + (sys ? `<span class="sys">${html}</span>` : html);
+  logEl.appendChild(li); logEl.scrollTop = logEl.scrollHeight;
+}
+const STATUS = {idle:'Disponible', working:'Trabajando', talking:'Comunicando', vacant:'Vacante'};
+function renderRoster(){
+  const ul = document.getElementById('roster'); ul.innerHTML = '';
+  for (const a of AGENTS){
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="dot" style="background:${a.vacant?'transparent':a.color};${a.vacant?'border:1.5px dashed var(--vac)':''}"></span>
+      <span class="who"><b>${a.vacant?'Vacante':a.name}</b><span>${a.role} · ${a.room}</span></span>`;
+    if (a.vacant){
+      const b = document.createElement('button'); b.textContent = 'Contratar';
+      b.onclick = () => { Object.assign(a, a.hire, {vacant:false, status:'idle'}); log(`Se incorpora <b>${a.name}</b> en ${a.role}`, true); renderRoster(); };
+      li.appendChild(b);
+    } else {
+      const s = document.createElement('span'); s.className = 'st ' + a.status; s.textContent = STATUS[a.status]; li.appendChild(s);
+    }
+    ul.appendChild(li);
+  }
+  updateStats();
+}
+function updateStats(){
+  document.getElementById('sActive').textContent = AGENTS.filter(a => !a.vacant).length;
+  document.getElementById('sDone').textContent = doneCount;
+  document.getElementById('sMsgs').textContent = msgCount;
+}
+document.getElementById('run').onclick = () => { if (!running) runFlow(document.getElementById('task').value); };
+document.getElementById('speed').onclick = e => { speed = speed === 1 ? 2 : speed === 2 ? 4 : 1; e.target.textContent = `Velocidad ×${speed}`; };
+window.addEventListener('resize', resize);
+resize(); renderRoster();
+log('Oficina abierta: 7 agentes activos, 3 puestos vacantes', true);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
