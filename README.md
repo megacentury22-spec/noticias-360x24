@@ -1,5 +1,7 @@
 # Mega Soft Link
 
+![Mega Soft Link](oficina-virtual/assets/logo.jpg)
+
 Oficina virtual operada por inteligencia artificial de **Mega Soft Link** (https://megasoftlink.com):
 cámaras de seguridad, Starlink, Wi‑Fi mesh, casas inteligentes y software en Fulshear, Katy y Houston (Texas).
 

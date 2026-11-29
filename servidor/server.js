@@ -18,7 +18,7 @@ const iaDisponible = () => Boolean(process.env.ANTHROPIC_API_KEY || process.env.
 const historiales = new Map(); // sesión -> [{pregunta, respuesta}]
 const enCurso = new Set();     // sesiones con una petición en marcha
 
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 
 function json(res, codigo, datos) {
   res.writeHead(codigo, { 'Content-Type': 'application/json; charset=utf-8' });

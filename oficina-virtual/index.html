@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mega Soft Link</title>
+<link rel="icon" href="assets/globo.jpg">
 <style>
 :root{
   --bg:#eef1f4; --panel:#ffffff; --ink:#151a23; --muted:#667085; --line:#dde2e8;
-  --accent:#1d5cf5; --ok:#0b7a4c; --warn:#d97706;
+  --accent:#0b7a4c; --on-accent:#ffffff; --ok:#0b7a4c; --warn:#d97706;
   --floor:#f3f4f6; --floor-alt:#e9ecef; --grid:rgba(20,30,50,.05);
   --slab-top:#d9dee5; --slab-l:#b9c1cc; --slab-r:#a7b0bd;
   --glass:rgba(125,196,235,.16); --glass-edge:rgba(70,150,210,.75); --mullion:rgba(70,150,210,.35);
@@ -19,7 +20,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0c1017; --panel:#141a24; --ink:#e6e9ef; --muted:#97a1b1; --line:#263042;
-    --accent:#7fb0ff; --ok:#30d158; --warn:#fbbf24;
+    --accent:#0ff39a; --on-accent:#03112b; --ok:#30d158; --warn:#fbbf24;
     --floor:#1b2230; --floor-alt:#182030; --grid:rgba(255,255,255,.04);
     --slab-top:#2a3242; --slab-l:#222a38; --slab-r:#1b2230;
     --glass:rgba(110,190,240,.10); --glass-edge:rgba(120,200,255,.65); --mullion:rgba(120,200,255,.25);
@@ -31,7 +32,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#0c1017; --panel:#141a24; --ink:#e6e9ef; --muted:#97a1b1; --line:#263042;
-  --accent:#7fb0ff; --ok:#30d158; --warn:#fbbf24;
+  --accent:#0ff39a; --on-accent:#03112b; --ok:#30d158; --warn:#fbbf24;
   --floor:#1b2230; --floor-alt:#182030; --grid:rgba(255,255,255,.04);
   --slab-top:#2a3242; --slab-l:#222a38; --slab-r:#1b2230;
   --glass:rgba(110,190,240,.10); --glass-edge:rgba(120,200,255,.65); --mullion:rgba(120,200,255,.25);
@@ -42,9 +43,15 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{padding:20px 16px 8px;max-width:1240px;margin:0 auto}
-header h1{margin:0;font-size:22px;letter-spacing:-.01em}
-header p{margin:4px 0 0;color:var(--muted);max-width:72ch}
+header{max-width:1240px;margin:0 auto;padding:16px 16px 8px}
+.brand{display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:14px;color:#e8edf5;
+  background:radial-gradient(ellipse at 12% 50%,rgba(15,243,154,.16),transparent 55%),linear-gradient(180deg,#04122e,#0d1420)}
+.brand img{width:92px;height:auto;flex:none;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 74%);mask-image:radial-gradient(circle,#000 58%,transparent 74%)}
+.brand h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.02em;line-height:1.1}
+.brand h1 span{color:#0ff39a}
+.brand .tag{margin:4px 0 0;font-size:12px;letter-spacing:.22em;color:#c9d3e0}
+.brand p{margin:8px 0 0;color:#a9b4c4;max-width:72ch;font-size:14px}
+@media (max-width:560px){.brand{flex-direction:column;align-items:flex-start;gap:10px}.brand h1{font-size:23px}}
 main{max-width:1240px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
@@ -53,7 +60,7 @@ canvas{display:block;width:100%}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:center}
 select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 button{cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 button:disabled{opacity:.5;cursor:default}
 .side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .side h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}
@@ -96,8 +103,14 @@ button:disabled{opacity:.5;cursor:default}
 </head>
 <body>
 <header>
-  <h1>Mega Soft Link</h1>
-  <p>Cámaras de seguridad, Starlink, Wi‑Fi, casas inteligentes y software · Fulshear, Katy y Houston. Oficina virtual con 10 empleados de IA en un edificio de vidrio de dos plantas: asigna un trabajo y observa cómo colaboran.</p>
+  <div class="brand">
+    <img src="assets/globo.jpg" alt="" width="92" height="83">
+    <div>
+      <h1>MEGA SOFT <span>LINK</span></h1>
+      <p class="tag">NETWORKS • SYSTEMS • SOLUTIONS</p>
+      <p>Cámaras de seguridad, Starlink, Wi‑Fi, casas inteligentes y software · Fulshear, Katy y Houston. Oficina virtual con 10 empleados de IA: pregúntales lo que necesites y observa cómo colaboran.</p>
+    </div>
+  </div>
 </header>
 <main>
   <section class="card" id="stage">
@@ -418,13 +431,21 @@ function drawCams(){
   }
 }
 // Rótulo del edificio sobre la azotea
+const logoImg = new Image(); logoImg.src = 'assets/globo.jpg';
 function drawSign(){
-  const [x, y] = iso(W * .62, 0, LEVEL + WALL + 120);
-  ctx.font = '800 20px system-ui,sans-serif'; ctx.textAlign = 'center';
-  const txt = 'MEGA SOFT LINK', w = ctx.measureText(txt).width + 28;
-  ctx.fillStyle = C['dark-top']; roundRect(x - w/2, y - 26, w, 36, 8); ctx.fill();
-  ctx.strokeStyle = C['glass-edge']; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#7cf2b6'; ctx.fillText(txt, x, y - 1);
+  const [cx, y] = iso(W * .62, 0, LEVEL + WALL + 120);
+  ctx.font = '800 20px system-ui,sans-serif'; ctx.textAlign = 'left';
+  const a = 'MEGA SOFT ', b = 'LINK', wa = ctx.measureText(a).width, wb = ctx.measureText(b).width;
+  const img = 44, w = img + 12 + Math.max(wa + wb, 168) + 24, h = 58, x0 = cx - w/2;
+  const g = ctx.createLinearGradient(0, y - 40, 0, y + 18); g.addColorStop(0, '#04122e'); g.addColorStop(1, '#0d1420');
+  ctx.fillStyle = g; roundRect(x0, y - 40, w, h, 10); ctx.fill();
+  ctx.strokeStyle = 'rgba(15,243,154,.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+  if (logoImg.complete && logoImg.naturalWidth) ctx.drawImage(logoImg, x0 + 8, y - 36, img, img * .9);
+  const tx = x0 + img + 18;
+  ctx.fillStyle = '#ffffff'; ctx.fillText(a, tx, y - 10);
+  ctx.fillStyle = '#0ff39a'; ctx.fillText(b, tx + wa, y - 10);
+  ctx.font = '600 8.5px system-ui,sans-serif'; ctx.fillStyle = '#c9d3e0';
+  ctx.fillText('NETWORKS • SYSTEMS • SOLUTIONS', tx, y + 6);
 }
 
 // ---------- Mensajes en tránsito ----------
