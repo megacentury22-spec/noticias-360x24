@@ -83,6 +83,29 @@ test('Virginia busca clientes con búsqueda web y se avisa a la oficina', async 
   assert.ok(!pl || !pl.tools.some((t) => t.type === 'web_search_20260209'));
 });
 
+test('Nora consulta a Alex (CEO) y recibe su decisión', async () => {
+  const llamadas = [];
+  let turno = 0;
+  const create = async (p) => {
+    llamadas.push(p);
+    const sys = p.system[0].text;
+    if (sys.startsWith('Eres Nora')) {
+      if (++turno === 1) return { content: [{ type: 'tool_use', id: 'c1', name: 'consultar_ceo', input: { asunto: 'Descuento del 10 % a un almacén', recomendacion: 'Aprobar con contrato anual' } }], stop_reason: 'tool_use', usage: {} };
+      return { content: [{ type: 'text', text: '## Respuesta\nListo\n\n## Decisión de Alex (CEO)\n' + p.messages.at(-1).content[0].content }], stop_reason: 'end_turn', usage: {} };
+    }
+    if (sys.startsWith('Eres Alex')) return { content: [{ type: 'text', text: '**Decisión:** Aprobado con condiciones' }], stop_reason: 'end_turn', usage: {} };
+    throw new Error('inesperado');
+  };
+  const eventos = [];
+  const r = await ejecutarPeticion({ peticion: '¿Descuento?', emitir: (e) => eventos.push(e), cliente: { beta: { messages: { create } } } });
+  assert.match(r, /Aprobado con condiciones/);
+  const msgs = eventos.filter((e) => e.tipo === 'mensaje').map((e) => `${e.de}>${e.para}`);
+  assert.ok(msgs.includes('nora>alex') && msgs.includes('alex>nora'));
+  assert.ok(llamadas[0].tools.some((t) => t.name === 'consultar_ceo'));
+  const estados = eventos.filter((e) => e.tipo === 'estado' && e.agente === 'alex').map((e) => e.estado);
+  assert.deepEqual(estados, ['trabajando', 'disponible']);
+});
+
 test('una negativa del modelo no rompe el flujo', async () => {
   const create = async () => ({ content: [], stop_reason: 'refusal', usage: {} });
   const r = await ejecutarPeticion({ peticion: 'x', emitir: () => {}, cliente: { beta: { messages: { create } } } });

@@ -5,13 +5,13 @@
 Oficina virtual operada por inteligencia artificial de **Mega Soft Link** (https://megasoftlink.com):
 cámaras de seguridad, Starlink, Wi‑Fi mesh, casas inteligentes y software en Fulshear, Katy y Houston (Texas).
 
-Edificio moderno de **dos plantas** con departamentos de **vidrio** y **10 empleados de IA**,
+Edificio moderno de **dos plantas** con departamentos de **vidrio** y **11 agentes de IA**,
 en `oficina-virtual/index.html` (archivo único, sin dependencias: ábrelo en el navegador).
 Las plantas se comunican por un ascensor panorámico de vidrio con una antena Starlink encima.
 
 | Planta      | Departamento     | Empleado | Rol                                  |
 |-------------|------------------|----------|--------------------------------------|
-| Planta 1    | Dirección        | **Alex** | **CEO** (persona, no agente de IA)   |
+| Planta 1    | Dirección        | **Alex** | **CEO** · agente de IA que aprueba o rechaza |
 | Planta 1    | Dirección        | Nora     | Directora de operaciones · reparte el trabajo |
 | Planta 1    | Ingeniería       | Lars     | Diseño de sistemas de cámaras        |
 | Planta 1    | Ingeniería       | Kenji    | Software, web, apps y casa inteligente |
@@ -33,10 +33,12 @@ para un almacén, soporte de cámaras sin imagen en la app, y web con casa intel
 
 ## Agentes reales con IA
 
-La carpeta `servidor/` convierte a los 10 empleados en agentes reales que usan Claude (modelo `claude-opus-5-5`):
+La carpeta `servidor/` convierte a los 11 agentes (del CEO a soporte) en agentes reales que usan Claude (modelo `claude-opus-5-5`):
 
-- **Alex (CEO)** dirige la empresa. Los agentes marcan como *Pendiente de aprobación de Alex (CEO)* los descuentos,
-  excepciones de garantía, contratos grandes, quejas graves y alianzas, y Nora añade una sección *Para Alex (CEO)*.
+- **Alex (CEO)** es también un agente de IA. Cuando algo requiere aprobación (descuentos, excepciones de garantía,
+  contratos grandes, quejas graves, alianzas, contrataciones), Nora se lo consulta con su recomendación y Alex responde
+  *Aprobado*, *Aprobado con condiciones* o *Rechazado*, con el motivo. La respuesta final incluye *Decisión de Alex (CEO)*.
+  Es una decisión de un agente: confírmala antes de comprometerte con un cliente.
 - **Nora (directora de operaciones)** analiza cada pregunta o tarea, decide qué especialistas intervienen, les reparte el trabajo
   (en paralelo cuando las partes son independientes), revisa los resultados y entrega la respuesta final con
   *Respuesta*, *Reparto del trabajo* y *Próximos pasos*.

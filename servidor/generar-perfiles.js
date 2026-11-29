@@ -3,11 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ESPECIALISTAS, ficha, promptDirectora, promptEspecialista } from './agentes.js';
+import { ESPECIALISTAS, ficha, promptCeo, promptDirectora, promptEspecialista } from './agentes.js';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const datos = {
   directora: promptDirectora(),
+  ceo: promptCeo(),
   especialistas: Object.fromEntries(ESPECIALISTAS.map((id) => [id, { ...ficha(id), prompt: promptEspecialista(id, { conConsultas: false }) }])),
 };
 const salida = path.resolve(aqui, '..', 'oficina-virtual', 'agentes.js');

@@ -1,6 +1,6 @@
 // Orquestación de los agentes: Nora reparte el trabajo y los especialistas lo ejecutan.
 import Anthropic from '@anthropic-ai/sdk';
-import { ESPECIALISTAS, ficha, promptConsulta, promptDirectora, promptEspecialista } from './agentes.js';
+import { ESPECIALISTAS, ficha, promptCeo, promptConsulta, promptDirectora, promptEspecialista } from './agentes.js';
 
 export const MODELO = process.env.MODELO || 'claude-opus-5-5';
 const MAX_TURNOS = 8;           // vueltas máximas del bucle de cada agente
@@ -44,6 +44,23 @@ const HERRAMIENTA_CONSULTAR = {
       pregunta: { type: 'string', description: 'Pregunta concreta.' },
     },
     required: ['empleado', 'pregunta'],
+    additionalProperties: false,
+  },
+};
+
+const MAX_CONSULTAS_CEO = 2;     // decisiones que Nora puede consultar a Alex por petición
+const HERRAMIENTA_CEO = {
+  name: 'consultar_ceo',
+  description: 'Consulta a Alex, el CEO, una decisión que requiere su aprobación (descuentos, excepciones, contratos grandes, ' +
+    'quejas graves, alianzas, contrataciones). Devuelve su decisión: aprobado, aprobado con condiciones o rechazado.',
+  strict: true,
+  input_schema: {
+    type: 'object',
+    properties: {
+      asunto: { type: 'string', description: 'Qué hay que decidir, con los datos clave.' },
+      recomendacion: { type: 'string', description: 'Tu recomendación y por qué.' },
+    },
+    required: ['asunto', 'recomendacion'],
     additionalProperties: false,
   },
 };
@@ -139,8 +156,19 @@ export async function ejecutarPeticion({ peticion, historial = [], emitir, signa
     return agente({ system: promptEspecialista(id), texto: instrucciones, tools, manejadores, effort: 'medium', quien: id });
   }
 
-  let asignaciones = 0;
+  let asignaciones = 0, consultasCeo = 0;
   const manejadoresNora = {
+    consultar_ceo: async ({ asunto, recomendacion }) => {
+      if (typeof asunto !== 'string' || !asunto.trim()) throw new Error('Falta el asunto.');
+      if (++consultasCeo > MAX_CONSULTAS_CEO) throw new Error('Ya consultaste a Alex lo suficiente: entrega la respuesta final.');
+      emitir({ tipo: 'mensaje', de: 'nora', para: 'alex', texto: asunto });
+      ocupar('alex');
+      try {
+        const r = await agente({ system: promptCeo(), texto: `Asunto: ${asunto}\n\nRecomendación de Nora: ${recomendacion || '(sin recomendación)'}`, effort: 'high', manejadores: {} });
+        emitir({ tipo: 'mensaje', de: 'alex', para: 'nora', texto: resumen(r), resultado: r });
+        return r;
+      } finally { liberar('alex'); }
+    },
     asignar_tarea: async ({ empleado, instrucciones }) => {
       if (!ESPECIALISTAS.includes(empleado)) throw new Error('Empleado no válido.');
       if (typeof instrucciones !== 'string' || !instrucciones.trim()) throw new Error('Faltan las instrucciones.');
@@ -160,14 +188,14 @@ export async function ejecutarPeticion({ peticion, historial = [], emitir, signa
       historial.map((h, i) => `${i + 1}. Pregunta: ${h.pregunta}\n   Respuesta (resumen): ${resumen(h.respuesta, 600)}`).join('\n') + '\n\n'
     : '';
 
-  emitir({ tipo: 'inicio', equipo: [ficha('nora'), ...ESPECIALISTAS.map(ficha)] });
+  emitir({ tipo: 'inicio', equipo: [ficha('alex'), ficha('nora'), ...ESPECIALISTAS.map(ficha)] });
   emitir({ tipo: 'mensaje', de: 'usuario', para: 'nora', texto: peticion });
   ocupar('nora');
   try {
     const respuesta = await agente({
       system: promptDirectora(),
       texto: `${contexto}Nueva petición:\n${peticion}`,
-      tools: [HERRAMIENTA_ASIGNAR],
+      tools: [HERRAMIENTA_ASIGNAR, HERRAMIENTA_CEO],
       manejadores: manejadoresNora,
       effort: 'high',
     });
