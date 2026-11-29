@@ -1,8 +1,4 @@
-# Noticias 360 x 24
-
-Proyecto de noticias 360 x 24.
-
-## Oficina Virtual IA (experimento)
+# Oficina Virtual IA
 
 Edificio moderno de **dos plantas** con departamentos de **vidrio** y **10 empleados de IA**,
 en `oficina-virtual/index.html` (archivo único, sin dependencias: ábrelo en el navegador).
