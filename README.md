@@ -1,4 +1,6 @@
-# Oficina Virtual IA
+# Mega Soft Link
+
+Oficina virtual operada por inteligencia artificial.
 
 Edificio moderno de **dos plantas** con departamentos de **vidrio** y **10 empleados de IA**,
 en `oficina-virtual/index.html` (archivo único, sin dependencias: ábrelo en el navegador).

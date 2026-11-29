@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oficina Virtual IA</title>
+<title>Mega Soft Link</title>
 <style>
 :root{
   --bg:#eef1f4; --panel:#ffffff; --ink:#151a23; --muted:#667085; --line:#dde2e8;
@@ -79,8 +79,8 @@ button:disabled{opacity:.5;cursor:default}
 </head>
 <body>
 <header>
-  <h1>Oficina Virtual IA</h1>
-  <p>Un edificio moderno de dos plantas con departamentos de vidrio y 10 empleados de inteligencia artificial. Asigna una tarea y observa cómo colaboran entre plantas a través del ascensor.</p>
+  <h1>Mega Soft Link</h1>
+  <p>Oficina virtual operada por inteligencia artificial: un edificio moderno de dos plantas con departamentos de vidrio y 10 empleados de inteligencia artificial. Asigna una tarea y observa cómo colaboran entre plantas a través del ascensor.</p>
 </header>
 <main>
   <section class="card" id="stage">
@@ -361,6 +361,16 @@ function drawFloor(f){
   ROOMS.filter(r => r.f === f).sort((a, b) => (a.x + a.w/2 + a.y + a.d/2) - (b.x + b.w/2 + b.y + b.d/2)).forEach(drawRoom);
 }
 
+// Rótulo del edificio sobre la azotea
+function drawSign(){
+  const [x, y] = iso(W * .62, 0, LEVEL + WALL + 120);
+  ctx.font = '800 20px system-ui,sans-serif'; ctx.textAlign = 'center';
+  const txt = 'MEGA SOFT LINK', w = ctx.measureText(txt).width + 28;
+  ctx.fillStyle = C['dark-top']; roundRect(x - w/2, y - 26, w, 36, 8); ctx.fill();
+  ctx.strokeStyle = C['glass-edge']; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#7dd3fc'; ctx.fillText(txt, x, y - 1);
+}
+
 // ---------- Mensajes en tránsito ----------
 const packets = []; let bubbles = [];
 let msgCount = 0, doneCount = 0, speed = 1, running = false;
@@ -394,6 +404,7 @@ function frame(now){
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore();
   bubbles = [];
   drawElevator(); drawFloor(0); drawFloor(1);
+  drawSign();
   drawPackets();
   bubbles.forEach(b => drawBubble(...b));
   requestAnimationFrame(frame);
