@@ -11,7 +11,8 @@ Las plantas se comunican por un ascensor panorámico de vidrio con una antena St
 
 | Planta      | Departamento     | Empleado | Rol                                  |
 |-------------|------------------|----------|--------------------------------------|
-| Planta 1    | Dirección        | Nora     | Directora general · reparte el trabajo |
+| Planta 1    | Dirección        | **Alex** | **CEO** (persona, no agente de IA)   |
+| Planta 1    | Dirección        | Nora     | Directora de operaciones · reparte el trabajo |
 | Planta 1    | Ingeniería       | Lars     | Diseño de sistemas de cámaras        |
 | Planta 1    | Ingeniería       | Kenji    | Software, web, apps y casa inteligente |
 | Planta 1    | Presupuestos     | Amara    | Presupuestos escritos y facturación  |
@@ -31,7 +32,9 @@ para un almacén, soporte de cámaras sin imagen en la app, y web con casa intel
 
 La carpeta `servidor/` convierte a los 10 empleados en agentes reales que usan Claude (modelo `claude-opus-5-5`):
 
-- **Nora (directora)** analiza cada pregunta o tarea, decide qué especialistas intervienen, les reparte el trabajo
+- **Alex (CEO)** dirige la empresa. Los agentes marcan como *Pendiente de aprobación de Alex (CEO)* los descuentos,
+  excepciones de garantía, contratos grandes, quejas graves y alianzas, y Nora añade una sección *Para Alex (CEO)*.
+- **Nora (directora de operaciones)** analiza cada pregunta o tarea, decide qué especialistas intervienen, les reparte el trabajo
   (en paralelo cuando las partes son independientes), revisa los resultados y entrega la respuesta final con
   *Respuesta*, *Reparto del trabajo* y *Próximos pasos*.
 - **Los 9 especialistas** trabajan con su perfil profesional y con la información real de la empresa

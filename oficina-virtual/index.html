@@ -74,6 +74,7 @@ button:disabled{opacity:.5;cursor:default}
 .st{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .st.working{color:var(--warn);border-color:var(--warn)}
 .st.talking{color:var(--accent);border-color:var(--accent)}
+.st.ceo{color:#04122e;background:#0ff39a;border-color:#0ff39a;font-weight:700}
 #log{list-style:none;margin:0;padding:8px 14px;height:300px;overflow:auto;font-size:13px}
 #log li{padding:5px 0;border-bottom:1px dashed var(--line)}
 #log li:last-child{border-bottom:0}
@@ -176,7 +177,8 @@ const ELEV = {x:-1.5, y:0.6, w:1.1, d:1.1}; // ascensor panorámico de vidrio ad
 
 // 10 empleados IA
 const AGENTS = [
-  {id:'nora',    name:'Nora',    role:'Directora general · reparte el trabajo',       f:1, x:2,    y:1.7, color:'#8b5cf6'},
+  {id:'alex',    name:'Alex',    role:'CEO · Mega Soft Link',                f:1, x:3.05, y:2.45, color:'#1e2a44', ceo:true},
+  {id:'nora',    name:'Nora',    role:'Directora de operaciones · reparte el trabajo', f:1, x:1.35, y:1.7, color:'#8b5cf6'},
   {id:'lars',    name:'Lars',    role:'Diseño de sistemas de cámaras',           f:1, x:6,    y:1.7, color:'#2563eb'},
   {id:'kenji',   name:'Kenji',   role:'Software, web, apps y casa inteligente',          f:1, x:7.6,  y:1.7, color:'#0ea5e9'},
   {id:'amara',   name:'Amara',   role:'Presupuestos escritos y facturación',  f:1, x:12,   y:1.7, color:'#14b8a6'},
@@ -187,7 +189,7 @@ const AGENTS = [
   {id:'tomas',   name:'Tomás',   role:'Técnico de Starlink y Wi‑Fi mesh',          f:0, x:3.8,  y:1.7, color:'#64748b'},
   {id:'leila',   name:'Leila',   role:'Ventas y evaluaciones en sitio',           f:0, x:5.9,  y:1.7, color:'#a16207'},
 ];
-AGENTS.forEach(a => { a.status = 'idle'; a.bubble = null; a.phase = Math.random()*6; a.room = roomAt(a.f, a.x, a.y).name; });
+AGENTS.forEach(a => { a.status = a.ceo ? 'ceo' : 'idle'; a.bubble = null; a.phase = Math.random()*6; a.room = roomAt(a.f, a.x, a.y).name; });
 const byId = id => AGENTS.find(a => a.id === id);
 function roomAt(f, x, y){ return ROOMS.find(r => r.f===f && x>=r.x && x<r.x+r.w && y>=r.y && y<r.y+r.d); }
 
@@ -235,7 +237,9 @@ const FLOWS = {
     ['lars','tomas','¿La red aguanta 9 cámaras PoE?',2],
     ['tomas','lars','Sí, con un switch PoE de 16 puertos',0],
     ['lars','amara','Kit de 8 + Reolink Omvi PTZ con zoom óptico',2],
-    ['amara','leila','Presupuesto escrito para el almacén',1],
+    ['amara','nora','Presupuesto escrito para el almacén',1],
+    ['nora','alex','Proyecto grande: ¿apruebas el presupuesto?',2],
+    ['alex','leila','Aprobado. Adelante con el cliente',0],
     ['leila','arturo','Firmado: coordina instalación en 2 días',2],
     ['arturo','iris','Equipo técnico asignado',3],
     ['iris','kenji','Grabación 24/7 funcionando',1],
@@ -329,17 +333,26 @@ function drawDesk(a){
   ctx.fillRect(mx-8, my-15, 16, 9); ctx.globalAlpha = 1;
 }
 function drawAgent(a){
-  const z = fz(a.f), bob = Math.sin(t*2 + a.phase) * (a.status === 'idle' ? 1 : 2.5);
+  const z = fz(a.f), bob = Math.sin(t*2 + a.phase) * (a.status === 'idle' || a.ceo ? 1 : 2.5);
   const [x, y] = iso(a.x, a.y, z);
   ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.beginPath(); ctx.ellipse(x, y, 11, 5, 0, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = a.color; ctx.beginPath(); ctx.ellipse(x, y-12+bob, 9, 12, 0, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = '#f1d3b3'; ctx.beginPath(); ctx.arc(x, y-29+bob, 7, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = a.color; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y-36+bob); ctx.lineTo(x, y-42+bob); ctx.stroke();
-  ctx.fillStyle = a.status === 'idle' ? C.muted : a.color; ctx.beginPath(); ctx.arc(x, y-43+bob, 2.5, 0, Math.PI*2); ctx.fill();
+  if (a.ceo){
+    // CEO: traje oscuro con corbata verde de la marca, sin antena (persona, no agente IA)
+    ctx.fillStyle = '#0ff39a'; ctx.beginPath(); ctx.moveTo(x, y-22+bob); ctx.lineTo(x+2.5, y-14+bob); ctx.lineTo(x, y-6+bob); ctx.lineTo(x-2.5, y-14+bob); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3b2a20'; ctx.beginPath(); ctx.arc(x, y-31+bob, 7, Math.PI, Math.PI*2); ctx.fill();
+  } else {
+    ctx.strokeStyle = a.color; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y-36+bob); ctx.lineTo(x, y-42+bob); ctx.stroke();
+    ctx.fillStyle = a.status === 'idle' ? C.muted : a.color; ctx.beginPath(); ctx.arc(x, y-43+bob, 2.5, 0, Math.PI*2); ctx.fill();
+  }
   ctx.font = '600 11px system-ui,sans-serif'; ctx.textAlign = 'center';
-  const w = ctx.measureText(a.name).width + 10;
-  ctx.fillStyle = C['label-bg']; roundRect(x - w/2, y + 6, w, 16, 8); ctx.fill();
-  ctx.fillStyle = C.label; ctx.fillText(a.name, x, y + 18);
+  if (a.ceo) topLabels.push([x, y]);
+  else {
+    const w = ctx.measureText(a.name).width + 10;
+    ctx.fillStyle = C['label-bg']; roundRect(x - w/2, y + 6, w, 16, 8); ctx.fill();
+    ctx.fillStyle = C.label; ctx.fillText(a.name, x, y + 18);
+  }
   if (a.bubble && a.bubble.until > t) bubbles.push([x, y - 52 + bob, a.bubble.text]);
   else if (a.status === 'working') bubbles.push([x, y - 52 + bob, 'Trabajando…']);
 }
@@ -449,7 +462,14 @@ function drawSign(){
 }
 
 // ---------- Mensajes en tránsito ----------
-const packets = []; let bubbles = [];
+const packets = []; let bubbles = [], topLabels = [];
+function drawCeoLabel([x, y]){
+  ctx.font = '700 11px system-ui,sans-serif'; ctx.textAlign = 'center';
+  const label = 'Alex · CEO', w = ctx.measureText(label).width + 12;
+  ctx.fillStyle = '#04122e'; roundRect(x - w/2, y + 6, w, 17, 8); ctx.fill();
+  ctx.strokeStyle = '#0ff39a'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#0ff39a'; ctx.fillText(label, x, y + 18.5);
+}
 let msgCount = 0, doneCount = 0, speed = 1, running = false;
 function agentPt(a){ const [x, y] = iso(a.x, a.y, fz(a.f) + 25); return [x, y]; }
 function drawPackets(){
@@ -479,8 +499,9 @@ function frame(now){
   const dt = Math.min((now - last)/1000, .05) * speed; last = now; t += dt;
   for (let i = packets.length - 1; i >= 0; i--){ const p = packets[i]; p.k += dt / p.dur; if (p.k >= 1){ packets.splice(i, 1); p.resolve(); } }
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore();
-  bubbles = [];
+  bubbles = []; topLabels = [];
   drawElevator(); drawFloor(0); drawFloor(1); drawCams();
+  topLabels.forEach(drawCeoLabel);
   drawSign(); drawDish();
   drawPackets();
   bubbles.forEach(b => drawBubble(...b));
@@ -495,7 +516,7 @@ function send(from, to, text){
     from.bubble = {text, until: t + 2.4}; msgCount++; updateStats();
   });
 }
-function setStatus(a, s){ a.status = s; renderRoster(); }
+function setStatus(a, s){ a.status = a.ceo ? 'ceo' : s; renderRoster(); }
 async function runFlow(key){
   running = true; document.getElementById('run').disabled = true;
   const label = document.querySelector(`#task option[value="${key}"]`).textContent;
@@ -561,7 +582,7 @@ function askTeam(q){
   showAnswer('<p class="meta">El equipo está trabajando en tu petición…</p>');
   log(`Nueva petición: ${esc(cut(q, 120))}`, true);
   const url = `/api/tarea?q=${encodeURIComponent(q)}&sesion=${encodeURIComponent(sesion)}`;
-  const terminar = () => { busy(false); AGENTS.forEach(a => a.status = 'idle'); renderRoster(); };
+  const terminar = () => { busy(false); AGENTS.forEach(a => a.status = a.ceo ? 'ceo' : 'idle'); renderRoster(); };
   const manejar = e => {
     if (e.tipo === 'mensaje'){
       const from = who(e.de), to = who(e.para); if (!from || !to) return;
@@ -571,6 +592,7 @@ function askTeam(q){
       const a = byId(e.agente); if (a) setStatus(a, LIVE_STATUS[e.estado] || 'idle');
     } else if (e.tipo === 'final'){
       doneCount++; updateStats();
+      if (/aprobaci[oó]n[^\n]{0,60}Alex|Alex[^\n]{0,40}aprob/i.test(e.texto)) { const n = byId('nora'), al = byId('alex'); send(n, al, 'Requiere tu aprobación'); log('<b>Nora</b> → <b>Alex</b>: requiere aprobación del CEO'); }
       showAnswer(md(e.texto) + `<p class="meta">${e.uso.llamadas} llamadas al modelo · ${e.uso.entrada.toLocaleString('es')} tokens de entrada · ${e.uso.salida.toLocaleString('es')} de salida</p>`);
       log('Respuesta entregada', true);
     } else if (e.tipo === 'error'){
@@ -612,7 +634,7 @@ function log(html, sys){
   li.innerHTML = `<span class="t">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</span>` + (sys ? `<span class="sys">${html}</span>` : html);
   logEl.appendChild(li); logEl.scrollTop = logEl.scrollHeight;
 }
-const STATUS = {idle:'Disponible', working:'Trabajando', talking:'Comunicando'};
+const STATUS = {idle:'Disponible', working:'Trabajando', talking:'Comunicando', ceo:'CEO'};
 function renderRoster(){
   const ul = document.getElementById('roster'); ul.innerHTML = '';
   for (const f of [1, 0]){
