@@ -7,7 +7,7 @@
 <style>
 :root{
   --bg:#eef1f4; --panel:#ffffff; --ink:#151a23; --muted:#667085; --line:#dde2e8;
-  --accent:#2563eb; --ok:#059669; --warn:#d97706;
+  --accent:#1d5cf5; --ok:#0b7a4c; --warn:#d97706;
   --floor:#f3f4f6; --floor-alt:#e9ecef; --grid:rgba(20,30,50,.05);
   --slab-top:#d9dee5; --slab-l:#b9c1cc; --slab-r:#a7b0bd;
   --glass:rgba(125,196,235,.16); --glass-edge:rgba(70,150,210,.75); --mullion:rgba(70,150,210,.35);
@@ -19,7 +19,7 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0c1017; --panel:#141a24; --ink:#e6e9ef; --muted:#97a1b1; --line:#263042;
-    --accent:#6b9bff; --ok:#34d399; --warn:#fbbf24;
+    --accent:#7fb0ff; --ok:#30d158; --warn:#fbbf24;
     --floor:#1b2230; --floor-alt:#182030; --grid:rgba(255,255,255,.04);
     --slab-top:#2a3242; --slab-l:#222a38; --slab-r:#1b2230;
     --glass:rgba(110,190,240,.10); --glass-edge:rgba(120,200,255,.65); --mullion:rgba(120,200,255,.25);
@@ -31,7 +31,7 @@
 }
 :root[data-theme="dark"]{
   --bg:#0c1017; --panel:#141a24; --ink:#e6e9ef; --muted:#97a1b1; --line:#263042;
-  --accent:#6b9bff; --ok:#34d399; --warn:#fbbf24;
+  --accent:#7fb0ff; --ok:#30d158; --warn:#fbbf24;
   --floor:#1b2230; --floor-alt:#182030; --grid:rgba(255,255,255,.04);
   --slab-top:#2a3242; --slab-l:#222a38; --slab-r:#1b2230;
   --glass:rgba(110,190,240,.10); --glass-edge:rgba(120,200,255,.65); --mullion:rgba(120,200,255,.25);
@@ -80,17 +80,18 @@ button:disabled{opacity:.5;cursor:default}
 <body>
 <header>
   <h1>Mega Soft Link</h1>
-  <p>Empresa de informática operada por inteligencia artificial: un edificio moderno de dos plantas con departamentos de vidrio y 10 empleados de IA. Asigna una tarea y observa cómo colaboran entre plantas a través del ascensor.</p>
+  <p>Cámaras de seguridad, Starlink, Wi‑Fi, casas inteligentes y software · Fulshear, Katy y Houston. Oficina virtual con 10 empleados de IA en un edificio de vidrio de dos plantas: asigna un trabajo y observa cómo colaboran.</p>
 </header>
 <main>
   <section class="card" id="stage">
     <canvas id="office" aria-label="Edificio isométrico de dos plantas con departamentos de vidrio"></canvas>
     <div class="toolbar">
       <select id="task" aria-label="Tarea">
-        <option value="incident">Incidencia: servidor de un cliente caído</option>
-        <option value="webapp">Proyecto: tienda online para un cliente</option>
-        <option value="quote">Presupuesto de red y software</option>
-        <option value="security">Auditoría de ciberseguridad</option>
+        <option value="homecams">Kit de 4 cámaras para una casa</option>
+        <option value="starlink">Starlink y Wi‑Fi mesh en un rancho</option>
+        <option value="business">Cámaras 24/7 para un almacén</option>
+        <option value="support">Soporte: cámaras sin imagen en la app</option>
+        <option value="web">Web y casa inteligente</option>
       </select>
       <button class="primary" id="run">Asignar tarea</button>
       <button id="speed">Velocidad ×1</button>
@@ -121,13 +122,13 @@ const readColors = () => { const s = getComputedStyle(document.documentElement);
 // Departamentos de vidrio por planta (x, y, ancho, fondo en la cuadrícula)
 const ROOMS = [
   {f:1, name:'Dirección',      x:0,  y:0, w:4, d:3},
-  {f:1, name:'Desarrollo',     x:4,  y:0, w:6, d:3},
-  {f:1, name:'Datos',          x:10, y:0, w:4, d:3},
-  {f:1, name:'Proyectos',      x:0,  y:3, w:5, d:3},
+  {f:1, name:'Ingeniería',     x:4,  y:0, w:6, d:3},
+  {f:1, name:'Presupuestos',   x:10, y:0, w:4, d:3},
+  {f:1, name:'Coordinación',   x:0,  y:3, w:5, d:3},
   {f:1, name:'Sala de juntas', x:5,  y:3, w:4, d:3},
-  {f:1, name:'Diseño',         x:9,  y:3, w:5, d:3},
+  {f:1, name:'Marketing',      x:9,  y:3, w:5, d:3},
   {f:0, name:'Técnico',        x:0,  y:0, w:8, d:3},
-  {f:0, name:'Centro de datos', x:8,  y:0, w:6, d:3},
+  {f:0, name:'Sala de equipos', x:8,  y:0, w:6, d:3},
   {f:0, name:'Soporte',        x:0,  y:3, w:5, d:3},
   {f:0, name:'Cafetería',      x:5,  y:3, w:9, d:3},
 ];
@@ -135,16 +136,16 @@ const ELEV = {x:-1.5, y:0.6, w:1.1, d:1.1}; // ascensor panorámico de vidrio ad
 
 // 10 empleados IA
 const AGENTS = [
-  {id:'nora',    name:'Nora',    role:'Directora general · orquestadora',       f:1, x:2,    y:1.7, color:'#8b5cf6'},
-  {id:'lars',    name:'Lars',    role:'Desarrollo backend y APIs',           f:1, x:6,    y:1.7, color:'#2563eb'},
-  {id:'kenji',   name:'Kenji',   role:'Desarrollo web y apps',          f:1, x:7.6,  y:1.7, color:'#0ea5e9'},
-  {id:'amara',   name:'Amara',   role:'Datos, costes e informes',  f:1, x:12,   y:1.7, color:'#14b8a6'},
-  {id:'arturo',  name:'Arturo',  role:'Jefe de proyectos',                    f:1, x:2.5,  y:4.7, color:'#e11d48'},
-  {id:'camille', name:'Camille', role:'Diseño UX y marketing',             f:1, x:11.5, y:4.7, color:'#f59e0b'},
-  {id:'sofia',   name:'Sofía',   role:'Atención al cliente y soporte',             f:0, x:2.5,  y:4.7, color:'#22c55e'},
-  {id:'iris',    name:'Iris',    role:'Calidad y pruebas (QA)',        f:0, x:1.6,  y:1.7, color:'#ec4899'},
-  {id:'tomas',   name:'Tomás',   role:'Redes y ciberseguridad',          f:0, x:3.8,  y:1.7, color:'#64748b'},
-  {id:'leila',   name:'Leila',   role:'Ventas y presupuestos',           f:0, x:5.9,  y:1.7, color:'#a16207'},
+  {id:'nora',    name:'Nora',    role:'Directora general · reparte el trabajo',       f:1, x:2,    y:1.7, color:'#8b5cf6'},
+  {id:'lars',    name:'Lars',    role:'Diseño de sistemas de cámaras',           f:1, x:6,    y:1.7, color:'#2563eb'},
+  {id:'kenji',   name:'Kenji',   role:'Software, web, apps y casa inteligente',          f:1, x:7.6,  y:1.7, color:'#0ea5e9'},
+  {id:'amara',   name:'Amara',   role:'Presupuestos escritos y facturación',  f:1, x:12,   y:1.7, color:'#14b8a6'},
+  {id:'arturo',  name:'Arturo',  role:'Agenda de instalaciones',                    f:1, x:2.5,  y:4.7, color:'#e11d48'},
+  {id:'camille', name:'Camille', role:'Marketing y galería de trabajos',             f:1, x:11.5, y:4.7, color:'#f59e0b'},
+  {id:'sofia',   name:'Sofía',   role:'Atención al cliente EN/ES y chat',             f:0, x:2.5,  y:4.7, color:'#22c55e'},
+  {id:'iris',    name:'Iris',    role:'Técnica de cámaras y grabadores',        f:0, x:1.6,  y:1.7, color:'#ec4899'},
+  {id:'tomas',   name:'Tomás',   role:'Técnico de Starlink y Wi‑Fi mesh',          f:0, x:3.8,  y:1.7, color:'#64748b'},
+  {id:'leila',   name:'Leila',   role:'Ventas y evaluaciones en sitio',           f:0, x:5.9,  y:1.7, color:'#a16207'},
 ];
 AGENTS.forEach(a => { a.status = 'idle'; a.bubble = null; a.phase = Math.random()*6; a.room = roomAt(a.f, a.x, a.y).name; });
 const byId = id => AGENTS.find(a => a.id === id);
@@ -163,53 +164,61 @@ const PROPS = [
 
 // Flujos de trabajo: [de, a, mensaje, segundos de trabajo del receptor]
 const FLOWS = {
-  incident:[
-    ['sofia','nora','Cliente urgente: su servidor no responde',1],
-    ['nora','tomas','Diagnostica la red y el servidor del cliente',3],
-    ['tomas','nora','Disco lleno y un ataque de fuerza bruta bloqueado',0],
-    ['nora','lars','Libera espacio y rota los registros',3],
-    ['lars','tomas','Servicio levantado, ¿refuerzas el firewall?',2],
-    ['tomas','iris','Firewall actualizado: verifica el servicio',2],
-    ['iris','nora','Todo operativo, tiempo de caída: 18 min',0],
-    ['nora','amara','Informe de la incidencia para el cliente',2],
-    ['amara','sofia','Informe listo para enviar',0],
-    ['sofia','nora','Cliente informado y conforme',0],
+  homecams:[
+    ['sofia','leila','Chat en vivo: cliente en Katy quiere cámaras en casa',1],
+    ['leila','lars','Evaluación en sitio: puerta, entrada y patio',3],
+    ['lars','amara','Diseño: kit de 4 cámaras + grabador NVR',2],
+    ['amara','leila','Presupuesto por escrito listo',1],
+    ['leila','nora','Cliente aprobó el presupuesto',0],
+    ['nora','arturo','Agenda la instalación esta semana',2],
+    ['arturo','iris','Instalación el jueves a las 9:00',3],
+    ['iris','kenji','Cámaras y NVR conectados a la TV por HDMI',1],
+    ['kenji','iris','App configurada en los teléfonos de la familia',2],
+    ['iris','camille','Fotos del trabajo terminado',2],
+    ['camille','sofia','Publicado en la galería',0],
+    ['sofia','nora','Cliente feliz: alertas llegando a su teléfono',0],
   ],
-  webapp:[
-    ['leila','nora','Contrato firmado: tienda online para un cliente',1],
-    ['nora','arturo','Planifica el proyecto: 6 semanas',3],
-    ['arturo','camille','Diseña la interfaz y la identidad',3],
-    ['camille','kenji','Diseños aprobados, a maquetar',3],
-    ['arturo','lars','API de pagos, catálogo y pedidos',3],
-    ['lars','kenji','API publicada en el entorno de pruebas',2],
-    ['kenji','iris','Tienda lista para pruebas',3],
-    ['iris','arturo','Pruebas superadas: 0 errores críticos',1],
-    ['arturo','tomas','Despliega en producción con SSL',2],
-    ['tomas','leila','Tienda en línea: puedes facturar',0],
+  starlink:[
+    ['sofia','leila','Rancho en Fulshear sin internet estable',1],
+    ['leila','tomas','Evalúa techo, poste y cobertura del patio',3],
+    ['tomas','amara','Starlink en poste + 3 nodos Wi‑Fi mesh',2],
+    ['amara','leila','Presupuesto escrito con equipo oficial',1],
+    ['leila','arturo','Aprobado: pide el equipo y agenda',2],
+    ['arturo','tomas','Equipo Starlink recibido, instalación el lunes',3],
+    ['tomas','iris','Cableado oculto listo, prueba de velocidad',2],
+    ['iris','nora','220 Mbps en casa y patio',0],
+    ['nora','sofia','Confirma con el cliente y cierra el servicio',0],
   ],
-  quote:[
-    ['sofia','leila','Una empresa pide presupuesto de red y software',1],
-    ['leila','arturo','¿Cuántas horas estimas?',2],
-    ['arturo','lars','Estima el desarrollo a medida',2],
-    ['arturo','tomas','Estima red, cableado y equipos',2],
-    ['lars','arturo','120 horas de desarrollo',0],
-    ['tomas','arturo','24 puntos de red y 2 servidores',0],
-    ['arturo','amara','Calcula costes y margen',2],
-    ['amara','leila','Total: 14.800 €, margen del 32 %',1],
-    ['leila','nora','¿Apruebas el presupuesto?',1],
-    ['nora','leila','Aprobado, envíalo',0],
-    ['leila','sofia','Presupuesto enviado al cliente',0],
+  business:[
+    ['leila','nora','Almacén en Houston: muelles, mostrador y stock',1],
+    ['nora','lars','Diseña sistema de 8 cámaras + PTZ',3],
+    ['lars','tomas','¿La red aguanta 9 cámaras PoE?',2],
+    ['tomas','lars','Sí, con un switch PoE de 16 puertos',0],
+    ['lars','amara','Kit de 8 + Reolink Omvi PTZ con zoom óptico',2],
+    ['amara','leila','Presupuesto escrito para el almacén',1],
+    ['leila','arturo','Firmado: coordina instalación en 2 días',2],
+    ['arturo','iris','Equipo técnico asignado',3],
+    ['iris','kenji','Grabación 24/7 funcionando',1],
+    ['kenji','nora','App del equipo con alertas de personas y vehículos',0],
   ],
-  security:[
-    ['nora','tomas','Auditoría de ciberseguridad para un cliente',3],
-    ['tomas','lars','Revisa vulnerabilidades del código',3],
-    ['lars','tomas','2 dependencias desactualizadas',0],
-    ['tomas','iris','Prueba de intrusión controlada',3],
-    ['iris','tomas','Contraseñas débiles en 3 cuentas',0],
-    ['tomas','amara','Prepara el informe de riesgos',2],
-    ['amara','camille','Dale formato de presentación',2],
-    ['camille','nora','Informe de auditoría listo',0],
-    ['nora','leila','Ofrece el plan de mantenimiento',0],
+  support:[
+    ['sofia','iris','Cliente: las cámaras no se ven en la app',1],
+    ['iris','tomas','El NVR graba bien, ¿problema de Wi‑Fi?',2],
+    ['tomas','iris','Router reiniciado y canal Wi‑Fi cambiado',0],
+    ['iris','kenji','Revisa la app del cliente',2],
+    ['kenji','sofia','App reconectada, imagen en vivo otra vez',0],
+    ['sofia','amara','Registra el caso: en garantía, sin costo',1],
+    ['amara','nora','Caso cerrado en 25 minutos',0],
+  ],
+  web:[
+    ['leila','nora','Un cliente quiere web y casa inteligente',1],
+    ['nora','camille','Diseña la web del negocio',3],
+    ['camille','kenji','Diseños listos para programar',3],
+    ['nora','lars','Planifica luces, cerraduras y sensores inteligentes',2],
+    ['lars','kenji','Integra la casa inteligente con la app',3],
+    ['kenji','iris','Web y automatizaciones para probar',2],
+    ['iris','arturo','Todo funciona: agenda la entrega',1],
+    ['arturo','leila','Entrega hecha: puedes facturar',0],
   ],
 };
 
@@ -362,6 +371,24 @@ function drawFloor(f){
   ROOMS.filter(r => r.f === f).sort((a, b) => (a.x + a.w/2 + a.y + a.d/2) - (b.x + b.w/2 + b.y + b.d/2)).forEach(drawRoom);
 }
 
+// Antena Starlink sobre el ascensor
+function drawDish(){
+  const cx = ELEV.x + ELEV.w/2, cy = ELEV.y + ELEV.d/2, z = LEVEL + WALL;
+  const [x, y] = iso(cx, cy, z);
+  ctx.strokeStyle = C.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 14); ctx.stroke();
+  ctx.save(); ctx.translate(x, y - 18); ctx.rotate(-.35);
+  ctx.fillStyle = '#f4f6f9'; ctx.strokeStyle = '#9aa3b2'; ctx.lineWidth = 1;
+  ctx.fillRect(-13, -8, 26, 16); ctx.strokeRect(-13, -8, 26, 16); ctx.restore();
+}
+// Cámaras de seguridad en las esquinas del edificio
+function drawCams(){
+  for (const f of [0, 1]) for (const [cx, cy] of [[W, 0], [0, D], [W, D]]){
+    const [x, y] = iso(cx, cy, fz(f) + WALL - 4);
+    ctx.fillStyle = '#16191f'; ctx.fillRect(x - 2, y - 2, 4, 6);
+    ctx.fillStyle = '#e3e6eb'; ctx.beginPath(); ctx.ellipse(x, y + 6, 6, 4, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = Math.sin(t * 4 + cx + f) > 0 ? '#ff4d4f' : '#5d1416'; ctx.beginPath(); ctx.arc(x + 2, y + 6, 1.4, 0, Math.PI*2); ctx.fill();
+  }
+}
 // Rótulo del edificio sobre la azotea
 function drawSign(){
   const [x, y] = iso(W * .62, 0, LEVEL + WALL + 120);
@@ -369,7 +396,7 @@ function drawSign(){
   const txt = 'MEGA SOFT LINK', w = ctx.measureText(txt).width + 28;
   ctx.fillStyle = C['dark-top']; roundRect(x - w/2, y - 26, w, 36, 8); ctx.fill();
   ctx.strokeStyle = C['glass-edge']; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#7dd3fc'; ctx.fillText(txt, x, y - 1);
+  ctx.fillStyle = '#7cf2b6'; ctx.fillText(txt, x, y - 1);
 }
 
 // ---------- Mensajes en tránsito ----------
@@ -404,8 +431,8 @@ function frame(now){
   for (let i = packets.length - 1; i >= 0; i--){ const p = packets[i]; p.k += dt / p.dur; if (p.k >= 1){ packets.splice(i, 1); p.resolve(); } }
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore();
   bubbles = [];
-  drawElevator(); drawFloor(0); drawFloor(1);
-  drawSign();
+  drawElevator(); drawFloor(0); drawFloor(1); drawCams();
+  drawSign(); drawDish();
   drawPackets();
   bubbles.forEach(b => drawBubble(...b));
   requestAnimationFrame(frame);
