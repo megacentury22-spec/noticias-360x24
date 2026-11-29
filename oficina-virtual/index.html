@@ -132,6 +132,7 @@ button:disabled{opacity:.5;cursor:default}
       <textarea id="ask" maxlength="4000" placeholder="Ej.: Tengo una tienda en Katy con almacén y quiero ver mostrador, muelles y estacionamiento desde el teléfono. ¿Qué me recomiendan y cómo sería el proceso?"></textarea>
       <div class="row">
         <button class="primary" id="askBtn" type="submit">Enviar al equipo</button>
+        <button id="stopBtn" type="button" hidden>Detener</button>
         <button id="newChat" type="button">Nueva conversación</button>
         <span class="pill" id="mode">Comprobando agentes…</span>
       </div>
@@ -150,6 +151,7 @@ button:disabled{opacity:.5;cursor:default}
     <div class="card"><h2>Registro de colaboración</h2><ul id="log"></ul></div>
   </aside>
 </main>
+<script src="agentes.js"></script>
 <script>
 (() => {
 const TW = 56, TH = 28, W = 14, D = 6, WALL = 40, LEVEL = 340;
@@ -558,71 +560,144 @@ function md(src){
   }
   flush(); return out.join('');
 }
-let live = false, sesion = 'web';
+let live = false, modo = null, sample = null, sesion = 'web', historial = [], ctl = null;
 try { sesion = localStorage.getItem('msl-sesion') || (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); localStorage.setItem('msl-sesion', sesion); } catch {}
-const modeEl = document.getElementById('mode'), answerEl = document.getElementById('answer');
+const modeEl = document.getElementById('mode'), answerEl = document.getElementById('answer'), stopBtn = document.getElementById('stopBtn');
 async function checkLive(){
-  if (!location.protocol.startsWith('http')) return setMode(false);
-  try { const r = await fetch('/api/estado'); const j = await r.json(); setMode(j.ia, j.modelo); } catch { setMode(false); }
+  // 1) Servidor propio con clave de Anthropic (npm start)
+  if (location.protocol.startsWith('http')){
+    try { const r = await fetch('/api/estado'); const j = await r.json(); if (j.ia) return setMode('servidor', j.modelo); } catch {}
+  }
+  // 2) Página publicada en Claude: los agentes usan la cuenta de Claude de quien la abre
+  if (window.claude?.use && window.MSL_AGENTES){
+    setMode(null, null, 'Conectando con Claude…');
+    try {
+      const s = await window.claude.use('sample');
+      const lim = s ? await s.limits().catch(() => null) : null;
+      if (s && lim?.tools){ sample = s; return setMode('claude'); }
+    } catch {}
+  }
+  setMode(null);
 }
-function setMode(on, modelo){
-  live = !!on; modeEl.className = 'pill' + (live ? ' on' : '');
-  modeEl.textContent = live ? `Agentes reales conectados · ${modelo}` : 'Modo demostración (sin servidor de IA)';
+function setMode(m, modelo, texto){
+  modo = m; live = !!m; modeEl.className = 'pill' + (live ? ' on' : '');
+  modeEl.textContent = texto || (m === 'servidor' ? `Agentes reales conectados · ${modelo}` : m === 'claude' ? 'Agentes reales · con tu cuenta de Claude' : 'Modo demostración (sin IA conectada)');
 }
 function showAnswer(html){ answerEl.innerHTML = html; answerEl.classList.add('show'); }
-function busy(on){ running = on; for (const id of ['run','askBtn']) document.getElementById(id).disabled = on; }
+function busy(on){ running = on; for (const id of ['run','askBtn']) document.getElementById(id).disabled = on; stopBtn.hidden = !(on && modo === 'claude'); }
 const LIVE_STATUS = {trabajando:'working', disponible:'idle'};
+const terminar = () => { busy(false); AGENTS.forEach(a => a.status = a.ceo ? 'ceo' : 'idle'); renderRoster(); };
+// Pinta en la oficina los eventos del equipo (mismo formato en los dos modos)
+function manejar(e){
+  if (e.tipo === 'mensaje'){
+    const from = who(e.de), to = who(e.para); if (!from || !to) return;
+    send(from, to, cut(e.texto, 60));
+    log(`<b>${esc(from.name)}</b> → <b>${esc(to.name)}</b>${e.interno ? ' <i>(consulta)</i>' : ''}: ${esc(cut(e.texto, 280))}`);
+  } else if (e.tipo === 'estado'){
+    const a = byId(e.agente); if (a) setStatus(a, LIVE_STATUS[e.estado] || 'idle');
+  } else if (e.tipo === 'final'){
+    doneCount++; updateStats();
+    if (/aprobaci[oó]n[^\n]{0,60}Alex|Alex[^\n]{0,40}aprob/i.test(e.texto)) { send(byId('nora'), byId('alex'), 'Requiere tu aprobación'); log('<b>Nora</b> → <b>Alex</b>: requiere aprobación del CEO'); }
+    const meta = e.uso ? `${e.uso.llamadas} llamadas al modelo · ${e.uso.entrada.toLocaleString('es')} tokens de entrada · ${e.uso.salida.toLocaleString('es')} de salida`
+                       : `${e.especialistas} especialista${e.especialistas === 1 ? '' : 's'} trabajaron en esta respuesta`;
+    showAnswer(md(e.texto) + `<p class="meta">${meta}</p>`);
+    log('Respuesta entregada', true);
+  } else if (e.tipo === 'error'){
+    showAnswer(`<p class="err">${esc(e.texto)}</p>`); log(`Error: ${esc(e.texto)}`, true);
+  }
+}
 function askTeam(q){
   if (!live){
-    showAnswer(`<h2>Agentes reales no conectados</h2><p>Para que el equipo responda de verdad, inicia el servidor con tu clave de Anthropic:</p>
-      <p><code>cd servidor && npm install && ANTHROPIC_API_KEY=tu_clave npm start</code></p><p>Después abre <code>http://localhost:3000</code>. Mientras tanto puedes ver una demostración con «Asignar tarea».</p>`);
+    showAnswer(`<h2>Agentes reales no conectados</h2><p>Hay dos formas de activarlos:</p>
+      <ul><li>Abre la versión publicada de la oficina en Claude: los agentes usan tu cuenta de Claude.</li>
+      <li>O inicia el servidor con tu clave de Anthropic: <code>cd servidor && npm install && ANTHROPIC_API_KEY=tu_clave npm start</code> y abre <code>http://localhost:3000</code>.</li></ul>
+      <p>Mientras tanto puedes ver una demostración con «Asignar tarea».</p>`);
     return;
   }
   busy(true);
-  showAnswer('<p class="meta">El equipo está trabajando en tu petición…</p>');
+  showAnswer('<p class="meta">El equipo está trabajando en tu petición… (puede tardar uno o dos minutos)</p>');
   log(`Nueva petición: ${esc(cut(q, 120))}`, true);
-  const url = `/api/tarea?q=${encodeURIComponent(q)}&sesion=${encodeURIComponent(sesion)}`;
-  const terminar = () => { busy(false); AGENTS.forEach(a => a.status = a.ceo ? 'ceo' : 'idle'); renderRoster(); };
-  const manejar = e => {
-    if (e.tipo === 'mensaje'){
-      const from = who(e.de), to = who(e.para); if (!from || !to) return;
-      send(from, to, cut(e.texto, 60));
-      log(`<b>${esc(from.name)}</b> → <b>${esc(to.name)}</b>${e.interno ? ' <i>(consulta)</i>' : ''}: ${esc(cut(e.texto, 280))}`);
-    } else if (e.tipo === 'estado'){
-      const a = byId(e.agente); if (a) setStatus(a, LIVE_STATUS[e.estado] || 'idle');
-    } else if (e.tipo === 'final'){
-      doneCount++; updateStats();
-      if (/aprobaci[oó]n[^\n]{0,60}Alex|Alex[^\n]{0,40}aprob/i.test(e.texto)) { const n = byId('nora'), al = byId('alex'); send(n, al, 'Requiere tu aprobación'); log('<b>Nora</b> → <b>Alex</b>: requiere aprobación del CEO'); }
-      showAnswer(md(e.texto) + `<p class="meta">${e.uso.llamadas} llamadas al modelo · ${e.uso.entrada.toLocaleString('es')} tokens de entrada · ${e.uso.salida.toLocaleString('es')} de salida</p>`);
-      log('Respuesta entregada', true);
-    } else if (e.tipo === 'error'){
-      showAnswer(`<p class="err">${esc(e.texto)}</p>`); log(`Error: ${esc(e.texto)}`, true);
-    }
-  };
-  (async () => {
-    try {
-      const r = await fetch(url);
-      if (!r.ok){ let m = `Error ${r.status}`; try { m = (await r.json()).error || m; } catch {} showAnswer(`<p class="err">${esc(m)}</p>`); return; }
-      const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
-      for (;;){
-        const {value, done} = await reader.read(); if (done) break;
-        buf += dec.decode(value, {stream: true});
-        let i; while ((i = buf.indexOf('\n\n')) >= 0){
-          const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
-          for (const line of chunk.split('\n')) if (line.startsWith('data: ')) manejar(JSON.parse(line.slice(6)));
-        }
-      }
-    } catch (err) {
-      showAnswer('<p class="err">Se perdió la conexión con el servidor de agentes. Inténtalo de nuevo.</p>');
-    } finally { terminar(); }
-  })();
+  (modo === 'claude' ? askConClaude(q) : askServidor(q)).finally(terminar);
 }
+async function askServidor(q){
+  const url = `/api/tarea?q=${encodeURIComponent(q)}&sesion=${encodeURIComponent(sesion)}`;
+  try {
+    const r = await fetch(url);
+    if (!r.ok){ let m = `Error ${r.status}`; try { m = (await r.json()).error || m; } catch {} showAnswer(`<p class="err">${esc(m)}</p>`); return; }
+    const reader = r.body.getReader(), dec = new TextDecoder(); let buf = '';
+    for (;;){
+      const {value, done} = await reader.read(); if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i; while ((i = buf.indexOf('\n\n')) >= 0){
+        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+        for (const line of chunk.split('\n')) if (line.startsWith('data: ')) manejar(JSON.parse(line.slice(6)));
+      }
+    }
+  } catch { showAnswer('<p class="err">Se perdió la conexión con el servidor de agentes. Inténtalo de nuevo.</p>'); }
+}
+const ERRORES_CLAUDE = {
+  not_granted: 'No se dio permiso para que la oficina use Claude. Recarga la página si quieres permitirlo.',
+  sampling_disabled: 'Claude no está disponible para esta cuenta.',
+  rate_limited: 'Se alcanzó el límite de uso de Claude. Inténtalo de nuevo más tarde.',
+  session_expired: 'Tu sesión de Claude caducó. Vuelve a iniciar sesión.',
+  refused: 'Claude no puede ayudar con esa petición. Prueba a formularla de otra manera.',
+  tools_unavailable: 'Esta vista no permite que los agentes se repartan el trabajo.',
+};
+// Modo "Claude en la página": Nora coordina con una herramienta que pone a trabajar a cada especialista.
+async function askConClaude(q){
+  const A = window.MSL_AGENTES, ids = Object.keys(A.especialistas);
+  ctl = new AbortController();
+  const ocupados = new Map(); let usados = new Set();
+  const ocupar = id => { const n = (ocupados.get(id) || 0) + 1; ocupados.set(id, n); if (n === 1) manejar({tipo:'estado', agente:id, estado:'trabajando'}); };
+  const liberar = id => { const n = (ocupados.get(id) || 1) - 1; ocupados.set(id, n); if (n === 0) manejar({tipo:'estado', agente:id, estado:'disponible'}); };
+  const resumen = t => t.replace(/[#*_`>]/g, '').replace(/\s+/g, ' ').trim();
+  const asignar = {
+    name: 'asignar_tarea',
+    description: 'Asigna una parte del trabajo a un especialista del equipo y devuelve su resultado completo. Llama a varias en la misma ronda para trabajos independientes.',
+    inputSchema: { type: 'object', properties: {
+      empleado: { type: 'string', enum: ids, description: 'Identificador del especialista.' },
+      instrucciones: { type: 'string', description: 'Qué debe hacer, con todo el contexto necesario y el formato esperado.' } },
+      required: ['empleado', 'instrucciones'] },
+    async execute(input, {signal}){
+      const id = String(input.empleado || ''), ins = String(input.instrucciones || '').trim();
+      if (!A.especialistas[id]) throw new Error('Empleado no válido. Usa uno de: ' + ids.join(', '));
+      if (!ins) throw new Error('Faltan las instrucciones.');
+      if (usados.size >= 6 && !usados.has(id)) throw new Error('Ya participan suficientes especialistas: entrega la respuesta final.');
+      usados.add(id);
+      manejar({tipo:'mensaje', de:'nora', para:id, texto:ins});
+      ocupar(id);
+      try {
+        const {text} = await sample(`${A.especialistas[id].prompt}\n\n---\nTAREA QUE TE ASIGNA NORA:\n${ins}`, {signal, cache: false});
+        manejar({tipo:'mensaje', de:id, para:'nora', texto:resumen(text)});
+        return text.slice(0, 30000);
+      } finally { liberar(id); }
+    },
+  };
+  const contexto = historial.length ? 'Conversación previa con esta persona (para contexto):\n' +
+    historial.map((h, i) => `${i + 1}. Pregunta: ${h.pregunta}\n   Respuesta (resumen): ${cut(resumen(h.respuesta), 600)}`).join('\n') + '\n\n' : '';
+  manejar({tipo:'mensaje', de:'usuario', para:'nora', texto:q});
+  ocupar('nora');
+  try {
+    const {text} = await sample(`${A.directora}\n\n---\n${contexto}Nueva petición:\n${q}`, {tools: [asignar], modelTier: 'complex', signal: ctl.signal});
+    // Con herramientas, text incluye las notas de cada ronda; la respuesta final empieza en "## Respuesta"
+    const i = text.lastIndexOf('## Respuesta'), final = i >= 0 ? text.slice(i) : text;
+    historial = [...historial, {pregunta: q, respuesta: final}].slice(-6);
+    manejar({tipo:'mensaje', de:'nora', para:'usuario', texto:'Respuesta lista'});
+    manejar({tipo:'final', texto: final, especialistas: usados.size});
+  } catch (e) {
+    if (e?.code === 'cancelled'){ showAnswer('<p class="meta">Petición detenida.</p>'); log('Petición detenida', true); return; }
+    if (['not_granted','sampling_disabled','tools_unavailable'].includes(e?.code)) setMode(null);
+    manejar({tipo:'error', texto: ERRORES_CLAUDE[e?.code] || 'Algo falló al hablar con Claude. Inténtalo de nuevo.'});
+  } finally { liberar('nora'); ctl = null; }
+}
+stopBtn.onclick = () => ctl?.abort();
 document.getElementById('askForm').onsubmit = ev => {
   ev.preventDefault(); const q = document.getElementById('ask').value.trim();
   if (q && !running) askTeam(q);
 };
 document.getElementById('newChat').onclick = () => {
-  if (live) fetch(`/api/historial/borrar?sesion=${encodeURIComponent(sesion)}`).catch(() => {});
+  if (modo === 'servidor') fetch(`/api/historial/borrar?sesion=${encodeURIComponent(sesion)}`).catch(() => {});
+  historial = [];
   document.getElementById('ask').value = ''; answerEl.classList.remove('show'); answerEl.innerHTML = '';
   log('Nueva conversación', true);
 };

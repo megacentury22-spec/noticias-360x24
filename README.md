@@ -44,6 +44,16 @@ La carpeta `servidor/` convierte a los 10 empleados en agentes reales que usan C
 - La oficina muestra en vivo quién habla con quién, quién está trabajando y la respuesta final, con el consumo de tokens.
 - Recuerda los últimos 6 intercambios de cada visitante; «Nueva conversación» borra ese historial.
 
+### Verlos trabajar
+
+1. **En Claude (sin servidor ni clave):** abre la oficina publicada como página de Claude. Los agentes trabajan con la
+   cuenta de Claude de quien la abre (la primera vez pide permiso). Escribe tu pregunta en «Pregúntale al equipo».
+2. **Con tu propio servidor:** sigue la puesta en marcha de abajo.
+3. **Demostración:** sin IA conectada, el botón «Asignar tarea» reproduce trabajos de ejemplo.
+
+Si cambias los perfiles en `servidor/agentes.js`, ejecuta `npm run perfiles` para actualizar `oficina-virtual/agentes.js`,
+que usa la versión publicada en Claude.
+
 ### Puesta en marcha
 
 ```bash

@@ -162,7 +162,7 @@ CÓMO COORDINAS
 ${NORMAS}`;
 }
 
-export function promptEspecialista(id) {
+export function promptEspecialista(id, { conConsultas = true } = {}) {
   const companeros = ESPECIALISTAS.filter((x) => x !== id)
     .map((x) => `- ${x}: ${EMPLEADOS[x].nombre}, ${EMPLEADOS[x].cargo}`).join('\n');
   return `${EMPLEADOS[id].perfil}
@@ -173,9 +173,9 @@ Trabajas en el equipo de Nora, la directora de operaciones, que te asigna tareas
 y accionable, en Markdown breve (títulos cortos y listas), sin saludos ni despedidas. Ve al grano: tu resultado lo revisará
 Nora antes de llegar al cliente.
 
-Si necesitas un dato que es especialidad de otra persona, puedes usar consultar_companero (máximo 2 consultas):
+${conConsultas ? `Si necesitas un dato que es especialidad de otra persona, puedes usar consultar_companero (máximo 2 consultas):
 ${companeros}
-
+` : ''}
 ${NORMAS}`;
 }
 
