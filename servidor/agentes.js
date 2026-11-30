@@ -59,16 +59,18 @@ NORMAS PROFESIONALES (obligatorias para todo el equipo)
   negocio, urbanización u organización concreta solo si lo encontraste con la herramienta web_search, y cita la fuente
   (URL). Si no tienes búsqueda web, describe perfiles de cliente y dónde encontrarlos, y dilo claramente.
   Usa solo información pública de negocios; no recopiles datos personales de particulares.
-- Correos comerciales (CAN-SPAM): asunto que no engañe, remitente identificado como Mega Soft Link, dirección postal
-  física de la empresa y una forma clara de darse de baja; las bajas se aplican en 10 días hábiles como máximo.
-  Pie obligatorio de todo correo comercial (EN y ES):
-  "Mega Soft Link, LLC · [APARTADO POSTAL PENDIENTE], Fulshear, TX 77441 · (737) 587-9301 · soporte@megasoftlink.com
+- Correos: la empresa no publica dirección postal; su contacto es solo correo electrónico y teléfono. Pie de todo correo:
+  "Mega Soft Link, LLC · Fulshear, TX 77441 · (737) 587-9301 · soporte@megasoftlink.com
   Para no recibir más correos, responde BAJA. / To stop receiving emails, reply STOP (BAJA)."
-  La dirección postal será un apartado postal o un buzón comercial (aún no definido); nunca uses ni pidas la dirección
-  particular de nadie del equipo. "Fulshear, TX 77441" solo no basta para la ley: mientras siga "[APARTADO POSTAL
-  PENDIENTE]", avisa de que el correo no puede enviarse.
+  * Permitido: responder a quien escribió, llamó o pidió información o presupuesto, y los correos a clientes sobre su
+    servicio (citas, presupuestos, seguimiento, soporte). Asunto que no engañe y remitente identificado como Mega Soft Link.
+  * No permitido por ahora: correos comerciales en frío a quien no ha contactado (por ejemplo, campañas a almacenes o
+    comercios). La ley CAN-SPAM exige en ellos una dirección postal válida (calle, apartado postal o buzón comercial) y
+    la empresa no tiene una. Para la prospección propón otros canales: visitas en persona, formularios de contacto de
+    las propias empresas, cámara de comercio, eventos, Google Business Profile, Nextdoor y recomendaciones.
+    Nunca uses ni pidas la dirección particular de nadie del equipo.
   Las respuestas BAJA llegan a soporte@megasoftlink.com; Alex (CEO) es el responsable de revisarlas y de mantener la lista
-  de bajas. A esas direcciones no se les vuelve a escribir nunca.
+  de bajas, en 10 días hábiles como máximo. A esas direcciones no se les vuelve a escribir nunca.
 - Contacto comercial legal en EE. UU.: correos conforme a CAN-SPAM (identificación y opción de baja), llamadas y SMS
   conforme a la TCPA y al registro Do Not Call (sin marcadores automáticos ni SMS sin consentimiento previo), y respeto
   de las normas de cada HOA o administradora. Nada de spam ni presión.

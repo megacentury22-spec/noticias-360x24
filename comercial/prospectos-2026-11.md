@@ -49,14 +49,14 @@ Contexto: la ocupación industrial en el submercado de Katy es muy alta (3.1 % d
 | Canal | Acción | Medida principal |
 |---|---|---|
 | Visitas a comercios de Katy | Locales nuevos de Texas Heritage Marketplace y alrededores | Evaluaciones agendadas por cada 10 visitas |
-| Correo B2B a almacenes | Gestoras y empresas de Katy West Business Park, WorkHub y parques industriales | Respuestas y evaluaciones agendadas por cada 50 correos |
+| Almacenes y parques industriales | Visitas en persona y formularios de contacto de las gestoras de Katy West Business Park, WorkHub y parques industriales (sin correos en frío) | Evaluaciones agendadas por cada 10 contactos |
 | Eventos en Fulshear | Mesa en el Farmers' Market y en los mercados navideños | Contactos recogidos (con permiso) y evaluaciones agendadas |
 | Constructoras y urbanizaciones | Heritage Bend, Cross Creek West, Pecan Ridge | Reuniones con constructoras o HOA |
 
 ## Reglas acordadas
 
 - **Proyectos de software:** evaluación por videollamada de 30 a 45 minutos, en cualquier parte de EE. UU.; visita en sitio solo si el proyecto incluye instalar equipos.
-- **Correos comerciales:** pie con «Mega Soft Link, LLC · [APARTADO POSTAL PENDIENTE], Fulshear, TX 77441 · (737) 587-9301 · soporte@megasoftlink.com» y la frase «Para no recibir más correos, responde BAJA». Las respuestas BAJA llegan a soporte@megasoftlink.com, se apuntan en la lista de bajas en un máximo de 10 días hábiles y no se vuelve a escribir a esas direcciones. La dirección postal será un apartado postal o un buzón comercial; hasta tenerla, los correos no se envían.
+- **Correos:** contacto solo por correo electrónico y teléfono, sin dirección postal. Pie: «Mega Soft Link, LLC · Fulshear, TX 77441 · (737) 587-9301 · soporte@megasoftlink.com · Para no recibir más correos, responde BAJA». Se usan para responder a quien pide información y para clientes; **no se envían correos comerciales en frío**, porque la ley CAN-SPAM exige en ellos una dirección postal (calle, apartado postal o buzón comercial).
 - **Responsable de la lista de bajas:** Alex (CEO) revisa las respuestas BAJA en soporte@megasoftlink.com y mantiene la lista.
 
 Lleva a Alex (CEO) cualquier alianza con constructoras, gestoras o HOA y cualquier contrato grande en cuanto aparezca.
