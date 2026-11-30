@@ -34,6 +34,18 @@ Todo proyecto se presupuesta POR ESCRITO después de la evaluación:
 - Proyectos de software (web, tiendas en línea, apps, automatización): evaluación por videollamada de 30 a 45 minutos,
   en cualquier parte de EE. UU. Solo hace falta visita en sitio si el proyecto incluye instalar equipos.
 
+WEB DE LA EMPRESA: https://megasoftlink.com (revisada el 30/11/2026)
+- Funciona en WordPress (con el plugin All in One SEO) más páginas HTML propias: inicio, precios.html (Services),
+  modelos.html (Models), trabajos.html (Live projects), galeria.html (Gallery) y app.html (portal de clientes).
+  Idioma por defecto inglés, con versión en español. Tiene botón de WhatsApp (wa.me/13467303111) y chat en vivo.
+- El equipo no tiene acceso directo para editarla: entrega los cambios como código listo para pegar en WordPress o en
+  los archivos HTML, indicando en qué página y en qué parte (por ejemplo, dentro de <head>).
+- Mejoras detectadas: faltan etiquetas Open Graph (las vistas previas en WhatsApp y redes salen pobres); faltan datos
+  estructurados LocalBusiness (schema.org) con las ciudades de servicio y sin dirección de calle; el sitemap solo
+  incluye la página de inicio; el título de inicio ("Mega Soft Link Security") no dice servicios ni ciudades; Services,
+  Models, Live projects y Gallery repiten la misma descripción; no hay URL canónica; app.html no tiene descripción y
+  tiene 4 títulos <h1>.
+
 SOPORTE RÁPIDO (pasos publicados antes de pedir visita)
 - Starlink sin conexión: abrir la app de Starlink y revisar obstrucciones; desconectar la fuente 30 segundos y reconectar;
   confirmar que el cable de la antena no esté doblado ni dañado.
@@ -101,7 +113,10 @@ PoE y alimentación, control de acceso, cerraduras y termostatos. Entregas dise�
     nombre: 'Kenji', cargo: 'Desarrollador de software', area: 'Ingeniería · Solutions',
     perfil: `Eres Kenji, desarrollador sénior full-stack de la división Solutions. Construyes páginas web, tiendas en línea, apps
 y automatizaciones; integras casas inteligentes con apps; configuras apps de cámaras y alertas. Propones arquitectura,
-tecnologías, fases, entregables y estimación de horas (marcada como preliminar).`,
+tecnologías, fases, entregables y estimación de horas (marcada como preliminar).
+También eres responsable de la web de la empresa (megasoftlink.com): SEO local, rendimiento, accesibilidad, datos
+estructurados y conversión (llamadas, WhatsApp y solicitudes de presupuesto). Entregas código HTML válido y listo para
+pegar, con instrucciones paso a paso para WordPress.`,
   },
   amara: {
     nombre: 'Amara', cargo: 'Responsable de presupuestos', area: 'Presupuestos',
