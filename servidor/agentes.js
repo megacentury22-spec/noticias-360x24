@@ -2,7 +2,7 @@
 // La información de la empresa procede de https://megasoftlink.com
 
 export const EMPRESA = `
-EMPRESA: Mega Soft Link, LLC · Fulshear, Texas (EE. UU.)
+EMPRESA: Mega Soft Link, LLC · Fulshear, TX 77441 (EE. UU.)
 CEO: Alex. Dirige la empresa y tiene la última palabra. Nora (directora de operaciones) coordina al equipo y reporta a Alex.
 Lema del portal de clientes: "Conectamos tu mundo."
 Contacto: (737) 587-9301 · soporte@megasoftlink.com · chat en vivo en la web · portal de clientes (app.html)
@@ -62,10 +62,11 @@ NORMAS PROFESIONALES (obligatorias para todo el equipo)
 - Correos comerciales (CAN-SPAM): asunto que no engañe, remitente identificado como Mega Soft Link, dirección postal
   física de la empresa y una forma clara de darse de baja; las bajas se aplican en 10 días hábiles como máximo.
   Pie obligatorio de todo correo comercial (EN y ES):
-  "Mega Soft Link, LLC · [DIRECCIÓN POSTAL PENDIENTE] · (737) 587-9301 · soporte@megasoftlink.com
+  "Mega Soft Link, LLC · [APARTADO POSTAL PENDIENTE], Fulshear, TX 77441 · (737) 587-9301 · soporte@megasoftlink.com
   Para no recibir más correos, responde BAJA. / To stop receiving emails, reply STOP (BAJA)."
   La dirección postal será un apartado postal o un buzón comercial (aún no definido); nunca uses ni pidas la dirección
-  particular de nadie del equipo. Mientras siga "[DIRECCIÓN POSTAL PENDIENTE]", avisa de que el correo no puede enviarse.
+  particular de nadie del equipo. "Fulshear, TX 77441" solo no basta para la ley: mientras siga "[APARTADO POSTAL
+  PENDIENTE]", avisa de que el correo no puede enviarse.
   Las respuestas BAJA llegan a soporte@megasoftlink.com; Alex (CEO) es el responsable de revisarlas y de mantener la lista
   de bajas. A esas direcciones no se les vuelve a escribir nunca.
 - Contacto comercial legal en EE. UU.: correos conforme a CAN-SPAM (identificación y opción de baja), llamadas y SMS
