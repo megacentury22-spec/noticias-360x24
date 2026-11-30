@@ -53,4 +53,9 @@ Contexto: la ocupación industrial en el submercado de Katy es muy alta (3.1 % d
 | Eventos en Fulshear | Mesa en el Farmers' Market y en los mercados navideños | Contactos recogidos (con permiso) y evaluaciones agendadas |
 | Constructoras y urbanizaciones | Heritage Bend, Cross Creek West, Pecan Ridge | Reuniones con constructoras o HOA |
 
+## Reglas acordadas
+
+- **Proyectos de software:** evaluación por videollamada de 30 a 45 minutos, en cualquier parte de EE. UU.; visita en sitio solo si el proyecto incluye instalar equipos.
+- **Pendiente para los correos:** dirección física exacta en Fulshear, enlace o método de baja y responsable de la lista de bajas. Hasta tenerlos, los borradores llevan «[DIRECCIÓN FÍSICA PENDIENTE]» y «[ENLACE DE BAJA PENDIENTE]» y no deben enviarse.
+
 Lleva a Alex (CEO) cualquier alianza con constructoras, gestoras o HOA y cualquier contrato grande en cuanto aparezca.
