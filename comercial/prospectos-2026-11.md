@@ -5,7 +5,7 @@ Son proyectos y organizaciones públicas, no clientes confirmados: verifica cada
 
 **Cómo contactar:** solo por canales públicos del negocio (formulario, oficina de ventas o de alquiler, cámara de comercio).
 Correos B2B conforme a CAN-SPAM (dirección física y enlace de baja); llamadas y SMS conforme a la TCPA y al registro Do Not Call.
-Contacto de Mega Soft Link para los prospectos: (737) 587-9301 · soporte@megasoftlink.com · chat en vivo en la web.
+Contacto de Mega Soft Link para los prospectos: (737) 587-9301 · llamadas y WhatsApp: +1 (346) 730-3111 · soporte@megasoftlink.com · chat en vivo en la web.
 
 ## Segmento 1 · Urbanizaciones nuevas en Fulshear
 
@@ -56,7 +56,7 @@ Contexto: la ocupación industrial en el submercado de Katy es muy alta (3.1 % d
 ## Reglas acordadas
 
 - **Proyectos de software:** evaluación por videollamada de 30 a 45 minutos, en cualquier parte de EE. UU.; visita en sitio solo si el proyecto incluye instalar equipos.
-- **Correos:** contacto solo por correo electrónico y teléfono, sin dirección postal. Pie: «Mega Soft Link, LLC · Fulshear, TX 77441 · (737) 587-9301 · soporte@megasoftlink.com · Para no recibir más correos, responde BAJA». Se usan para responder a quien pide información y para clientes; **no se envían correos comerciales en frío**, porque la ley CAN-SPAM exige en ellos una dirección postal (calle, apartado postal o buzón comercial).
+- **Correos:** contacto solo por correo electrónico y teléfono, sin dirección postal. Pie: «Mega Soft Link, LLC · Fulshear, TX 77441 · (737) 587-9301 · Llamadas y WhatsApp: +1 (346) 730-3111 · soporte@megasoftlink.com · Para no recibir más correos, responde BAJA». Se usan para responder a quien pide información y para clientes; **no se envían correos comerciales en frío**, porque la ley CAN-SPAM exige en ellos una dirección postal (calle, apartado postal o buzón comercial).
 - **Responsable de la lista de bajas:** Alex (CEO) revisa las respuestas BAJA en soporte@megasoftlink.com y mantiene la lista.
 
 Lleva a Alex (CEO) cualquier alianza con constructoras, gestoras o HOA y cualquier contrato grande en cuanto aparezca.
