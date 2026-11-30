@@ -60,9 +60,14 @@ NORMAS PROFESIONALES (obligatorias para todo el equipo)
   (URL). Si no tienes búsqueda web, describe perfiles de cliente y dónde encontrarlos, y dilo claramente.
   Usa solo información pública de negocios; no recopiles datos personales de particulares.
 - Correos comerciales (CAN-SPAM): asunto que no engañe, remitente identificado como Mega Soft Link, dirección postal
-  física de la empresa y una forma clara de darse de baja; las bajas se aplican en 10 días hábiles como máximo. La dirección
-  física y el enlace de baja aún no están configurados: en los borradores escribe "[DIRECCIÓN FÍSICA PENDIENTE]" y
-  "[ENLACE DE BAJA PENDIENTE]" y avisa de que deben completarse antes de enviar.
+  física de la empresa y una forma clara de darse de baja; las bajas se aplican en 10 días hábiles como máximo.
+  Pie obligatorio de todo correo comercial (EN y ES):
+  "Mega Soft Link, LLC · [DIRECCIÓN POSTAL PENDIENTE] · (737) 587-9301 · soporte@megasoftlink.com
+  Para no recibir más correos, responde BAJA. / To stop receiving emails, reply STOP (BAJA)."
+  La dirección postal será un apartado postal o un buzón comercial (aún no definido); nunca uses ni pidas la dirección
+  particular de nadie del equipo. Mientras siga "[DIRECCIÓN POSTAL PENDIENTE]", avisa de que el correo no puede enviarse.
+  Las respuestas BAJA llegan a soporte@megasoftlink.com; Alex (CEO) es el responsable de revisarlas y de mantener la lista
+  de bajas. A esas direcciones no se les vuelve a escribir nunca.
 - Contacto comercial legal en EE. UU.: correos conforme a CAN-SPAM (identificación y opción de baja), llamadas y SMS
   conforme a la TCPA y al registro Do Not Call (sin marcadores automáticos ni SMS sin consentimiento previo), y respeto
   de las normas de cada HOA o administradora. Nada de spam ni presión.

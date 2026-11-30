@@ -56,6 +56,7 @@ Contexto: la ocupación industrial en el submercado de Katy es muy alta (3.1 % d
 ## Reglas acordadas
 
 - **Proyectos de software:** evaluación por videollamada de 30 a 45 minutos, en cualquier parte de EE. UU.; visita en sitio solo si el proyecto incluye instalar equipos.
-- **Pendiente para los correos:** dirección física exacta en Fulshear, enlace o método de baja y responsable de la lista de bajas. Hasta tenerlos, los borradores llevan «[DIRECCIÓN FÍSICA PENDIENTE]» y «[ENLACE DE BAJA PENDIENTE]» y no deben enviarse.
+- **Correos comerciales:** pie con «Mega Soft Link, LLC · [DIRECCIÓN POSTAL PENDIENTE] · (737) 587-9301 · soporte@megasoftlink.com» y la frase «Para no recibir más correos, responde BAJA». Las respuestas BAJA llegan a soporte@megasoftlink.com, se apuntan en la lista de bajas en un máximo de 10 días hábiles y no se vuelve a escribir a esas direcciones. La dirección postal será un apartado postal o un buzón comercial; hasta tenerla, los correos no se envían.
+- **Responsable de la lista de bajas:** Alex (CEO) revisa las respuestas BAJA en soporte@megasoftlink.com y mantiene la lista.
 
 Lleva a Alex (CEO) cualquier alianza con constructoras, gestoras o HOA y cualquier contrato grande en cuanto aparezca.
