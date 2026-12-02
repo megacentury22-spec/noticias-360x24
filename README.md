@@ -57,6 +57,10 @@ La carpeta `servidor/` convierte a los 11 agentes (del CEO a soporte) en agentes
   propone canales locales. Con el servidor propio ambas usan búsqueda web (centrada en Fulshear, TX) y citan la fuente
   de cada prospecto; sin búsqueda web no inventan nombres: describen perfiles y dónde encontrarlos. El contacto
   comercial respeta CAN-SPAM, la TCPA y el registro Do Not Call. Para desactivar la búsqueda: `BUSQUEDA_WEB=no`.
+- **Informe del equipo:** panel propio bajo el edificio. Muestra en vivo a quién se le asignó cada parte y quién ya
+  terminó; al final, el informe de Nora (Resumen ejecutivo, Análisis, Recomendación, Riesgos y supuestos, Próximos pasos
+  con responsable y plazo, Reparto del trabajo y Decisión de Alex) y el aporte completo de cada especialista.
+  Botón «Copiar informe» y los 8 últimos informes guardados en el navegador.
 - Recuerda los últimos 6 intercambios de cada visitante; «Nueva conversación» borra ese historial.
 
 ### Verlos trabajar

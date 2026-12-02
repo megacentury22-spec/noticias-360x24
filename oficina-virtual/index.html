@@ -52,8 +52,9 @@ header{max-width:1240px;margin:0 auto;padding:16px 16px 8px}
 .brand .tag{margin:4px 0 0;font-size:12px;letter-spacing:.22em;color:#c9d3e0}
 .brand p{margin:8px 0 0;color:#a9b4c4;max-width:72ch;font-size:14px}
 @media (max-width:560px){.brand{flex-direction:column;align-items:flex-start;gap:10px}.brand h1{font-size:23px}}
-main{max-width:1240px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
-@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:'stage side' 'inf side';gap:16px;align-items:start}
+#stage{grid-area:stage}.side{grid-area:side}#informe{grid-area:inf}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:'stage' 'inf' 'side'}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
 #stage{overflow:hidden}
 canvas{display:block;width:100%}
@@ -104,8 +105,33 @@ button:disabled{opacity:.5;cursor:default}
 .ask .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pill{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .pill.on{color:var(--ok);border-color:var(--ok)}
-#answer{border-top:1px solid var(--line);padding:4px 16px 16px;display:none}
+#informe .ih{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);margin:0;font-size:16px}
+#informe .ih .sp{flex:1}
+#informe .ih button{font-size:13px;padding:5px 10px}
+#informe .vacio{padding:18px 16px;color:var(--muted)}
+#progreso{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+#progreso:empty{display:none}
+.paso{display:flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 3px}
+.paso .face{width:22px;height:22px}
+.paso.trabajando{border-color:var(--warn);color:var(--warn)}
+.paso.listo{border-color:var(--ok);color:var(--ok)}
+#answer{padding:4px 16px 8px;display:none}
 #answer.show{display:block}
+#aportes{padding:0 16px 8px}
+#aportes:empty{display:none}
+#aportes > h3{font-size:14px;margin:14px 0 8px}
+#aportes details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+#aportes summary{cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:600;font-size:14px}
+#aportes summary .face{width:26px;height:26px}
+#aportes .cuerpo{padding:0 14px 10px;font-size:14px}
+#aportes .cuerpo h2,#aportes .cuerpo h3{font-size:14px;margin:10px 0 4px}
+#aportes .cuerpo table{border-collapse:collapse;display:block;overflow-x:auto}
+#aportes .cuerpo td,#aportes .cuerpo th{border:1px solid var(--line);padding:4px 8px;text-align:left}
+#histWrap{border-top:1px solid var(--line);padding:10px 16px}
+#histWrap summary{cursor:pointer;font-size:13px;color:var(--muted)}
+#hist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+#hist button{width:100%;text-align:left;font-size:13px;display:grid;gap:2px}
+#hist small{color:var(--muted)}
 #answer h2{font-size:16px;margin:16px 0 6px}
 #answer h3{font-size:14px;margin:12px 0 4px}
 #answer p,#answer li{max-width:75ch}
@@ -159,7 +185,14 @@ button:disabled{opacity:.5;cursor:default}
         <span class="pill" id="mode">Comprobando agentes…</span>
       </div>
     </form>
+  </section>
+  <section class="card" id="informe" aria-labelledby="infTitulo">
+    <h2 class="ih"><span id="infTitulo">Informe del equipo</span><span class="pill" id="infEstado">Sin informes todavía</span><span class="sp"></span><button type="button" id="copiar" hidden>Copiar informe</button></h2>
+    <p class="vacio" id="infVacio">Aquí aparecerá el informe del equipo: resumen ejecutivo, análisis, recomendación, riesgos y próximos pasos, con el aporte completo de cada especialista. Escribe tu pregunta arriba o pulsa una de las ideas.</p>
+    <div id="progreso" aria-live="polite"></div>
     <div id="answer" aria-live="polite"></div>
+    <div id="aportes"></div>
+    <details id="histWrap" hidden><summary id="histTit">Informes anteriores</summary><ul id="hist"></ul></details>
   </section>
   <aside class="side">
     <div class="card">
@@ -841,6 +874,11 @@ async function runFlow(key){
   doneCount++; updateStats();
   log(`Tarea entregada: ${label}`, true);
   running = false; document.getElementById('run').disabled = false;
+  inf.q = label; inf.aportes = new Map(); progresoEl.innerHTML = ''; aportesEl.innerHTML = ''; document.getElementById('copiar').hidden = true;
+  showAnswer(`<h2>Demostración: ${esc(label)}</h2><p class="meta">Esto es una simulación con mensajes de ejemplo para ver cómo colabora el equipo; no es un análisis real.</p><ol>`
+    + FLOWS[key].map(([f2, t2, tx]) => `<li><b>${esc(byId(f2).name)} → ${esc(byId(t2).name)}:</b> ${esc(tx)}</li>`).join('')
+    + `</ol><p>Para recibir un <b>informe real</b> con análisis, recomendación y próximos pasos, escribe tu pregunta en «Pregúntale al equipo».</p>`);
+  estadoInforme('Demostración terminada');
 }
 
 // ---------- Agentes reales (servidor con Claude) ----------
@@ -889,7 +927,77 @@ function setMode(m, modelo, texto){
   modo = m; live = !!m; modeEl.className = 'pill' + (live ? ' on' : '');
   modeEl.textContent = texto || (m === 'servidor' ? `Agentes reales conectados · ${modelo}` : m === 'claude' ? 'Agentes reales · con tu cuenta de Claude' : 'Modo demostración (sin IA conectada)');
 }
-function showAnswer(html){ answerEl.innerHTML = html; answerEl.classList.add('show'); }
+function showAnswer(html){ answerEl.innerHTML = html; answerEl.classList.add('show'); document.getElementById('infVacio').hidden = true; }
+// Informe: progreso en vivo, aportes de cada especialista e historial
+const inf = { q: '', aportes: new Map(), texto: '' };
+const infEstado = document.getElementById('infEstado'), progresoEl = document.getElementById('progreso'), aportesEl = document.getElementById('aportes');
+function estadoInforme(txt, cls){ infEstado.textContent = txt; infEstado.className = 'pill' + (cls ? ' ' + cls : ''); }
+function verInforme(){ document.getElementById('informe').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); }
+function nuevoInforme(q){
+  inf.q = q; inf.aportes = new Map(); inf.texto = '';
+  progresoEl.innerHTML = ''; aportesEl.innerHTML = ''; document.getElementById('copiar').hidden = true;
+  estadoInforme('El equipo está trabajando…');
+}
+function pintarProgreso(){
+  progresoEl.innerHTML = '';
+  for (const [id, ap] of inf.aportes){
+    const a = byId(id); if (!a) continue;
+    const el = document.createElement('span'); el.className = 'paso ' + (ap.texto ? 'listo' : 'trabajando');
+    el.innerHTML = retrato(a, 22); el.append(`${a.name} · ${ap.texto ? 'listo' : 'trabajando'}`);
+    progresoEl.append(el);
+  }
+}
+function registrarAporte(id, texto, instrucciones){
+  const ap = inf.aportes.get(id) || {}; if (instrucciones) ap.ins = instrucciones; if (texto) ap.texto = texto;
+  inf.aportes.set(id, ap); pintarProgreso();
+}
+function pintarAportes(aportes){
+  aportesEl.innerHTML = '';
+  const lista = [...aportes].filter(([, ap]) => ap.texto); if (!lista.length) return;
+  const h = document.createElement('h3'); h.textContent = 'Aporte de cada especialista'; aportesEl.append(h);
+  for (const [id, ap] of lista){
+    const a = byId(id); if (!a) continue;
+    const d = document.createElement('details'), sm = document.createElement('summary');
+    sm.innerHTML = retrato(a, 26); sm.append(a.ceo ? `${a.name} — CEO · decisión` : `${a.name} — ${a.role}`);
+    const c = document.createElement('div'); c.className = 'cuerpo';
+    c.innerHTML = (ap.ins ? `<p class="meta"><b>Encargo:</b> ${esc(cut(ap.ins, 400))}</p>` : '') + md(ap.texto);
+    d.append(sm, c); aportesEl.append(d);
+  }
+}
+function textoCompleto(){
+  let t2 = `Pregunta: ${inf.q}\n\n${inf.texto}`;
+  for (const [id, ap] of inf.aportes) if (ap.texto) t2 += `\n\n--- Aporte de ${byId(id)?.name || id} ---\n${ap.texto}`;
+  return t2;
+}
+let historialInf = [];
+try { historialInf = JSON.parse(localStorage.getItem('msl-informes') || '[]'); } catch { historialInf = []; }
+function guardarInforme(){
+  historialInf = [{q: inf.q, texto: inf.texto, aportes: [...inf.aportes].filter(([, ap]) => ap.texto), fecha: new Date().toISOString()}, ...historialInf].slice(0, 8);
+  try { localStorage.setItem('msl-informes', JSON.stringify(historialInf)); } catch {}
+  pintarHistorial();
+}
+function pintarHistorial(){
+  const w = document.getElementById('histWrap'), ul = document.getElementById('hist'); ul.innerHTML = '';
+  w.hidden = !historialInf.length; document.getElementById('histTit').textContent = `Informes anteriores (${historialInf.length})`;
+  historialInf.forEach(h => {
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+    const q = document.createElement('span'); q.textContent = cut(h.q, 90);
+    const f = document.createElement('small'); f.textContent = new Date(h.fecha).toLocaleString('es');
+    b.append(q, f); b.onclick = () => {
+      inf.q = h.q; inf.texto = h.texto; inf.aportes = new Map(h.aportes); progresoEl.innerHTML = '';
+      showAnswer(`<p class="meta"><b>Pregunta:</b> ${esc(h.q)}</p>` + md(h.texto)); pintarAportes(inf.aportes);
+      document.getElementById('copiar').hidden = false; estadoInforme('Informe guardado · ' + new Date(h.fecha).toLocaleDateString('es'), 'on'); verInforme();
+    };
+    li.append(b); ul.append(li);
+  });
+}
+document.getElementById('copiar').onclick = async ev => {
+  const b = ev.currentTarget;
+  try { await navigator.clipboard.writeText(textoCompleto()); b.textContent = 'Copiado'; }
+  catch { const r = document.createRange(); r.selectNodeContents(answerEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selecciona y copia'; }
+  setTimeout(() => b.textContent = 'Copiar informe', 2000);
+};
+pintarHistorial();
 function busy(on){ if (on) volverTodos(); running = on; for (const id of ['run','askBtn']) document.getElementById(id).disabled = on; stopBtn.hidden = !(on && modo === 'claude'); }
 const LIVE_STATUS = {trabajando:'working', disponible:'idle'};
 const terminar = () => { busy(false); AGENTS.forEach(a => a.status = a.ceo ? 'ceo' : 'idle'); renderRoster(); };
@@ -897,6 +1005,8 @@ const terminar = () => { busy(false); AGENTS.forEach(a => a.status = a.ceo ? 'ce
 function manejar(e){
   if (e.tipo === 'mensaje'){
     const from = who(e.de), to = who(e.para); if (!from || !to) return;
+    if (e.de === 'nora' && e.para !== 'usuario' && !e.interno) registrarAporte(e.para, null, e.texto);
+    if (e.para === 'nora' && e.de !== 'usuario' && e.resultado) registrarAporte(e.de, e.resultado);
     send(from, to, cut(e.texto, 60));
     log(`<b>${esc(from.name)}</b> → <b>${esc(to.name)}</b>${e.interno ? ' <i>(consulta)</i>' : ''}: ${esc(cut(e.texto, 280))}`);
   } else if (e.tipo === 'estado'){
@@ -909,10 +1019,13 @@ function manejar(e){
     doneCount++; updateStats();
     const meta = e.uso ? `${e.uso.llamadas} llamadas al modelo · ${e.uso.entrada.toLocaleString('es')} tokens de entrada · ${e.uso.salida.toLocaleString('es')} de salida`
                        : `${e.especialistas} especialista${e.especialistas === 1 ? '' : 's'} trabajaron en esta respuesta`;
-    showAnswer(md(e.texto) + `<p class="meta">${meta}</p>`);
-    log('Respuesta entregada', true);
+    inf.texto = e.texto;
+    showAnswer(`<p class="meta"><b>Pregunta:</b> ${esc(inf.q)}</p>` + md(e.texto) + `<p class="meta">${meta}</p>`);
+    pintarAportes(inf.aportes); progresoEl.innerHTML = ''; guardarInforme();
+    document.getElementById('copiar').hidden = false; estadoInforme('Informe listo', 'on'); verInforme();
+    log('Informe entregado: <a href="#informe">ver informe</a>', true);
   } else if (e.tipo === 'error'){
-    showAnswer(`<p class="err">${esc(e.texto)}</p>`); log(`Error: ${esc(e.texto)}`, true);
+    showAnswer(`<p class="err">${esc(e.texto)}</p>`); log(`Error: ${esc(e.texto)}`, true); estadoInforme('No se pudo completar');
   }
 }
 function askTeam(q){
@@ -924,7 +1037,9 @@ function askTeam(q){
     return;
   }
   busy(true);
-  showAnswer('<p class="meta">El equipo está trabajando en tu petición… (puede tardar uno o dos minutos)</p>');
+  nuevoInforme(q);
+  showAnswer(`<p class="meta"><b>Pregunta:</b> ${esc(q)}</p><p class="meta">El equipo está trabajando en tu petición. El informe aparecerá aquí en uno o dos minutos; arriba verás a quién le toca cada parte.</p>`);
+  verInforme();
   log(`Nueva petición: ${esc(cut(q, 120))}`, true);
   (modo === 'claude' ? askConClaude(q) : askServidor(q)).finally(terminar);
 }
@@ -977,7 +1092,7 @@ async function askConClaude(q){
       ocupar(id);
       try {
         const {text} = await sample(`${A.especialistas[id].prompt}\n\n---\nTAREA QUE TE ASIGNA NORA:\n${ins}`, {signal, cache: false});
-        manejar({tipo:'mensaje', de:id, para:'nora', texto:resumen(text)});
+        manejar({tipo:'mensaje', de:id, para:'nora', texto:resumen(text), resultado:text});
         return text.slice(0, 30000);
       } finally { liberar(id); }
     },
@@ -998,7 +1113,7 @@ async function askConClaude(q){
       ocupar('alex');
       try {
         const {text} = await sample(`${A.ceo}\n\n---\nAsunto: ${asunto}\n\nRecomendación de Nora: ${rec || '(sin recomendación)'}`, {signal, cache: false});
-        manejar({tipo:'mensaje', de:'alex', para:'nora', texto:resumen(text)});
+        manejar({tipo:'mensaje', de:'alex', para:'nora', texto:resumen(text), resultado:text});
         return text.slice(0, 8000);
       } finally { liberar('alex'); }
     },
@@ -1010,7 +1125,8 @@ async function askConClaude(q){
   try {
     const {text} = await sample(`${A.directora}\n\n---\n${contexto}Nueva petición:\n${q}`, {tools: [asignar, consultarCeo], modelTier: 'complex', signal: ctl.signal});
     // Con herramientas, text incluye las notas de cada ronda; la respuesta final empieza en "## Respuesta"
-    const i = text.lastIndexOf('## Respuesta'), final = i >= 0 ? text.slice(i) : text;
+    let i = text.lastIndexOf('## Resumen ejecutivo'); if (i < 0) i = text.lastIndexOf('## Respuesta');
+    const final = i >= 0 ? text.slice(i) : text;
     historial = [...historial, {pregunta: q, respuesta: final}].slice(-6);
     manejar({tipo:'mensaje', de:'nora', para:'usuario', texto:'Respuesta lista'});
     manejar({tipo:'final', texto: final, especialistas: usados.size});

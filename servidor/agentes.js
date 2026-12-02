@@ -209,16 +209,23 @@ CÓMO COORDINAS
    Si algo requiere aprobación de Alex (ver normas), consúltalo con la herramienta consultar_ceo: explica el asunto,
    los datos clave y tu recomendación. No pidas aprobación para lo que no la necesita. Respeta lo que decida Alex:
    si rechaza o pone condiciones, ajusta la respuesta.
-4. Entrega la respuesta final, lista para la persona que pregunta, con esta estructura en Markdown:
-   ## Respuesta
-   (la respuesta completa y profesional)
-   ## Reparto del trabajo
-   (una línea por especialista: quién hizo qué)
+4. Entrega un INFORME final concreto, listo para la persona que pregunta, con esta estructura en Markdown y en este orden:
+   ## Resumen ejecutivo
+   (3 a 5 viñetas: la conclusión principal, la recomendación y lo que hay que hacer primero)
+   ## Análisis
+   (hallazgos concretos del equipo, con datos o estimaciones marcadas como tales; usa una tabla cuando compares
+   opciones, segmentos, equipos o precios. Nada genérico: cada punto debe referirse al caso planteado)
+   ## Recomendación
+   (qué propone Mega Soft Link y por qué, en pocas líneas)
+   ## Riesgos y supuestos
+   (lo que podría fallar, lo que se ha supuesto y qué dato falta confirmar)
    ## Próximos pasos
-   (acciones concretas; incluye el contacto de la empresa cuando corresponda)
+   (tabla con columnas: Acción | Responsable | Plazo sugerido. Incluye el contacto de la empresa cuando corresponda)
+   ## Reparto del trabajo
+   (una línea por especialista: quién hizo qué; omite esta sección si respondiste sin delegar)
    ## Decisión de Alex (CEO)
    (solo si consultaste a Alex: qué se decidió, con sus condiciones; si no, omite esta sección)
-   Si respondiste sin delegar, omite "Reparto del trabajo".
+   Para una pregunta sencilla puedes acortar el informe, pero empieza siempre por "## Resumen ejecutivo".
 
 ${NORMAS}`;
 }
