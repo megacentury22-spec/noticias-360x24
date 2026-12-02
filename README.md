@@ -7,7 +7,7 @@ cámaras de seguridad, Starlink, Wi‑Fi mesh, casas inteligentes y software en 
 
 Edificio moderno de **dos plantas** con departamentos de **vidrio** y **11 agentes de IA**,
 en `oficina-virtual/index.html` (archivo único, sin dependencias: ábrelo en el navegador).
-Las plantas se comunican por un ascensor panorámico de vidrio con una antena Starlink encima.
+Los puestos tienen escritorio a altura real (30 in), monitor ultrapanorámico, teclado y ratón. Las plantas se comunican por un ascensor panorámico de vidrio con una antena Starlink encima.
 
 | Planta      | Departamento     | Empleado | Rol                                  |
 |-------------|------------------|----------|--------------------------------------|
@@ -23,12 +23,12 @@ Las plantas se comunican por un ascensor panorámico de vidrio con una antena St
 | Planta baja | Técnico          | Tomás    | Técnico de Starlink y Wi‑Fi mesh     |
 | Planta baja | Técnico          | Virginia | Ventas y evaluaciones en sitio       |
 
-Cada empleado es un avatar 3D moderno con aspecto propio (piel, peinado, ropa, gafas, barba, auriculares o gorra
+Cada empleado es un avatar 3D moderno y joven, con la misma estatura real (5 ft 10 in · 1,78 m) y aspecto propio (piel, peinado, ropa, gafas, barba, auriculares o gorra
 de técnico): se sientan en su silla, teclean cuando trabajan, parpadean, mueven la boca al hablar y caminan hasta el
 ascensor para subir a la azotea. La plantilla muestra un retrato 3D de cada uno; al pulsarlo se abre su ficha. El punto verde en el pecho indica que es
 un agente de IA.
 
-Además: Sala de juntas (planta 1), Cafetería y Sala de equipos (planta baja) y una **azotea** para despejarse, con
+Además: Sala de juntas (planta 1), Cafetería y Servidores IA (planta baja: armarios de cristal con nodos GPU, refrigeración líquida y barra de luz) y una **azotea** para despejarse, con
 café al aire libre (barra y sombrillas) y zona deportiva (ping-pong, canasta, esterillas de yoga y futbolín). Cuando no
 tienen trabajo, los empleados suben por el ascensor a tomar un café o jugar un rato, y vuelven a su puesto en cuanto
 llega una tarea.
