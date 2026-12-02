@@ -23,9 +23,9 @@ Las plantas se comunican por un ascensor panorámico de vidrio con una antena St
 | Planta baja | Técnico          | Tomás    | Técnico de Starlink y Wi‑Fi mesh     |
 | Planta baja | Técnico          | Virginia | Ventas y evaluaciones en sitio       |
 
-Cada empleado es una persona ilustrada con aspecto propio (piel, peinado, ropa, gafas, barba, auriculares o gorra
+Cada empleado es un avatar 3D moderno con aspecto propio (piel, peinado, ropa, gafas, barba, auriculares o gorra
 de técnico): se sientan en su silla, teclean cuando trabajan, parpadean, mueven la boca al hablar y caminan hasta el
-ascensor para subir a la azotea. La plantilla muestra un retrato de cada uno. El punto verde en el pecho indica que es
+ascensor para subir a la azotea. La plantilla muestra un retrato 3D de cada uno; al pulsarlo se abre su ficha. El punto verde en el pecho indica que es
 un agente de IA.
 
 Además: Sala de juntas (planta 1), Cafetería y Sala de equipos (planta baja) y una **azotea** para despejarse, con

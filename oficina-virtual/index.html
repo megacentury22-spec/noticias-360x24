@@ -68,7 +68,18 @@ button:disabled{opacity:.5;cursor:default}
 #roster{list-style:none;margin:0;padding:0 0 6px}
 #roster li.ag{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:6px 14px}
 #roster .dot{width:10px;height:10px;border-radius:50%}
-#roster .face{width:36px;height:36px;border-radius:50%;display:block}
+#roster .face{width:36px;height:36px;border-radius:50%;display:block;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#roster li.ag{cursor:pointer;border-radius:10px}
+#roster li.ag:hover,#roster li.ag:focus-visible{background:var(--bg);outline:none}
+.ficha{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(5,10,20,.55);padding:16px}
+.ficha[hidden]{display:none}
+.ficha-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(320px,100%);text-align:center;display:grid;gap:6px;justify-items:center;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.ficha-card .big{border-radius:50%;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.ficha-card h3{margin:8px 0 0;font-size:20px}
+.ficha-card .rol{margin:0;color:var(--ink)}
+.ficha-card .area,.ficha-card .nota{margin:0;color:var(--muted);font-size:13px}
+.ficha-card .estado{margin:4px 0}
+.ficha-card button{margin-top:8px}
 #roster .who{min-width:0}
 #roster .who b{display:block;font-size:14px}
 #roster .who span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -162,6 +173,14 @@ button:disabled{opacity:.5;cursor:default}
     <div class="card"><h2>Registro de colaboración</h2><ul id="log"></ul></div>
   </aside>
 </main>
+<div id="ficha" class="ficha" hidden role="dialog" aria-modal="true" aria-label="Ficha del empleado">
+  <div class="ficha-card">
+    <div class="foto"></div>
+    <h3></h3><p class="rol"></p><p class="area"></p><p class="estado st"></p>
+    <p class="nota">Agente de IA de Mega Soft Link</p>
+    <button type="button">Cerrar</button>
+  </div>
+</div>
 <script src="agentes.js"></script>
 <script>
 (() => {
@@ -393,7 +412,12 @@ function drawDesk(a){
   ctx.fillStyle = a.color; ctx.globalAlpha = a.status === 'working' ? .55 + .45*Math.abs(Math.sin(t*5)) : .35;
   ctx.fillRect(mx-8, my-15, 16, 9); ctx.globalAlpha = 1;
 }
-// Persona ilustrada: sentada en su puesto, de pie en la azotea o caminando
+// Aclara (k>0) u oscurece (k<0) un color hex
+function tono(hex, k){
+  const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.min(255, Math.round(k > 0 ? c + (255 - c) * k : c * (1 + k))));
+  return '#' + [n >> 16, n >> 8 & 255, n & 255].map(f).map(v => v.toString(16).padStart(2, '0')).join('');
+}
+// Persona en estilo 3D: sentada en su puesto, de pie en la azotea o caminando
 function drawPerson(a, x, y, pose){
   const L = a.look, ph = a.phase, br = Math.sin(t*2 + ph) * .6; // respiración
   const sit = pose === 'sit', walk = pose === 'walk';
@@ -428,14 +452,18 @@ function drawPerson(a, x, y, pose){
   // torso
   const torso = () => { ctx.beginPath(); ctx.moveTo(x - 6.5, hipY + 1); ctx.lineTo(x - 8.5, shY + 3); ctx.quadraticCurveTo(x - 8.5, shY, x - 5, shY);
     ctx.lineTo(x + 5, shY); ctx.quadraticCurveTo(x + 8.5, shY, x + 8.5, shY + 3); ctx.lineTo(x + 6.5, hipY + 1); ctx.closePath(); };
-  torso(); ctx.fillStyle = L.jacket || L.shirt; ctx.fill();
+  { const c = L.jacket || L.shirt, gr = ctx.createLinearGradient(x - 9, 0, x + 9, 0);
+    gr.addColorStop(0, tono(c, .22)); gr.addColorStop(.45, c); gr.addColorStop(1, tono(c, -.28));
+    torso(); ctx.fillStyle = gr; ctx.fill(); }
   if (L.jacket){ // camisa y solapas
     ctx.fillStyle = L.shirt; ctx.beginPath(); ctx.moveTo(x - 3, shY); ctx.lineTo(x + 3, shY); ctx.lineTo(x, shY + 9); ctx.closePath(); ctx.fill();
   }
   if (L.vest){ ctx.fillStyle = L.vest; ctx.globalAlpha = .9; ctx.fillRect(x - 7, shY + 4, 3, hipY - shY - 4); ctx.fillRect(x + 4, shY + 4, 3, hipY - shY - 4); ctx.globalAlpha = 1; }
   if (L.tie){ ctx.fillStyle = L.tie; ctx.beginPath(); ctx.moveTo(x - 1, shY + 1); ctx.lineTo(x + 1, shY + 1); ctx.lineTo(x + 1.6, shY + 10); ctx.lineTo(x, shY + 12); ctx.lineTo(x - 1.6, shY + 10); ctx.closePath(); ctx.fill(); }
   if (L.hoodie){ ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(x - 1.5, shY + 1); ctx.lineTo(x - 1.5, shY + 7); ctx.moveTo(x + 1.5, shY + 1); ctx.lineTo(x + 1.5, shY + 7); ctx.stroke(); }
-  torso(); ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(0,0,0,.14)'; ctx.fillRect(x + 1, shY - 2, 10, hipY - shY + 4); ctx.restore(); // sombreado
+  torso(); ctx.save(); ctx.clip(); // brillo en hombros y sombra bajo el pecho
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(x - 3, shY + 1, 6, 2.2, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(x - 9, hipY - 3, 18, 4); ctx.restore();
   // distintivo de agente de IA
   ctx.fillStyle = '#0ff39a'; ctx.globalAlpha = a.status === 'working' ? .6 + .4 * Math.sin(t*6) : .85;
   ctx.beginPath(); ctx.arc(x - 4.5, shY + 5.5, 1.5, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
@@ -449,16 +477,22 @@ function drawPerson(a, x, y, pose){
     ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(hx, hy2); ctx.stroke();
     ctx.fillStyle = L.skin; ctx.beginPath(); ctx.arc(hx, hy2 + 1, 1.9, 0, Math.PI*2); ctx.fill();
   }
-  // cuello y cabeza
-  ctx.fillStyle = L.skin; ctx.fillRect(x - 2, headY + 5, 4, 4.5);
+  // cuello y cabeza (proporción de avatar: cabeza algo mayor)
+  ctx.fillStyle = tono(L.skin, -.18); ctx.fillRect(x - 2, headY + 5, 4, 4.5);
+  ctx.save(); ctx.translate(x, headY); ctx.scale(1.14, 1.14); ctx.translate(-x, -headY);
+  const piel = ctx.createRadialGradient(x - 2.4, headY - 2.6, .5, x, headY, 9);
+  piel.addColorStop(0, tono(L.skin, .25)); piel.addColorStop(.55, L.skin); piel.addColorStop(1, tono(L.skin, -.22));
+  ctx.fillStyle = L.skin;
   ctx.beginPath(); ctx.arc(x - 6.4, headY + .8, 1.6, 0, Math.PI*2); ctx.arc(x + 6.4, headY + .8, 1.6, 0, Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(x, headY, 6.4, 7.3, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.beginPath(); ctx.ellipse(x + 2.4, headY + .5, 3.6, 6.5, 0, -1.2, 1.2); ctx.fill();
+  ctx.fillStyle = piel; ctx.beginPath(); ctx.ellipse(x, headY, 6.4, 7.3, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.10)'; ctx.beginPath(); ctx.ellipse(x, headY + 6.2, 4.2, 1.4, 0, 0, Math.PI*2); ctx.fill(); // sombra de barbilla
+  ctx.strokeStyle = tono(L.skin, -.25); ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(x + .3, headY + .8); ctx.quadraticCurveTo(x + 1.3, headY + 2.3, x, headY + 2.5); ctx.stroke(); // nariz
   // barba
   if (L.beard){ ctx.fillStyle = L.hair; ctx.globalAlpha = .85; ctx.beginPath(); ctx.ellipse(x, headY + 3.4, 5.6, 4.1, 0, 0, Math.PI); ctx.fill(); ctx.globalAlpha = 1;
     ctx.fillStyle = L.skin; ctx.beginPath(); ctx.ellipse(x, headY + 3.6, 2.2, 1, 0, 0, Math.PI*2); ctx.fill(); }
-  // pelo
-  ctx.fillStyle = L.hair;
+  // pelo con brillo
+  { const gh = ctx.createLinearGradient(x - 6, headY - 10, x + 6, headY);
+    gh.addColorStop(0, tono(L.hair, .35)); gh.addColorStop(.5, L.hair); gh.addColorStop(1, tono(L.hair, -.25)); ctx.fillStyle = gh; }
   const cap = (h = 1) => { ctx.beginPath(); ctx.ellipse(x, headY - 2.6, 6.9, 5.6 * h, 0, Math.PI, 0); ctx.lineTo(x + 6.9, headY - 1); ctx.quadraticCurveTo(x + 2, headY - 4.5, x - 6.9, headY - .6); ctx.closePath(); ctx.fill(); };
   if (L.style === 'short'){ cap(); }
   else if (L.style === 'buzz'){ ctx.globalAlpha = .8; cap(.8); ctx.globalAlpha = 1; }
@@ -474,7 +508,10 @@ function drawPerson(a, x, y, pose){
   ctx.fillStyle = '#1b1b1f'; ctx.strokeStyle = '#1b1b1f'; ctx.lineWidth = .9;
   for (const ex of [x - 2.4, x + 2.4]){
     if (blink){ ctx.beginPath(); ctx.moveTo(ex - 1, headY + .6); ctx.lineTo(ex + 1, headY + .6); ctx.stroke(); }
-    else { ctx.beginPath(); ctx.arc(ex, headY + .5, 1, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(ex + .2, headY - .1, .5, .5); ctx.fillStyle = '#1b1b1f'; }
+    else { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(ex, headY + .5, 1.55, 1.15, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#3b2416'; ctx.beginPath(); ctx.arc(ex + .15, headY + .55, .95, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#0b0b0d'; ctx.beginPath(); ctx.arc(ex + .15, headY + .55, .45, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(ex + .35, headY + .05, .45, .45); ctx.fillStyle = '#1b1b1f'; }
   }
   ctx.strokeStyle = L.hair; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(x - 3.4, headY - 1.6); ctx.lineTo(x - 1.4, headY - 1.9); ctx.moveTo(x + 1.4, headY - 1.9); ctx.lineTo(x + 3.4, headY - 1.6); ctx.stroke();
   ctx.fillStyle = 'rgba(255,110,110,.18)'; ctx.beginPath(); ctx.arc(x - 3.6, headY + 2.4, 1.4, 0, Math.PI*2); ctx.arc(x + 3.6, headY + 2.4, 1.4, 0, Math.PI*2); ctx.fill();
@@ -485,7 +522,8 @@ function drawPerson(a, x, y, pose){
   if (L.glasses){ ctx.strokeStyle = '#1f2430'; ctx.lineWidth = .8; ctx.beginPath(); ctx.arc(x - 2.4, headY + .5, 1.9, 0, Math.PI*2); ctx.moveTo(x + 4.3, headY + .5); ctx.arc(x + 2.4, headY + .5, 1.9, 0, Math.PI*2); ctx.moveTo(x - .5, headY + .4); ctx.lineTo(x + .5, headY + .4); ctx.stroke(); }
   if (L.headset){ ctx.strokeStyle = '#20242c'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(x, headY - 1, 7.4, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
     ctx.fillStyle = '#20242c'; ctx.fillRect(x - 8.2, headY - 1, 2.6, 4); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 6.9, headY + 2.5); ctx.quadraticCurveTo(x - 6, headY + 5.5, x - 2.5, headY + 4.4); ctx.stroke(); }
-  return headY;
+  ctx.restore();
+  return headY - 1.5;
 }
 function drawAgent(a){
   if (a.hidden) return;
@@ -946,6 +984,9 @@ async function askConClaude(q){
   } finally { liberar('nora'); ctl = null; }
 }
 stopBtn.onclick = () => ctl?.abort();
+{ const f = document.getElementById('ficha'), cerrar = () => { f.hidden = true; };
+  f.querySelector('button').onclick = cerrar; f.onclick = e => { if (e.target === f) cerrar(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); }); }
 document.getElementById('chips').onclick = ev => {
   const b = ev.target.closest('button[data-q]'); if (!b) return;
   const ta = document.getElementById('ask'); ta.value = b.dataset.q; ta.focus();
@@ -969,38 +1010,64 @@ function log(html, sys){
   logEl.appendChild(li); logEl.scrollTop = logEl.scrollHeight;
 }
 const STATUS = {idle:'Disponible', working:'Trabajando', talking:'Comunicando', ceo:'CEO', break:'En pausa'};
-// Retrato ilustrado (SVG) a partir del aspecto de cada persona
-function retrato(a){
-  const L = a.look, h = L.hair, sk = L.skin, top = L.jacket || L.shirt;
+// Retrato 3D (SVG) a partir del aspecto de cada persona. tam = tamaño en px
+function retrato(a, tam = 36, cls = 'face'){
+  const L = a.look, h = L.hair, sk = L.skin, top = L.jacket || L.shirt, id = a.id + tam;
+  const defs = `<defs>
+    <radialGradient id="bg-${id}" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${tono(a.color, .55)}"/><stop offset="1" stop-color="${tono(a.color, -.15)}"/></radialGradient>
+    <radialGradient id="sk-${id}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${tono(sk, .28)}"/><stop offset=".6" stop-color="${sk}"/><stop offset="1" stop-color="${tono(sk, -.25)}"/></radialGradient>
+    <linearGradient id="hr-${id}" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="${tono(h, .4)}"/><stop offset=".5" stop-color="${h}"/><stop offset="1" stop-color="${tono(h, -.3)}"/></linearGradient>
+    <linearGradient id="cl-${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${tono(top, .25)}"/><stop offset=".5" stop-color="${top}"/><stop offset="1" stop-color="${tono(top, -.3)}"/></linearGradient>
+    <clipPath id="c-${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs>`;
+  const H = `url(#hr-${id})`;
   const pelo = {
-    short:`<path d="M9 16c0-7 4-10 9-10s9 3 9 10c-2-3-5-4-9-4s-7 1-9 4z" fill="${h}"/>`,
-    buzz:`<path d="M9.5 15c0-6 4-8.5 8.5-8.5s8.5 2.5 8.5 8.5c-2-2.4-5-3.2-8.5-3.2S11.5 12.6 9.5 15z" fill="${h}" opacity=".85"/>`,
-    wavy:`<path d="M8.5 16c0-7 4-10.5 9.5-10.5S27.5 9 27.5 16c-1.5-2-3-2.5-4.5-2.5-1 1.2-3 1.7-5 1.7s-4-.5-5-1.7c-1.5 0-3 .5-4.5 2.5z" fill="${h}"/>`,
-    bun:`<circle cx="18" cy="5" r="3.6" fill="${h}"/><path d="M9 16c0-7 4-10 9-10s9 3 9 10c-2-3-5-4-9-4s-7 1-9 4z" fill="${h}"/>`,
-    ponytail:`<ellipse cx="27.5" cy="17" rx="2.5" ry="6" fill="${h}"/><path d="M9 16c0-7 4-10 9-10s9 3 9 10c-2-3-5-4-9-4s-7 1-9 4z" fill="${h}"/>`,
-    curly:`<g fill="${h}"><circle cx="11" cy="12" r="4.5"/><circle cx="18" cy="8" r="5.5"/><circle cx="25" cy="12" r="4.5"/><circle cx="9.5" cy="17" r="3.5"/><circle cx="26.5" cy="17" r="3.5"/></g>`,
-    long:`<path d="M8 27V15c0-6.5 4.5-10 10-10s10 3.5 10 10v12h-4V16c-2-2-4-3-6-3s-4 1-6 3v11z" fill="${h}"/>`,
+    short:`<path d="M27 44c0-19 10-28 23-28s23 9 23 28c-5-8-13-11-23-11s-18 3-23 11z" fill="${H}"/>`,
+    buzz:`<path d="M28 42c0-16 10-23 22-23s22 7 22 23c-5-6-13-8-22-8s-17 2-22 8z" fill="${H}" opacity=".9"/>`,
+    wavy:`<path d="M25 45c0-20 11-30 25-30s25 10 25 30c-4-6-8-7-12-7-3 3-8 5-13 5s-10-2-13-5c-4 0-8 1-12 7z" fill="${H}"/>`,
+    bun:`<circle cx="50" cy="13" r="10" fill="${H}"/><path d="M27 44c0-19 10-28 23-28s23 9 23 28c-5-8-13-11-23-11s-18 3-23 11z" fill="${H}"/>`,
+    ponytail:`<ellipse cx="76" cy="50" rx="7" ry="17" fill="${H}"/><path d="M27 44c0-19 10-28 23-28s23 9 23 28c-5-8-13-11-23-11s-18 3-23 11z" fill="${H}"/>`,
+    curly:`<g fill="${H}"><circle cx="31" cy="34" r="12"/><circle cx="50" cy="23" r="15"/><circle cx="69" cy="34" r="12"/><circle cx="27" cy="48" r="9"/><circle cx="73" cy="48" r="9"/><circle cx="40" cy="22" r="10"/><circle cx="60" cy="22" r="10"/></g>`,
+    long:`<path d="M23 78V42c0-18 12-28 27-28s27 10 27 28v36H66V45c-5-6-10-9-16-9s-11 3-16 9v33z" fill="${H}"/>`,
   }[L.style] || '';
-  const extra = (L.glasses ? `<g fill="none" stroke="#1f2430" stroke-width=".9"><circle cx="15" cy="18.5" r="2.4"/><circle cx="21" cy="18.5" r="2.4"/><path d="M17.4 18.4h1.2"/></g>` : '')
-    + (L.beard ? `<path d="M12.5 20.5c1 4 3 5.5 5.5 5.5s4.5-1.5 5.5-5.5c-1.5 1.5-3.5 2-5.5 2s-4-.5-5.5-2z" fill="${h}" opacity=".85"/>` : '')
-    + (L.headset ? `<path d="M10 17a8 8 0 0 1 16 0" fill="none" stroke="#20242c" stroke-width="1.4"/><rect x="8.5" y="16" width="2.6" height="4.5" rx="1" fill="#20242c"/>` : '')
-    + (L.cap ? `<path d="M9.5 14.5a8.5 7 0 0 1 17 0z" fill="${L.cap}"/><rect x="18" y="13.4" width="10" height="2" rx="1" fill="${L.cap}"/>` : '')
-    + (L.tie ? `<path d="M17.3 29h1.4l.8 7h-3z" fill="${L.tie}"/>` : '');
-  return `<svg class="face" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="${a.color}" opacity=".18"/>`
-    + `<clipPath id="c-${a.id}"><circle cx="18" cy="18" r="18"/></clipPath><g clip-path="url(#c-${a.id})">`
-    + `<path d="M4 38c0-7 6-10.5 14-10.5S32 31 32 38z" fill="${top}"/>`
-    + (L.jacket ? `<path d="M15.5 27.6h5L18 33z" fill="${L.shirt}"/>` : '')
-    + `<rect x="16" y="23" width="4" height="5" fill="${sk}"/><ellipse cx="18" cy="17.5" rx="7" ry="8" fill="${sk}"/>`
-    + pelo + `<circle cx="15" cy="18.5" r="1" fill="#1b1b1f"/><circle cx="21" cy="18.5" r="1" fill="#1b1b1f"/>`
-    + `<path d="M15.6 22.2q2.4 1.8 4.8 0" fill="none" stroke="#7a3b2e" stroke-width=".9" stroke-linecap="round"/>`
-    + extra + `</g></svg>`;
+  const pelosAtras = L.style === 'long' ? `<path d="M23 80V45h54v35z" fill="${tono(h, -.2)}"/>` : '';
+  const extra = (L.beard ? `<path d="M34 55c2 12 8 17 16 17s14-5 16-17c-4 4-10 6-16 6s-12-2-16-6z" fill="${H}" opacity=".9"/>` : '')
+    + (L.glasses ? `<g fill="rgba(255,255,255,.15)" stroke="#1f2430" stroke-width="2"><rect x="33" y="44" width="13" height="10" rx="4"/><rect x="54" y="44" width="13" height="10" rx="4"/><path d="M46 48h8" fill="none"/></g>` : '')
+    + (L.headset ? `<path d="M26 50a24 24 0 0 1 48 0" fill="none" stroke="#20242c" stroke-width="3.5"/><rect x="21" y="46" width="8" height="13" rx="3" fill="#20242c"/><path d="M25 59q2 9 14 8" fill="none" stroke="#20242c" stroke-width="2"/>` : '')
+    + (L.cap ? `<path d="M26 40a24 19 0 0 1 48 0z" fill="${L.cap}"/><rect x="48" y="37" width="30" height="6" rx="3" fill="${tono(L.cap, .2)}"/>` : '')
+    + (L.tie ? `<path d="M48 80h4l2 22h-8z" fill="${L.tie}"/>` : '')
+    + (L.vest ? `<path d="M22 102V88l8-6v20zM78 102V88l-8-6v20z" fill="${L.vest}"/>` : '');
+  const ojo = cx => `<ellipse cx="${cx}" cy="49" rx="4" ry="3" fill="#fff"/><circle cx="${cx + .5}" cy="49.3" r="2.4" fill="#3b2416"/><circle cx="${cx + .5}" cy="49.3" r="1.1" fill="#0b0b0d"/><circle cx="${cx + 1.4}" cy="48.2" r=".8" fill="#fff"/>`;
+  return `<svg class="${cls}" viewBox="0 0 100 100" width="${tam}" height="${tam}" aria-hidden="true">${defs}
+    <circle cx="50" cy="50" r="50" fill="url(#bg-${id})"/><g clip-path="url(#c-${id})">${pelosAtras}
+    <path d="M10 104c0-18 17-27 40-27s40 9 40 27z" fill="url(#cl-${id})"/>
+    ${L.jacket ? `<path d="M42 78h16l-8 16z" fill="${L.shirt}"/>` : ''}
+    <path d="M44 64h12v15c-2 2-4 3-6 3s-4-1-6-3z" fill="${tono(sk, -.2)}"/>
+    <circle cx="27" cy="51" r="4" fill="${sk}"/><circle cx="73" cy="51" r="4" fill="${sk}"/>
+    <ellipse cx="50" cy="47" rx="21" ry="24" fill="url(#sk-${id})"/>
+    ${pelo}${ojo(41)}${ojo(59)}
+    <path d="M37 42q4-2.5 8 0M55 42q4-2.5 8 0" fill="none" stroke="${tono(h, -.1)}" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M50 51q2.5 5 0 7" fill="none" stroke="${tono(sk, -.3)}" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="38" cy="58" rx="4" ry="2.4" fill="#ff7a7a" opacity=".18"/><ellipse cx="62" cy="58" rx="4" ry="2.4" fill="#ff7a7a" opacity=".18"/>
+    <path d="M43 62q7 5.5 14 0" fill="#fff" stroke="#7a3b2e" stroke-width="1.6" stroke-linecap="round"/>
+    ${extra}</g></svg>`;
+}
+// Ficha de perfil al pulsar en una persona de la plantilla
+function abrirFicha(a){
+  const d = document.getElementById('ficha');
+  d.querySelector('.foto').innerHTML = retrato(a, 140, 'big');
+  d.querySelector('h3').textContent = a.ceo ? `${a.name} · CEO` : a.name;
+  d.querySelector('.rol').textContent = a.role;
+  d.querySelector('.area').textContent = `${a.room} · ${FLOOR_NAMES[a.hf]}`;
+  const e = d.querySelector('.estado'); e.className = 'estado st ' + a.status; e.textContent = STATUS[a.status] || '';
+  d.hidden = false; d.querySelector('button').focus();
 }
 function renderRoster(){
   const ul = document.getElementById('roster'); ul.innerHTML = '';
   for (const f of [1, 0]){
     const h = document.createElement('li'); h.className = 'floorhead'; h.textContent = FLOOR_NAMES[f]; ul.appendChild(h);
     for (const a of AGENTS.filter(a => a.hf === f)){
-      const li = document.createElement('li'); li.className = 'ag';
+      const li = document.createElement('li'); li.className = 'ag'; li.tabIndex = 0; li.title = 'Ver ficha';
+      li.onclick = () => abrirFicha(a); li.onkeydown = e => { if (e.key === 'Enter') abrirFicha(a); };
       li.innerHTML = `${retrato(a)}<span class="who"><b>${a.name}</b><span>${a.role} · ${a.onBreak ? 'Azotea' : a.room}</span></span><span class="st ${a.status}">${STATUS[a.status]}</span>`;
       ul.appendChild(li);
     }
