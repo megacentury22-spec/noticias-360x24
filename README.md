@@ -5,13 +5,13 @@
 Oficina virtual operada por inteligencia artificial de **Mega Soft Link** (https://megasoftlink.com):
 cámaras de seguridad, Starlink, Wi‑Fi mesh, casas inteligentes y software en Fulshear, Katy y Houston (Texas).
 
-Edificio moderno de **dos plantas** con departamentos de **vidrio** y **11 agentes de IA**,
+Edificio moderno de **una sola planta** con salas de **vidrio** y **11 agentes de IA**,
 en `oficina-virtual/index.html` (archivo único, sin dependencias: ábrelo en el navegador).
-Los puestos tienen escritorio a altura real (30 in), monitor ultrapanorámico, teclado y ratón. Las plantas se comunican por un ascensor panorámico de vidrio con una antena Starlink encima.
+Los puestos tienen escritorio a altura real (30 in), monitor ultrapanorámico, teclado y ratón. Junto al edificio hay un mástil con la antena Starlink.
 
-Todos los puestos de trabajo están en la **Planta 1**: Dirección (Alex y Nora), Sala de juntas y una Oficina abierta
-con dos filas de puestos. La planta baja tiene Recepción, Almacén de equipos, Servidores IA y Cafetería; la azotea,
-café y deporte.
+Todo está en **una sola planta**: Dirección (Alex y Nora), Sala de juntas, Recepción, una Oficina abierta con dos
+filas de puestos, Cafetería, zona de Deporte (ping-pong, canasta, yoga y futbolín), Servidores IA, Almacén de equipos
+y sala de Descanso.
 
 | Puesto | Empleado | Rol |
 |---|---|---|
@@ -28,8 +28,8 @@ café y deporte.
 | Oficina abierta | Virginia | Ventas y evaluaciones en sitio |
 
 Cada empleado es un avatar 3D moderno y joven, con la misma estatura real (5 ft 10 in · 1,78 m) y aspecto propio (piel, peinado, ropa, gafas, barba, auriculares o gorra
-de técnico): se sientan en su silla, teclean cuando trabajan, parpadean, mueven la boca al hablar y caminan hasta el
-ascensor para subir a la azotea. La plantilla muestra un retrato 3D de cada uno; al pulsarlo se abre su ficha. El punto verde en el pecho indica que es
+de técnico): se sientan en su silla, teclean cuando trabajan, parpadean, mueven la boca al hablar y salen de la oficina por
+su puerta para tomar un café, jugar o descansar, y vuelven a su puesto. La plantilla muestra un retrato 3D de cada uno; al pulsarlo se abre su ficha. El punto verde en el pecho indica que es
 un agente de IA.
 
 

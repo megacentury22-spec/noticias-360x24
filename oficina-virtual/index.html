@@ -218,8 +218,8 @@ button:disabled{opacity:.5;cursor:default}
 <script src="agentes.js"></script>
 <script>
 (() => {
-const TW = 56, TH = 28, W = 14, D = 6, WALL = 40, LEVEL = 340, RAIL = 16, TOP = 2;
-const FLOOR_NAMES = ['Planta baja', 'Planta 1', 'Azotea'];
+const TW = 56, TH = 28, W = 20, D = 10, WALL = 40, LEVEL = 340, RAIL = 16, TOP = 0;
+const FLOOR_NAMES = ['Planta única'];
 const cv = document.getElementById('office'), ctx = cv.getContext('2d');
 let C = {};
 const readColors = () => { const s = getComputedStyle(document.documentElement);
@@ -228,33 +228,31 @@ const readColors = () => { const s = getComputedStyle(document.documentElement);
 
 // Departamentos de vidrio por planta (x, y, ancho, fondo en la cuadrícula)
 const ROOMS = [
-  // Planta 1: todos los puestos de trabajo
-  {f:1, name:'Dirección',       x:0,  y:0, w:4,  d:3},
-  {f:1, name:'Sala de juntas',  x:0,  y:3, w:4,  d:3},
-  {f:1, name:'Oficina abierta', x:4,  y:0, w:10, d:6, etiqueta:[8.2, .25]},
-  // Planta baja: recepción, almacén, servidores y cafetería
-  {f:0, name:'Recepción',       x:0,  y:0, w:5,  d:6},
-  {f:0, name:'Almacén',         x:5,  y:0, w:3,  d:3},
-  {f:0, name:'Servidores IA',   x:8,  y:0, w:6,  d:3},
-  {f:0, name:'Cafetería',       x:5,  y:3, w:9,  d:3},
-  {f:2, name:'Café',           x:0,  y:0, w:5, d:6, terraza:true, suelo:'deck'},
-  {f:2, name:'Deporte',        x:5,  y:0, w:9, d:6, terraza:true, suelo:'court'},
+  // Una sola planta para todo
+  {f:0, name:'Dirección',       x:0,  y:0, w:4,  d:4},
+  {f:0, name:'Sala de juntas',  x:0,  y:4, w:4,  d:3},
+  {f:0, name:'Recepción',       x:0,  y:7, w:4,  d:3},
+  {f:0, name:'Oficina abierta', x:4,  y:0, w:10, d:6, etiqueta:[8.2, .25]},
+  {f:0, name:'Cafetería',       x:4,  y:6, w:5,  d:4, suelo:'deck'},
+  {f:0, name:'Deporte',         x:9,  y:6, w:5,  d:4, suelo:'court'},
+  {f:0, name:'Servidores IA',   x:14, y:0, w:6,  d:4},
+  {f:0, name:'Almacén',         x:14, y:4, w:6,  d:3},
+  {f:0, name:'Descanso',        x:14, y:7, w:6,  d:3},
 ];
-const ELEV = {x:-1.5, y:0.6, w:1.1, d:1.1}; // ascensor panorámico de vidrio adosado al edificio
 
 // 11 agentes de IA (Alex, el CEO, también)
 const AGENTS = [
-  {id:'alex',    name:'Alex',    role:'CEO · Mega Soft Link',                f:1, x:3.05, y:2.45, color:'#1e2a44', ceo:true},
-  {id:'nora',    name:'Nora',    role:'Directora de operaciones · reparte el trabajo', f:1, x:1.35, y:1.7, color:'#8b5cf6'},
-  {id:'lars',    name:'Lars',    role:'Diseño de sistemas de cámaras',           f:1, x:5.3,  y:1.8, color:'#2563eb'},
-  {id:'kenji',   name:'Kenji',   role:'Software, web, apps y casa inteligente',          f:1, x:7.0,  y:1.8, color:'#0ea5e9'},
-  {id:'amara',   name:'Amara',   role:'Presupuestos escritos y facturación',  f:1, x:8.7,  y:1.8, color:'#14b8a6'},
-  {id:'arturo',  name:'Arturo',  role:'Agenda de instalaciones',                    f:1, x:10.4, y:1.8, color:'#e11d48'},
-  {id:'camille', name:'Camille', role:'Marketing y galería de trabajos',             f:1, x:12.1, y:1.8, color:'#f59e0b'},
-  {id:'sofia',   name:'Sofía',   role:'Atención al cliente EN/ES y chat',             f:1, x:5.3,  y:4.9, color:'#22c55e'},
-  {id:'iris',    name:'Iris',    role:'Técnica de cámaras y grabadores',        f:1, x:7.0,  y:4.9, color:'#ec4899'},
-  {id:'tomas',   name:'Tomás',   role:'Técnico de Starlink y Wi‑Fi mesh',          f:1, x:8.7,  y:4.9, color:'#64748b'},
-  {id:'virginia', name:'Virginia', role:'Ventas y evaluaciones en sitio',          f:1, x:10.4, y:4.9, color:'#a16207'},
+  {id:'alex',    name:'Alex',    role:'CEO · Mega Soft Link',                f:0, x:3.0,  y:3.3,  color:'#1e2a44', ceo:true},
+  {id:'nora',    name:'Nora',    role:'Directora de operaciones · reparte el trabajo', f:0, x:1.4,  y:1.9, color:'#8b5cf6'},
+  {id:'lars',    name:'Lars',    role:'Diseño de sistemas de cámaras',           f:0, x:5.3,  y:1.8, color:'#2563eb'},
+  {id:'kenji',   name:'Kenji',   role:'Software, web, apps y casa inteligente',          f:0, x:7.0,  y:1.8, color:'#0ea5e9'},
+  {id:'amara',   name:'Amara',   role:'Presupuestos escritos y facturación',  f:0, x:8.7,  y:1.8, color:'#14b8a6'},
+  {id:'arturo',  name:'Arturo',  role:'Agenda de instalaciones',                    f:0, x:10.4, y:1.8, color:'#e11d48'},
+  {id:'camille', name:'Camille', role:'Marketing y galería de trabajos',             f:0, x:12.1, y:1.8, color:'#f59e0b'},
+  {id:'sofia',   name:'Sofía',   role:'Atención al cliente EN/ES y chat',             f:0, x:5.3,  y:4.9, color:'#22c55e'},
+  {id:'iris',    name:'Iris',    role:'Técnica de cámaras y grabadores',        f:0, x:7.0,  y:4.9, color:'#ec4899'},
+  {id:'tomas',   name:'Tomás',   role:'Técnico de Starlink y Wi‑Fi mesh',          f:0, x:8.7,  y:4.9, color:'#64748b'},
+  {id:'virginia', name:'Virginia', role:'Ventas y evaluaciones en sitio',          f:0, x:10.4, y:4.9, color:'#a16207'},
 ];
 // Aspecto de cada persona: piel, pelo, peinado, ropa y complementos
 const LOOKS = {
@@ -270,7 +268,6 @@ const LOOKS = {
   tomas:   {skin:'#b8815b', hair:'#1f1712', style:'buzz',     shirt:'#64748b', pants:'#2a3140', cap:'#0f172a', vest:'#f97316'},
   virginia:{skin:'#edc6a5', hair:'#9a4f2a', style:'long',     shirt:'#fff7ed', jacket:'#a16207', pants:'#3a2a18'},
 };
-const ELEV_DOOR = {x:.3, y:1.15}; // por donde se entra al ascensor en cada planta
 AGENTS.forEach(a => { a.look = LOOKS[a.id]; a.path = []; a.hidden = false; a.wait = 0; });
 AGENTS.forEach(a => { a.hf = a.f; a.hx = a.x; a.hy = a.y; a.onBreak = null; a.status = a.ceo ? 'ceo' : 'idle'; a.bubble = null; a.phase = Math.random()*6; a.room = roomAt(a.f, a.x, a.y).name; });
 const byId = id => AGENTS.find(a => a.id === id);
@@ -278,27 +275,27 @@ function roomAt(f, x, y){ return ROOMS.find(r => r.f===f && x>=r.x && x<r.x+r.w 
 
 // Mobiliario y decoración
 const PROPS = [
-  ...[0,1].flatMap(f => [{f, t:'plant', x:0.5, y:0.5}]),
-  {f:1, t:'plant', x:13.5, y:0.5}, {f:1, t:'plant', x:13.5, y:3.6}, {f:1, t:'plant', x:12.2, y:5.5},
-  {f:1, t:'table', x:0.9, y:4.4, w:2.2, d:0.9}, {f:1, t:'screen', x:2.0, y:3.25},
-  {f:0, t:'shelf', x:5.3, y:0.4, w:1.1, d:.5}, {f:0, t:'shelf', x:6.6, y:0.4, w:1.1, d:.5},
-  {f:0, t:'sofa', x:1.2, y:2.4, w:2.2, d:0.6}, {f:0, t:'plant', x:4.5, y:2.5},
-  {f:0, t:'rack', x:9,  y:0.4}, {f:0, t:'rack', x:10.2, y:0.4}, {f:0, t:'rack', x:11.4, y:0.4}, {f:0, t:'rack', x:12.6, y:0.4},
-  {f:0, t:'counter', x:1, y:5.2, w:3, d:0.5},
-  {f:0, t:'cafe', x:8, y:4.6}, {f:0, t:'cafe', x:10.2, y:4.4}, {f:0, t:'cafe', x:12.4, y:4.8},
-  {f:0, t:'sofa', x:7.6, y:5.3, w:2.2, d:0.6}, {f:0, t:'plant', x:13.5, y:5.5}, {f:0, t:'plant', x:7.5, y:0.5},
-  // Azotea: café al aire libre y zona deportiva
-  {f:2, t:'bar', x:0.4, y:0.45, w:3.4, d:0.6}, {f:2, t:'parasol', x:1.4, y:3.4, color:'#0ff39a'}, {f:2, t:'parasol', x:3.4, y:4.6, color:'#f59e0b'},
-  {f:2, t:'plant', x:4.5, y:0.5}, {f:2, t:'plant', x:0.5, y:5.5}, {f:2, t:'plant', x:13.5, y:5.5},
-  {f:2, t:'pingpong', x:6.3, y:1.0, w:2.2, d:1.2}, {f:2, t:'hoop', x:13.4, y:0.4},
-  {f:2, t:'mat', x:6.3, y:4.3, color:'#8b5cf6'}, {f:2, t:'mat', x:7.4, y:4.3, color:'#14b8a6'},
-  {f:2, t:'foosball', x:10.2, y:4.3, w:1.4, d:0.8},
+  {f:0, t:'plant', x:0.5, y:0.5},
+  {f:0, t:'table', x:0.9, y:5.0, w:2.2, d:0.9}, {f:0, t:'screen', x:2.0, y:4.25},
+  {f:0, t:'counter', x:0.6, y:9.1, w:2.8, d:0.5}, {f:0, t:'plant', x:3.5, y:7.5},
+  {f:0, t:'plant', x:13.5, y:0.5}, {f:0, t:'plant', x:13.5, y:3.6}, {f:0, t:'plant', x:12.2, y:5.5},
+  // cafetería
+  {f:0, t:'bar', x:4.4, y:6.4, w:3.4, d:0.6}, {f:0, t:'cafe', x:5.6, y:8.7}, {f:0, t:'cafe', x:7.6, y:8.9}, {f:0, t:'plant', x:8.5, y:9.5},
+  // deporte
+  {f:0, t:'pingpong', x:9.9, y:6.8, w:2.2, d:1.2}, {f:0, t:'hoop', x:13.5, y:6.4},
+  {f:0, t:'mat', x:9.5, y:8.6, color:'#8b5cf6'}, {f:0, t:'mat', x:10.6, y:8.6, color:'#14b8a6'},
+  {f:0, t:'foosball', x:12.0, y:8.7, w:1.4, d:0.8},
+  // servidores, almacén y descanso
+  {f:0, t:'rack', x:14.6, y:0.4}, {f:0, t:'rack', x:15.8, y:0.4}, {f:0, t:'rack', x:17.0, y:0.4}, {f:0, t:'rack', x:18.2, y:0.4},
+  {f:0, t:'shelf', x:14.6, y:4.4, w:1.1, d:.5}, {f:0, t:'shelf', x:15.9, y:4.4, w:1.1, d:.5}, {f:0, t:'shelf', x:17.2, y:4.4, w:1.1, d:.5},
+  {f:0, t:'sofa', x:15.0, y:9.1, w:2.4, d:0.6}, {f:0, t:'sofa', x:17.8, y:9.1, w:1.8, d:0.6}, {f:0, t:'plant', x:19.5, y:7.5}, {f:0, t:'plant', x:14.5, y:7.5},
 ];
-// Lugares de descanso en la azotea
+// Lugares de descanso: cafetería, deporte y sala de descanso
 const SPOTS = [
-  {x:1.2, y:1.5, act:'Pausa para café'}, {x:2.7, y:1.5, act:'Un café rápido'}, {x:2.2, y:3.9, act:'Café al sol'},
-  {x:5.8, y:1.6, act:'Ping-pong', pp:0}, {x:9.0, y:1.6, act:'Ping-pong', pp:1}, {x:12.4, y:1.8, act:'Tiro a canasta'},
-  {x:6.7, y:5.0, act:'Estiramientos'}, {x:7.8, y:5.0, act:'Yoga'}, {x:10.4, y:5.6, act:'Futbolín'}, {x:11.5, y:5.6, act:'Futbolín'},
+  {x:5.0, y:7.6, act:'Pausa para café'}, {x:6.5, y:7.6, act:'Un café rápido'}, {x:6.6, y:9.4, act:'Café y charla'},
+  {x:9.5, y:7.4, act:'Ping-pong', pp:0}, {x:12.5, y:7.4, act:'Ping-pong', pp:1}, {x:13.2, y:7.8, act:'Tiro a canasta'},
+  {x:9.9, y:9.5, act:'Estiramientos'}, {x:11.0, y:9.5, act:'Yoga'}, {x:12.3, y:9.75, act:'Futbolín'}, {x:13.5, y:9.75, act:'Futbolín'},
+  {x:15.8, y:8.6, act:'Descanso en el sofá'}, {x:18.6, y:8.6, act:'Leyendo un rato'},
 ];
 
 // Flujos de trabajo: [de, a, mensaje, segundos de trabajo del receptor]
@@ -426,7 +423,7 @@ function drawSlab(f){
     if (r.suelo === 'court'){ // líneas de la pista
       ctx.strokeStyle = C['court-line']; ctx.globalAlpha = .7; ctx.lineWidth = 1.5;
       poly([iso(r.x+.3,r.y+.3,z), iso(r.x+r.w-.3,r.y+.3,z), iso(r.x+r.w-.3,r.y+r.d-.3,z), iso(r.x+.3,r.y+r.d-.3,z)], null, C['court-line'], 1.5);
-      const [cx, cy] = iso(12.2, 2.2, z); ctx.beginPath(); ctx.ellipse(cx, cy, 52, 26, 0, 0, Math.PI*2); ctx.stroke();
+      const [cx, cy] = iso(r.x + r.w/2, r.y + r.d/2, z); ctx.beginPath(); ctx.ellipse(cx, cy, 34, 17, 0, 0, Math.PI*2); ctx.stroke();
       ctx.globalAlpha = 1;
     }
     ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath();
@@ -591,7 +588,7 @@ function drawAgent(a){
   const headY = drawPerson(a, x, y, pose);
   ctx.font = '600 11px system-ui,sans-serif'; ctx.textAlign = 'center';
   if (a.ceo && !a.onBreak) topLabels.push([x, y]);
-  else if (a.f === 2) lateNames.push([x, y, a.name]);
+  else if (a.onBreak) lateNames.push([x, y, a.name]);
   else {
     const w = ctx.measureText(a.name).width + 10;
     ctx.fillStyle = C['label-bg']; roundRect(x - w/2, y + 6, w, 16, 8); ctx.fill();
@@ -681,19 +678,6 @@ function drawProp(p){
     ctx.save(); ctx.globalAlpha = .7; poly([a,b,c,d].map(([x,y],i) => [x + (i===0||i===3?3:-3), y + (i<2?-3:3)]), '#2563eb'); ctx.restore();
   }
 }
-function drawElevator(){
-  const {x, y, w, d} = ELEV, top = TOP * LEVEL + WALL;
-  const car = (Math.sin(t * .4) + 1) / 2 * TOP * LEVEL; // cabina subiendo y bajando
-  const g = C.glass, e = C['glass-edge'];
-  poly([iso(x,y,0), iso(x,y+d,0), iso(x,y+d,top), iso(x,y,top)], g);
-  poly([iso(x,y,0), iso(x+w,y,0), iso(x+w,y,top), iso(x,y,top)], g);
-  box(x+.1, y+.1, w-.2, d-.2, 34, car, 'rgba(250,204,21,.85)', 'rgba(202,138,4,.8)', 'rgba(161,98,7,.8)');
-  poly([iso(x,y+d,0), iso(x+w,y+d,0), iso(x+w,y+d,top), iso(x,y+d,top)], g);
-  poly([iso(x+w,y,0), iso(x+w,y+d,0), iso(x+w,y+d,top), iso(x+w,y,top)], g);
-  ctx.strokeStyle = e; ctx.lineWidth = 1.5; ctx.beginPath();
-  for (const [px,py] of [[x,y+d],[x+w,y+d],[x+w,y]]){ ctx.moveTo(...iso(px,py,0)); ctx.lineTo(...iso(px,py,top)); }
-  ctx.stroke();
-}
 function drawRoom(r){
   const z = fz(r.f), H = r.terraza ? RAIL : WALL;
   // En la azotea solo hay barandilla de vidrio en el borde exterior
@@ -718,28 +702,27 @@ function drawFloor(f){
   ROOMS.filter(r => r.f === f).sort((a, b) => (a.x + a.w/2 + a.y + a.d/2) - (b.x + b.w/2 + b.y + b.d/2)).forEach(drawRoom);
 }
 
-// Antena Starlink sobre el ascensor
+// Antena Starlink en un mástil junto al edificio
 function drawDish(){
-  const cx = ELEV.x + ELEV.w/2, cy = ELEV.y + ELEV.d/2, z = TOP * LEVEL + WALL;
-  const [x, y] = iso(cx, cy, z);
-  ctx.strokeStyle = C.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - 14); ctx.stroke();
+  const [x0, y0] = iso(-0.7, 1.2, 0), [x, y] = iso(-0.7, 1.2, WALL + 30);
+  ctx.strokeStyle = C.muted; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y - 14); ctx.stroke();
   ctx.save(); ctx.translate(x, y - 18); ctx.rotate(-.35);
   ctx.fillStyle = '#f4f6f9'; ctx.strokeStyle = '#9aa3b2'; ctx.lineWidth = 1;
   ctx.fillRect(-13, -8, 26, 16); ctx.strokeRect(-13, -8, 26, 16); ctx.restore();
 }
 // Cámaras de seguridad en las esquinas del edificio
 function drawCams(){
-  for (const f of [0, 1]) for (const [cx, cy] of [[W, 0], [0, D], [W, D]]){
+  for (const f of [0]) for (const [cx, cy] of [[W, 0], [0, D], [W, D]]){
     const [x, y] = iso(cx, cy, fz(f) + WALL - 4);
     ctx.fillStyle = '#16191f'; ctx.fillRect(x - 2, y - 2, 4, 6);
     ctx.fillStyle = '#e3e6eb'; ctx.beginPath(); ctx.ellipse(x, y + 6, 6, 4, 0, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = Math.sin(t * 4 + cx + f) > 0 ? '#ff4d4f' : '#5d1416'; ctx.beginPath(); ctx.arc(x + 2, y + 6, 1.4, 0, Math.PI*2); ctx.fill();
   }
 }
-// Rótulo del edificio sobre la azotea
+// Rótulo del edificio
 const logoImg = new Image(); logoImg.src = 'assets/globo.jpg';
 function drawSign(){
-  const [cx, y] = iso(W * .62, 0, TOP * LEVEL + WALL + 120);
+  const [cx, y] = iso(W * .86, 0, WALL + 150);
   ctx.font = '800 20px system-ui,sans-serif'; ctx.textAlign = 'left';
   const a = 'MEGA SOFT ', b = 'LINK', wa = ctx.measureText(a).width, wb = ctx.measureText(b).width;
   const img = 44, w = img + 12 + Math.max(wa + wb, 168) + 24, h = 58, x0 = cx - w/2;
@@ -769,8 +752,7 @@ function drawPackets(){
   for (const p of packets){
     const [x1, y1] = agentPt(p.from), [x2, y2] = agentPt(p.to);
     let cx, cy;
-    if (p.from.f !== p.to.f){ [cx, cy] = iso(ELEV.x + ELEV.w/2, ELEV.y + ELEV.d/2, LEVEL/2 + 20); }
-    else { cx = (x1 + x2)/2; cy = Math.min(y1, y2) - 60; }
+    cx = (x1 + x2)/2; cy = Math.min(y1, y2) - 60;
     ctx.strokeStyle = p.from.color; ctx.globalAlpha = .35; ctx.setLineDash([4,4]); ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     const k = Math.min(p.k, 1), px = (1-k)*(1-k)*x1 + 2*(1-k)*k*cx + k*k*x2, py = (1-k)*(1-k)*y1 + 2*(1-k)*k*cy + k*k*y2;
@@ -793,7 +775,7 @@ function frame(now){
   for (let i = packets.length - 1; i >= 0; i--){ const p = packets[i]; p.k += dt / p.dur; if (p.k >= 1){ packets.splice(i, 1); p.resolve(); } }
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore();
   bubbles = []; topLabels = []; lateNames = [];
-  drawElevator(); drawFloor(0); drawFloor(1); drawFloor(2); drawCams();
+  drawFloor(0); drawCams();
   caminar(dt);
   if (!running) pausas();
   topLabels.forEach(drawCeoLabel);
@@ -803,7 +785,7 @@ function frame(now){
     ctx.fillStyle = C['label-bg']; roundRect(x - w/2, y + 6, w, 16, 8); ctx.fill();
     ctx.fillStyle = C.label; ctx.fillText(n, x, y + 18);
   }
-  drawSign(); drawDish();
+  drawDish(); drawSign();
   drawPackets();
   bubbles.forEach(b => drawBubble(...b));
   requestAnimationFrame(frame);
@@ -822,8 +804,8 @@ function setStatus(a, s){ if (a.onBreak && s !== 'break') volver(a, true); a.sta
 let proximaPausa = 6;
 function pausas(){
   for (const a of AGENTS) if (a.onBreak && !a.path.length && !a.onBreak.vuelta && t > a.onBreak.until){
-    a.onBreak.vuelta = true; // vuelve caminando: azotea → ascensor → su puesto
-    a.path = [{f:2, ...ELEV_DOOR}, {ascensor:true, f:a.hf, ...ELEV_DOOR}, {f:a.hf, x:a.hx, y:a.hy, fin:true}];
+    a.onBreak.vuelta = true; // vuelve caminando a su puesto por la puerta de la oficina
+    a.path = [{f:0, x:9, y:6.5}, {f:0, x:9, y:5.5}, {f:0, x:a.hx, y:5.5}, {f:0, x:a.hx, y:a.hy, fin:true}];
   }
   if (t < proximaPausa) return;
   proximaPausa = t + 7 + Math.random() * 9;
@@ -838,10 +820,10 @@ function pausas(){
   a.onBreak = {spot, until: t + 22 + Math.random() * 12};
   a.status = 'break';
   a.bubble = {text: spot.act, until: t + 3};
-  a.path = [{f:a.hf, ...ELEV_DOOR}, {ascensor:true, f:2, ...ELEV_DOOR}, {f:2, x:spot.x, y:spot.y}];
+  a.path = [{f:0, x:a.hx, y:5.5}, {f:0, x:9, y:5.5}, {f:0, x:9, y:6.5}, {f:0, x:spot.x, y:spot.y}];
   renderRoster();
 }
-// Avanza a las personas que caminan (1,8 casillas por segundo) y las sube o baja en el ascensor
+// Avanza a las personas que caminan (1,8 casillas por segundo)
 function caminar(dt){
   for (const a of AGENTS){
     if (!a.path.length) continue;
@@ -888,7 +870,7 @@ async function runFlow(key){
 }
 
 // ---------- Agentes reales (servidor con Claude) ----------
-const USER = {id:'usuario', name:'Tú', f:0, x:2.5, y:6.4, color:'#64748b'};
+const USER = {id:'usuario', name:'Tú', f:0, x:2.0, y:9.6, color:'#64748b'};
 const who = id => id === 'usuario' ? USER : byId(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
