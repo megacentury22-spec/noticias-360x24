@@ -9,29 +9,29 @@ Edificio moderno de **dos plantas** con departamentos de **vidrio** y **11 agent
 en `oficina-virtual/index.html` (archivo único, sin dependencias: ábrelo en el navegador).
 Los puestos tienen escritorio a altura real (30 in), monitor ultrapanorámico, teclado y ratón. Las plantas se comunican por un ascensor panorámico de vidrio con una antena Starlink encima.
 
-| Planta      | Departamento     | Empleado | Rol                                  |
-|-------------|------------------|----------|--------------------------------------|
-| Planta 1    | Dirección        | **Alex** | **CEO** · agente de IA que aprueba o rechaza |
-| Planta 1    | Dirección        | Nora     | Directora de operaciones · reparte el trabajo |
-| Planta 1    | Ingeniería       | Lars     | Diseño de sistemas de cámaras        |
-| Planta 1    | Ingeniería       | Kenji    | Software, web, apps y casa inteligente |
-| Planta 1    | Presupuestos     | Amara    | Presupuestos escritos y facturación  |
-| Planta 1    | Coordinación     | Arturo   | Agenda de instalaciones              |
-| Planta 1    | Marketing        | Camille  | Marketing y galería de trabajos      |
-| Planta baja | Soporte          | Sofía    | Atención al cliente EN/ES y chat     |
-| Planta baja | Técnico          | Iris     | Técnica de cámaras y grabadores      |
-| Planta baja | Técnico          | Tomás    | Técnico de Starlink y Wi‑Fi mesh     |
-| Planta baja | Técnico          | Virginia | Ventas y evaluaciones en sitio       |
+Todos los puestos de trabajo están en la **Planta 1**: Dirección (Alex y Nora), Sala de juntas y una Oficina abierta
+con dos filas de puestos. La planta baja tiene Recepción, Almacén de equipos, Servidores IA y Cafetería; la azotea,
+café y deporte.
+
+| Puesto | Empleado | Rol |
+|---|---|---|
+| Dirección | **Alex** | **CEO** · agente de IA que aprueba o rechaza |
+| Dirección | Nora | Directora de operaciones · reparte el trabajo |
+| Oficina abierta | Lars | Diseño de sistemas de cámaras |
+| Oficina abierta | Kenji | Software, web, apps y casa inteligente |
+| Oficina abierta | Amara | Presupuestos escritos y facturación |
+| Oficina abierta | Arturo | Agenda de instalaciones |
+| Oficina abierta | Camille | Marketing y galería de trabajos |
+| Oficina abierta | Sofía | Atención al cliente EN/ES y chat |
+| Oficina abierta | Iris | Técnica de cámaras y grabadores |
+| Oficina abierta | Tomás | Técnico de Starlink y Wi‑Fi mesh |
+| Oficina abierta | Virginia | Ventas y evaluaciones en sitio |
 
 Cada empleado es un avatar 3D moderno y joven, con la misma estatura real (5 ft 10 in · 1,78 m) y aspecto propio (piel, peinado, ropa, gafas, barba, auriculares o gorra
 de técnico): se sientan en su silla, teclean cuando trabajan, parpadean, mueven la boca al hablar y caminan hasta el
 ascensor para subir a la azotea. La plantilla muestra un retrato 3D de cada uno; al pulsarlo se abre su ficha. El punto verde en el pecho indica que es
 un agente de IA.
 
-Además: Sala de juntas (planta 1), Cafetería y Servidores IA (planta baja: armarios de cristal con nodos GPU, refrigeración líquida y barra de luz) y una **azotea** para despejarse, con
-café al aire libre (barra y sombrillas) y zona deportiva (ping-pong, canasta, esterillas de yoga y futbolín). Cuando no
-tienen trabajo, los empleados suben por el ascensor a tomar un café o jugar un rato, y vuelven a su puesto en cuanto
-llega una tarea.
 
 Trabajos de ejemplo: kit de 4 cámaras para una casa, Starlink y Wi‑Fi mesh en un rancho, cámaras 24/7
 para un almacén, soporte de cámaras sin imagen en la app, y web con casa inteligente.
