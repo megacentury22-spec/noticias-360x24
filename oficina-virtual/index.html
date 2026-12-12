@@ -42,6 +42,7 @@
   --label:#e6e9ef; --label-bg:rgba(12,16,23,.88);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{max-width:1240px;margin:0 auto;padding:16px 16px 8px}
 .brand{display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:14px;color:#e8edf5;
@@ -56,7 +57,21 @@ main{max-width:1240px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-temp
 #stage{grid-area:stage}.side{grid-area:side}#informe{grid-area:inf}
 @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:'stage' 'inf' 'side'}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
-#stage{overflow:hidden}
+#stage{overflow:hidden;position:relative}
+#office{cursor:grab;touch-action:pan-y}
+#office.drag{cursor:grabbing}
+.zoombar{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoombar button{width:36px;height:36px;padding:0;font:700 18px/1 system-ui,sans-serif;border-radius:10px;background:var(--panel);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.zoombar .zl{font:600 11px/1 system-ui,sans-serif;color:var(--muted);text-align:center;background:var(--panel);border-radius:8px;padding:4px 0;border:1px solid var(--line)}
+.zhint{position:absolute;right:54px;top:12px;font-size:12px;color:var(--muted);background:var(--label-bg);padding:4px 8px;border-radius:8px;pointer-events:none}
+.vista{position:absolute;left:10px;top:10px;z-index:2;width:min(300px,calc(100% - 70px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.35);display:grid;gap:8px}
+.vista .vt{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.vista .face{width:48px;height:48px;border-radius:50%}
+.vista b{display:block;font-size:15px}
+.vista small{color:var(--muted);font-size:12px}
+.vista .ahora{font-size:13px;border-left:3px solid var(--accent);padding:2px 8px;color:var(--ink);min-height:1.4em}
+.vista .vb{display:flex;gap:6px;flex-wrap:wrap}
+.vista .vb button{font-size:13px;padding:5px 10px}
 canvas{display:block;width:100%}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:center}
 select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
@@ -156,7 +171,20 @@ button:disabled{opacity:.5;cursor:default}
 </header>
 <main>
   <section class="card" id="stage">
-    <canvas id="office" aria-label="Edificio isométrico de dos plantas con departamentos de vidrio"></canvas>
+    <canvas id="office" aria-label="Oficina de Mega Soft Link en una sola planta. Pulsa una persona para entrar en su vista; usa los botones para acercar o alejar."></canvas>
+    <div class="zoombar" role="group" aria-label="Zoom">
+      <button type="button" id="zIn" aria-label="Acercar">+</button>
+      <span class="zl" id="zLvl">100 %</span>
+      <button type="button" id="zOut" aria-label="Alejar">−</button>
+      <button type="button" id="zReset" aria-label="Ver toda la oficina" title="Ver toda la oficina">⤢</button>
+    </div>
+    <span class="zhint" id="zHint">Pulsa a una persona para entrar en su vista · Ctrl + rueda para zoom</span>
+    <div class="vista" id="vista" hidden aria-live="polite">
+      <div class="vt"><span id="vFace"></span><div><b id="vName"></b><small id="vRole"></small></div></div>
+      <small id="vDonde"></small>
+      <div class="ahora" id="vAhora"></div>
+      <div class="vb"><button type="button" id="vFicha">Ver ficha</button><button type="button" id="vSalir">Salir de la vista</button></div>
+    </div>
     <div class="toolbar">
       <select id="task" aria-label="Tarea">
         <option value="homecams">Kit de 4 cámaras para una casa</option>
@@ -212,7 +240,7 @@ button:disabled{opacity:.5;cursor:default}
     <h3></h3><p class="rol"></p><p class="area"></p><p class="estado st"></p>
     <p class="area">Estatura: 5 ft 10 in (1,78 m)</p>
     <p class="nota">Agente de IA de Mega Soft Link</p>
-    <button type="button">Cerrar</button>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" id="fEntrar" class="primary">Entrar en su vista</button><button type="button" id="fCerrar">Cerrar</button></div>
   </div>
 </div>
 <script src="agentes.js"></script>
@@ -376,6 +404,41 @@ const FLOWS = {
 let OX = 0, OY = 0;
 const iso = (x, y, z = 0) => [(x - y) * TW/2 + OX, (x + y) * TH/2 + OY - z];
 const fz = f => f * LEVEL;
+// ---------- Cámara: zoom, arrastre y vista de una persona ----------
+let SC = 1, DPR = 1, CW = 1, CH = 1, Z = 1, zObj = 1, panX = 0, panY = 0, sigue = null;
+function limitarCamara(){
+  panX = Math.min(0, Math.max(CW * (1 - Z), panX)); panY = Math.min(0, Math.max(CH * (1 - Z), panY));
+  document.getElementById('zLvl').textContent = Math.round(Z * 100) + ' %';
+  cv.style.touchAction = Z > 1.01 || sigue ? 'none' : 'pan-y';
+}
+function zoomEn(nz, mx = CW / 2, my = CH / 2){
+  nz = Math.max(1, Math.min(5, nz));
+  panX = mx - (mx - panX) * nz / Z; panY = my - (my - panY) * nz / Z; Z = zObj = nz; limitarCamara();
+}
+// Con zoom, nombres y bocadillos crecen menos que el resto (se escalan alrededor de su punto de anclaje)
+function enAncla(x, y, fn){ const k = 1 / Math.sqrt(Z); ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y); fn(); ctx.restore(); }
+function seguir(a){
+  sigue = a; zObj = Math.max(zObj, 3.2); document.getElementById('vista').hidden = false; document.getElementById('zHint').hidden = true;
+  document.getElementById('vFace').innerHTML = retrato(a, 48);
+  document.getElementById('vName').textContent = a.ceo ? `${a.name} · CEO` : a.name;
+  document.getElementById('vRole').textContent = a.role; pintarVista(); limitarCamara();
+}
+function salirVista(){ sigue = null; document.getElementById('vista').hidden = true; zoomEn(1); }
+function pintarVista(){
+  if (!sigue) return; const a = sigue, r = roomAt(a.f, a.x, a.y);
+  document.getElementById('vDonde').textContent = `${STATUS[a.status] || ''} · ${a.path.length ? 'caminando' : (r ? r.name : '')}`;
+  const ahora = a.bubble && a.bubble.until > t ? `Dice: «${a.bubble.text}»` : a.ultimo ? `Último mensaje: «${a.ultimo}»` : a.onBreak ? a.onBreak.spot.act : 'En su puesto';
+  document.getElementById('vAhora').textContent = ahora;
+}
+function camara(dt){
+  if (sigue){
+    Z += (zObj - Z) * Math.min(1, dt * 5);
+    const [bx, by] = iso(sigue.x, sigue.y, fz(sigue.f));
+    const tx = CW / 2 - bx * SC * Z, ty = CH * .55 - (by - 14) * SC * Z;
+    panX += (tx - panX) * Math.min(1, dt * 5); panY += (ty - panY) * Math.min(1, dt * 5);
+    limitarCamara();
+  }
+}
 function resize(){
   readColors();
   const w = cv.parentElement.clientWidth, dpr = window.devicePixelRatio || 1;
@@ -383,6 +446,7 @@ function resize(){
   const sc = Math.min(w / worldW, 1.3, 1150 / worldH);
   const cssH = Math.round(worldH * sc);
   cv.width = Math.round(w * dpr); cv.height = Math.round(cssH * dpr); cv.style.height = cssH + 'px';
+  SC = sc; DPR = dpr; CW = w; CH = cssH; limitarCamara();
   ctx.setTransform(dpr*sc, 0, 0, dpr*sc, 0, 0);
   OX = (w / sc) / 2 - (W - D) * TW/4 - 10; OY = 110 + TOP * LEVEL;
 }
@@ -775,20 +839,23 @@ function frame(now){
   const dt = Math.min((now - last)/1000, .05) * speed; last = now; t += dt;
   for (let i = packets.length - 1; i >= 0; i--){ const p = packets[i]; p.k += dt / p.dur; if (p.k >= 1){ packets.splice(i, 1); p.resolve(); } }
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore();
+  camara(Math.min((now - (frame.prev || now)) / 1000, .05)); frame.prev = now;
+  ctx.setTransform(DPR * SC * Z, 0, 0, DPR * SC * Z, DPR * panX, DPR * panY);
+  if (sigue && (now - (frame.vista || 0)) > 250){ frame.vista = now; pintarVista(); }
   bubbles = []; topLabels = []; lateNames = [];
   drawFloor(0); drawCams();
   caminar(dt);
   if (!running) pausas();
-  topLabels.forEach(drawCeoLabel);
-  for (const [x, y, n] of lateNames){
+  topLabels.forEach(p2 => enAncla(p2[0], p2[1], () => drawCeoLabel(p2)));
+  for (const [x, y, n] of lateNames) enAncla(x, y, () => {
     ctx.font = '600 11px system-ui,sans-serif'; ctx.textAlign = 'center';
     const w = ctx.measureText(n).width + 10;
     ctx.fillStyle = C['label-bg']; roundRect(x - w/2, y + 6, w, 16, 8); ctx.fill();
     ctx.fillStyle = C.label; ctx.fillText(n, x, y + 18);
-  }
+  });
   drawDish(); drawSign();
   drawPackets();
-  bubbles.forEach(b => drawBubble(...b));
+  bubbles.forEach(b => enAncla(b[0], b[1], () => drawBubble(...b)));
   requestAnimationFrame(frame);
 }
 
@@ -797,7 +864,7 @@ const wait = s => new Promise(r => { const end = t + s; (function chk(){ t >= en
 function send(from, to, text){
   return new Promise(resolve => {
     packets.push({from, to, k: 0, dur: from.f !== to.f ? 1.6 : 1.1, resolve});
-    from.bubble = {text, until: t + 2.4}; msgCount++; updateStats();
+    from.bubble = {text, until: t + 2.4}; from.ultimo = text; msgCount++; updateStats();
   });
 }
 function setStatus(a, s){ if (a.onBreak && s !== 'break') volver(a, true); a.status = a.ceo && s !== 'working' ? 'ceo' : s; renderRoster(); }
@@ -1126,8 +1193,42 @@ async function askConClaude(q){
   } finally { liberar('nora'); ctl = null; }
 }
 stopBtn.onclick = () => ctl?.abort();
+// Controles de zoom y vista
+document.getElementById('zIn').onclick = () => zoomEn(Z * 1.4);
+document.getElementById('zOut').onclick = () => { if (sigue && Z / 1.4 < 1.6) salirVista(); else zoomEn(Z / 1.4); };
+document.getElementById('zReset').onclick = salirVista;
+document.getElementById('vSalir').onclick = salirVista;
+document.getElementById('vFicha').onclick = () => sigue && abrirFicha(sigue);
+addEventListener('keydown', e => { if (e.key === 'Escape' && sigue && document.getElementById('ficha').hidden) salirVista(); });
+{
+  const ptrs = new Map(); let ini = null, pinch = null;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const persona = (mx, my) => { // ¿qué persona hay bajo el puntero?
+    const bx = (mx - panX) / (SC * Z), by = (my - panY) / (SC * Z); let mejor = null, dm = 16;
+    for (const a of AGENTS){ if (a.hidden) continue; const [x, y] = iso(a.x, a.y, fz(a.f)); const d = Math.hypot(bx - x, by - (y - 14)); if (d < dm){ dm = d; mejor = a; } }
+    return mejor;
+  };
+  cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, pos(e)); if (ptrs.size === 1) ini = {p: pos(e), pan: [panX, panY], movido: false};
+    if (ptrs.size === 2){ const [a, b] = [...ptrs.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: Z}; } });
+  cv.addEventListener('pointermove', e => {
+    if (!ptrs.has(e.pointerId)) { cv.style.cursor = persona(...pos(e)) ? 'pointer' : ''; return; }
+    ptrs.set(e.pointerId, pos(e));
+    if (pinch && ptrs.size === 2){ const [a, b] = [...ptrs.values()]; sigue = null; zoomEn(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); return; }
+    if (ini && Z > 1.01){ const [mx, my] = pos(e), dx = mx - ini.p[0], dy = my - ini.p[1];
+      if (Math.hypot(dx, dy) > 4){ ini.movido = true; if (sigue){ sigue = null; document.getElementById('vista').hidden = true; } cv.classList.add('drag'); panX = ini.pan[0] + dx; panY = ini.pan[1] + dy; limitarCamara(); } }
+  });
+  const fin = e => {
+    if (ini && !ini.movido && ptrs.size === 1){ const a = persona(...pos(e)); if (a) seguir(a); }
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size){ ini = null; cv.classList.remove('drag'); }
+  };
+  cv.addEventListener('pointerup', fin); cv.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); ini = null; pinch = null; });
+  cv.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey || Z > 1.01)) return; e.preventDefault(); const f = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    if (sigue){ zObj = Math.max(1.6, Math.min(5, zObj * f)); return; }
+    const [mx, my] = pos(e); zoomEn(Z * f, mx, my); }, {passive: false});
+}
 { const f = document.getElementById('ficha'), cerrar = () => { f.hidden = true; };
-  f.querySelector('button').onclick = cerrar; f.onclick = e => { if (e.target === f) cerrar(); };
+  document.getElementById('fCerrar').onclick = cerrar;
+  document.getElementById('fEntrar').onclick = () => { cerrar(); if (fichaDe) seguir(fichaDe); }; f.onclick = e => { if (e.target === f) cerrar(); };
   addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); }); }
 document.getElementById('chips').onclick = ev => {
   const b = ev.target.closest('button[data-q]'); if (!b) return;
@@ -1195,6 +1296,7 @@ function retrato(a, tam = 36, cls = 'face'){
     ${extra}</g></svg>`;
 }
 // Ficha de perfil al pulsar en una persona de la plantilla
+let fichaDe = null;
 function abrirFicha(a){
   const d = document.getElementById('ficha');
   d.querySelector('.foto').innerHTML = retrato(a, 140, 'big');
@@ -1202,7 +1304,7 @@ function abrirFicha(a){
   d.querySelector('.rol').textContent = a.role;
   d.querySelector('.area').textContent = `${a.room} · ${FLOOR_NAMES[a.hf]}`;
   const e = d.querySelector('.estado'); e.className = 'estado st ' + a.status; e.textContent = STATUS[a.status] || '';
-  d.hidden = false; d.querySelector('button').focus();
+  d.hidden = false; fichaDe = a; document.getElementById('fEntrar').focus();
 }
 function renderRoster(){
   const ul = document.getElementById('roster'); ul.innerHTML = '';

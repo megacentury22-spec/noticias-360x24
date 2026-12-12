@@ -9,6 +9,11 @@ Edificio moderno de **una sola planta** con salas de **vidrio** y **11 agentes d
 en `oficina-virtual/index.html` (archivo único, sin dependencias: ábrelo en el navegador).
 Los puestos tienen escritorio a altura real (30 in), monitor ultrapanorámico, teclado y ratón. Junto al edificio hay un mástil con la antena Starlink.
 
+**Zoom y vista de cada persona:** botones + / − / ⤢ en la esquina de la oficina, Ctrl + rueda (o pellizcar en el
+móvil) y arrastrar para moverse. Al pulsar a una persona en la oficina, o «Entrar en su vista» en su ficha, la cámara
+se acerca y la sigue (también cuando camina a la cafetería o al deporte) y un panel muestra qué hace, dónde está y su
+último mensaje. Esc o «Salir de la vista» vuelve a la oficina completa.
+
 Todo está en **una sola planta**: Dirección (Alex y Nora), Sala de juntas, Recepción, una Oficina abierta con dos
 filas de puestos, Cafetería, zona de Deporte (ping-pong, canasta, yoga y futbolín), Servidores IA, Almacén de equipos
 y sala de Descanso.
