@@ -583,11 +583,15 @@ function drawPerson(a, x, y, pose){
   ctx.restore();
   return headY - 9;
 }
+const TAM_AVATAR = .55; // tamaño de los avatares en la oficina
 function drawAgent(a){
   if (a.hidden) return;
   const [x, y] = iso(a.x, a.y, fz(a.f));
   const pose = a.path.length ? 'walk' : a.onBreak ? 'stand' : 'sit';
-  const headY = drawPerson(a, x, y, pose);
+  // avatares pequeños: se dibujan al 55 % de su tamaño, con los pies en su sitio
+  ctx.save(); ctx.translate(x, y); ctx.scale(TAM_AVATAR, TAM_AVATAR); ctx.translate(-x, -y);
+  const headY = y + (drawPerson(a, x, y, pose) - y) * TAM_AVATAR;
+  ctx.restore();
   ctx.font = '600 11px system-ui,sans-serif'; ctx.textAlign = 'center';
   if (a.ceo && !a.onBreak) topLabels.push([x, y]);
   else lateNames.push([x, y, a.name]); // los nombres se dibujan al final, encima de los escritorios
