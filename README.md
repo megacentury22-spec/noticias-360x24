@@ -27,7 +27,7 @@ y sala de Descanso.
 | Oficina abierta | Tomás | Técnico de Starlink y Wi‑Fi mesh |
 | Oficina abierta | Virginia | Ventas y evaluaciones en sitio |
 
-Cada empleado es un avatar 3D moderno y joven, con la misma estatura real (5 ft 10 in · 1,78 m) y aspecto propio (piel, peinado, ropa, gafas, barba, auriculares o gorra
+Cada empleado es un avatar tipo muñequito (cabeza grande, ojos enormes con brillo y mejillas sonrosadas), joven, con la misma altura (5 ft 10 in · 1,78 m en su ficha) y aspecto propio (piel, peinado, ropa, gafas, barba, auriculares o gorra
 de técnico): se sientan en su silla, teclean cuando trabajan, parpadean, mueven la boca al hablar y salen de la oficina por
 su puerta para tomar un café, jugar o descansar, y vuelven a su puesto. La plantilla muestra un retrato 3D de cada uno; al pulsarlo se abre su ficha. El punto verde en el pecho indica que es
 un agente de IA.
