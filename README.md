@@ -92,3 +92,8 @@ Sin clave, la oficina funciona en modo demostración con los flujos guionizados.
 
 Cada petición hace varias llamadas al modelo (normalmente entre 4 y 12), así que tiene un coste en la API de Anthropic.
 El servidor escucha solo en `127.0.0.1`: si lo publicas en Internet, añade autenticación y un límite de uso.
+
+### Servicios y jornada diaria en la oficina
+
+- **Servicios que ofrecemos**: los 37 servicios del catálogo, por grupos. Toca uno, elige la tarea (propuesta técnica, buscar clientes, publicación de marketing, respuesta modelo, estructura del presupuesto, plan de instalación o mejora de su ficha web) y a quién va; la persona se sugiere sola. «Encargar ahora» lo envía al equipo y el servicio se marca en amarillo con el nombre de quien trabaja; al terminar queda con ✓.
+- **Jornada de hoy**: lista de tareas diarias (clientes nuevos, publicación del día, mejora de la web, atención al cliente y prioridades de Alex y Nora). «Empezar la jornada» las hace una tras otra y guarda cada informe; al día siguiente la lista vuelve a quedar pendiente. Se pueden editar, añadir o restaurar; `{fecha}` y `{servicio}` (un servicio distinto cada día) se rellenan solos.

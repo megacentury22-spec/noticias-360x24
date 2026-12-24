@@ -53,9 +53,9 @@ header{max-width:1240px;margin:0 auto;padding:16px 16px 8px}
 .brand .tag{margin:4px 0 0;font-size:12px;letter-spacing:.22em;color:#c9d3e0}
 .brand p{margin:8px 0 0;color:#a9b4c4;max-width:72ch;font-size:14px}
 @media (max-width:560px){.brand{flex-direction:column;align-items:flex-start;gap:10px}.brand h1{font-size:23px}}
-main{max-width:1240px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:'stage side' 'inf side';gap:16px;align-items:start}
-#stage{grid-area:stage}.side{grid-area:side}#informe{grid-area:inf}
-@media (max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:'stage' 'inf' 'side'}}
+main{max-width:1240px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:'stage side' 'serv side' 'inf side';gap:16px;align-items:start}
+#stage{grid-area:stage}.side{grid-area:side}#informe{grid-area:inf}#servicios{grid-area:serv}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:'stage' 'serv' 'inf' 'side'}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
 #stage{overflow:hidden;position:relative}
 #office{cursor:grab;touch-action:pan-y}
@@ -120,9 +120,35 @@ button:disabled{opacity:.5;cursor:default}
 .ask .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pill{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
 .pill.on{color:var(--ok);border-color:var(--ok)}
-#informe .ih{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);margin:0;font-size:16px}
+#informe .ih,#servicios .ih{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);margin:0;font-size:16px}
 #informe .ih .sp{flex:1}
 #informe .ih button{font-size:13px;padding:5px 10px}
+#servicios{padding:0 0 12px}#servicios .ih{margin-bottom:12px}
+.svg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 14px}
+@media (max-width:1100px){.svg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.svg{grid-template-columns:minmax(0,1fr)}}
+.svgr{border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.svgr h3{margin:0 0 7px;font-size:13px;display:flex;justify-content:space-between;gap:6px}.svgr h3 small{color:var(--muted);font-weight:400}
+.svgr ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.svgr button{font-size:12px;padding:3px 9px;border-radius:99px;position:relative}
+.svgr button.sel{outline:2px solid #8b5cf6}
+.svgr button.curso{border-color:#f59e0b;background:#fef3c7;color:#713f12}
+.svgr button.curso::after{content:attr(data-quien);margin-left:5px;font-size:10.5px;font-weight:600}
+.svgr button.hecho::before{content:"✓ ";color:#16a34a;font-weight:700}
+.svpanel{margin:12px 14px 0;border:1px solid #8b5cf6;border-radius:10px;padding:10px 12px;display:grid;gap:9px}
+.svcab{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.svcab a{font-size:12.5px}.svcab .sp{flex:1}
+.svform{display:grid;grid-template-columns:1fr 1fr;gap:8px}.svform label{display:grid;gap:3px;font-size:12px;color:var(--muted)}.svform .ancho{grid-column:1/-1}
+.svform select,.svform textarea{font:inherit;font-size:13px;width:100%;box-sizing:border-box}.svform textarea{min-height:52px}
+#jornada{padding:14px}
+#jornada h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}#jornada h2 small{font-weight:400;color:var(--muted);font-size:12px}
+.jnota{margin:6px 0;color:var(--muted);font-size:12.5px;line-height:1.45}
+#jLista{margin:8px 0;padding:0;list-style:none;display:grid;gap:6px}
+#jLista li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13px}
+#jLista li .jt{flex:1;min-width:0}#jLista li .jt small{display:block;color:var(--muted);font-size:11.5px}
+#jLista li .jm{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px}
+#jLista li.hecha .jm{background:#16a34a;border-color:#16a34a;color:#fff}#jLista li.actual{border-color:#8b5cf6;box-shadow:0 0 0 2px #8b5cf633}
+#jLista li button{font-size:12px;padding:3px 8px}
+.jrow{display:flex;gap:6px;flex-wrap:wrap}
+#jEdit{display:grid;gap:8px;margin:8px 0}#jEdit .jcampo{display:grid;gap:4px}#jEdit input,#jEdit textarea{width:100%;box-sizing:border-box;font:inherit;font-size:12.5px}#jEdit textarea{min-height:74px}
 #informe .vacio{padding:18px 16px;color:var(--muted)}
 #progreso{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
 #progreso:empty{display:none}
@@ -214,6 +240,19 @@ button:disabled{opacity:.5;cursor:default}
       </div>
     </form>
   </section>
+  <section class="card" id="servicios" aria-labelledby="svTitulo">
+    <h2 class="ih"><span id="svTitulo">Servicios que ofrecemos</span><span class="pill" id="svEstado">37 servicios · toca uno para encargar una tarea</span></h2>
+    <div class="svg" id="svGrupos"></div>
+    <div class="svpanel" id="svPanel" hidden>
+      <div class="svcab"><b id="svNombre"></b><a id="svFicha" target="_blank" rel="noopener">Ver ficha en la web ↗</a><span class="sp"></span><button type="button" id="svCerrar" aria-label="Cerrar">✕</button></div>
+      <div class="svform">
+        <label>Tarea<select id="svTipo"></select></label>
+        <label>Para<select id="svPara"></select></label>
+        <label class="ancho">Detalles (opcional)<textarea id="svNota" maxlength="1500" placeholder="Ej.: cliente con almacén en Katy, 6 cámaras exteriores"></textarea></label>
+      </div>
+      <div class="jrow"><button class="primary" type="button" id="svAhora">Encargar ahora</button><button type="button" id="svJornada">Añadir a la jornada diaria</button><span class="jnota" id="svMsg" aria-live="polite"></span></div>
+    </div>
+  </section>
   <section class="card" id="informe" aria-labelledby="infTitulo">
     <h2 class="ih"><span id="infTitulo">Informe del equipo</span><span class="pill" id="infEstado">Sin informes todavía</span><span class="sp"></span><button type="button" id="copiar" hidden>Copiar informe</button></h2>
     <p class="vacio" id="infVacio">Aquí aparecerá el informe del equipo: resumen ejecutivo, análisis, recomendación, riesgos y próximos pasos, con el aporte completo de cada especialista. Escribe tu pregunta arriba o pulsa una de las ideas.</p>
@@ -223,6 +262,14 @@ button:disabled{opacity:.5;cursor:default}
     <details id="histWrap" hidden><summary id="histTit">Informes anteriores</summary><ul id="hist"></ul></details>
   </section>
   <aside class="side">
+    <div class="card" id="jornada">
+      <h2>Jornada de hoy <small id="jFecha"></small></h2>
+      <p class="jnota">Las tareas diarias del equipo. Pulsa «Empezar la jornada» y las harán una tras otra; cada informe se guarda en «Informes anteriores».</p>
+      <ol id="jLista"></ol>
+      <div id="jEdit" hidden></div>
+      <div class="jrow"><button class="primary" id="jEmpezar" type="button">Empezar la jornada</button><button id="jEditar" type="button">Editar tareas</button></div>
+      <p class="jnota" id="jEstado" aria-live="polite"></p>
+    </div>
     <div class="card">
       <div class="stats">
         <div><b id="sActive">11</b><span>Agentes de IA</span></div>
@@ -442,6 +489,7 @@ function camara(dt){
 function resize(){
   readColors();
   const w = cv.parentElement.clientWidth, dpr = window.devicePixelRatio || 1;
+  if (!(w > 0)) return;
   const worldW = (W + D) * TW/2 + 120, worldH = TOP * LEVEL + (W + D) * TH/2 + 150;
   const sc = Math.min(w / worldW, 1.3, 1150 / worldH);
   const cssH = Math.round(worldH * sc);
@@ -1025,10 +1073,10 @@ function textoCompleto(){
   for (const [id, ap] of inf.aportes) if (ap.texto) t2 += `\n\n--- Aporte de ${byId(id)?.name || id} ---\n${ap.texto}`;
   return t2;
 }
-let historialInf = [];
+let historialInf = [], ultimoOk = false;
 try { historialInf = JSON.parse(localStorage.getItem('msl-informes') || '[]'); } catch { historialInf = []; }
 function guardarInforme(){
-  historialInf = [{q: inf.q, texto: inf.texto, aportes: [...inf.aportes].filter(([, ap]) => ap.texto), fecha: new Date().toISOString()}, ...historialInf].slice(0, 8);
+  historialInf = [{q: inf.q, texto: inf.texto, aportes: [...inf.aportes].filter(([, ap]) => ap.texto), fecha: new Date().toISOString()}, ...historialInf].slice(0, 20);
   try { localStorage.setItem('msl-informes', JSON.stringify(historialInf)); } catch {}
   pintarHistorial();
 }
@@ -1054,7 +1102,7 @@ document.getElementById('copiar').onclick = async ev => {
   setTimeout(() => b.textContent = 'Copiar informe', 2000);
 };
 pintarHistorial();
-function busy(on){ if (on) volverTodos(); running = on; for (const id of ['run','askBtn']) document.getElementById(id).disabled = on; stopBtn.hidden = !(on && modo === 'claude'); }
+function busy(on){ if (on) volverTodos(); running = on; for (const id of ['run','askBtn']) document.getElementById(id).disabled = on; stopBtn.hidden = !(on && modo === 'claude'); if (typeof jPintar === 'function') jPintar(); }
 const LIVE_STATUS = {trabajando:'working', disponible:'idle'};
 const terminar = () => { busy(false); AGENTS.forEach(a => a.status = a.ceo ? 'ceo' : 'idle'); renderRoster(); };
 // Pinta en la oficina los eventos del equipo (mismo formato en los dos modos)
@@ -1072,7 +1120,7 @@ function manejar(e){
     a.bubble = {text: 'Buscando: ' + cut(e.consulta, 26), until: t + 5};
     log(`<b>${esc(a.name)}</b> busca en internet: «${esc(cut(e.consulta, 120))}»`);
   } else if (e.tipo === 'final'){
-    doneCount++; updateStats();
+    ultimoOk = true; doneCount++; updateStats();
     const meta = e.uso ? `${e.uso.llamadas} llamadas al modelo · ${e.uso.entrada.toLocaleString('es')} tokens de entrada · ${e.uso.salida.toLocaleString('es')} de salida`
                        : `${e.especialistas} especialista${e.especialistas === 1 ? '' : 's'} trabajaron en esta respuesta`;
     inf.texto = e.texto;
@@ -1097,7 +1145,7 @@ function askTeam(q){
   showAnswer(`<p class="meta"><b>Pregunta:</b> ${esc(q)}</p><p class="meta">El equipo está trabajando en tu petición. El informe aparecerá aquí en uno o dos minutos; arriba verás a quién le toca cada parte.</p>`);
   verInforme();
   log(`Nueva petición: ${esc(cut(q, 120))}`, true);
-  (modo === 'claude' ? askConClaude(q) : askServidor(q)).finally(terminar);
+  return (modo === 'claude' ? askConClaude(q) : askServidor(q)).finally(terminar);
 }
 async function askServidor(q){
   const url = `/api/tarea?q=${encodeURIComponent(q)}&sesion=${encodeURIComponent(sesion)}`;
@@ -1193,6 +1241,167 @@ async function askConClaude(q){
   } finally { liberar('nora'); ctl = null; }
 }
 stopBtn.onclick = () => ctl?.abort();
+// ---------- Jornada diaria: tareas que el equipo hace cada día ----------
+const J_SERVICIOS = ['cámaras de seguridad','control de acceso','cámaras con reflector','cámaras de entrada y de placas','intercomunicadores','NVR y almacenamiento','cámaras PoE','timbres con video','cableado de red Cat6 y Cat6A','fibra óptica','racks de red','diagnóstico de red','ocultar cables','Wi‑Fi comercial','Wi‑Fi residencial','montaje de TV','TV exterior','TV sobre chimenea','Samsung Frame TV','cine en casa','proyector y pantalla','AV para salas de juntas','señalización digital','videowalls','audio para toda la casa','teléfonos de empresa y VoIP','megafonía y PA','casa inteligente y cerraduras','IT para empresas','intercomunicador de autoservicio','Starlink','Wi‑Fi mesh'];
+const J_BASE = [
+  {t:'Virginia y Camille · Clientes nuevos', q:'Tarea diaria ({fecha}). Virginia y Camille: busquen 3 oportunidades nuevas y reales de negocio en Fulshear, Katy, Houston y alrededores (aperturas, obras nuevas, negocios que se mudan, comunidades en construcción). Para cada una: la fuente, el servicio de nuestro catálogo que encaja y cómo hacer el primer contacto por teléfono, formulario o visita (sin correos en frío).'},
+  {t:'Camille · Publicación del día', q:'Tarea diaria ({fecha}). Camille: prepara la publicación de hoy para Google Business Profile, Facebook y Nextdoor sobre el servicio «{servicio}», en inglés y en español, con un consejo útil, la llamada a pedir presupuesto por WhatsApp +1 (346) 730-3111 y el enlace a su ficha en megasoftlink.com/precios.html. Sin precios inventados.'},
+  {t:'Kenji · Mejora de la web', q:'Tarea diaria ({fecha}). Kenji: propone UNA mejora concreta para megasoftlink.com que ayude a conseguir más solicitudes de presupuesto hoy, con el código listo para pegar y en qué página y parte va.'},
+  {t:'Sofía · Atención al cliente', q:'Tarea diaria ({fecha}). Sofía: prepara la respuesta modelo de hoy, en inglés y en español, a la pregunta más frecuente sobre «{servicio}», lista para WhatsApp y para el correo a clientes que ya nos escribieron.'},
+  {t:'Alex y Nora · Prioridades del día', q:'Tarea diaria ({fecha}). Alex y Nora: definan las 3 prioridades de hoy para Mega Soft Link en ventas, web y servicio, quién se encarga de cada una y qué resultado esperamos al final del día.'},
+];
+const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+let jTareas = J_BASE, jHecho = {fecha: hoyISO(), hechas: {}}, jParar = false, jCorriendo = false;
+try { const g = JSON.parse(localStorage.getItem('msl-jornada-tareas') || 'null'); if (Array.isArray(g) && g.length) jTareas = g; } catch {}
+try { const g = JSON.parse(localStorage.getItem('msl-jornada-hecho') || 'null'); if (g && g.fecha === hoyISO()) jHecho = g; } catch {}
+const jGuardar = () => { try { localStorage.setItem('msl-jornada-hecho', JSON.stringify(jHecho)); localStorage.setItem('msl-jornada-tareas', JSON.stringify(jTareas)); } catch {} };
+function jPrompt(x){
+  const d = new Date(), dia = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+  const fecha = d.toLocaleDateString('es', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  return x.q.replaceAll('{fecha}', fecha).replaceAll('{servicio}', J_SERVICIOS[dia % J_SERVICIOS.length]);
+}
+function jPintar(actual = -1){
+  if (jHecho.fecha !== hoyISO()) jHecho = {fecha: hoyISO(), hechas: {}};
+  document.getElementById('jFecha').textContent = new Date().toLocaleDateString('es', {weekday:'long', day:'numeric', month:'short'});
+  const ol = document.getElementById('jLista'); ol.innerHTML = '';
+  jTareas.forEach((x, i) => {
+    const h = jHecho.hechas[i], li = document.createElement('li');
+    li.className = (h ? 'hecha' : '') + (i === actual ? ' actual' : '');
+    const m = document.createElement('span'); m.className = 'jm'; m.textContent = h ? '✓' : String(i + 1);
+    const tx = document.createElement('span'); tx.className = 'jt'; tx.textContent = x.t;
+    const sm = document.createElement('small'); sm.textContent = h ? 'Hecha a las ' + new Date(h).toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'}) : (i === actual ? 'Trabajando ahora…' : 'Pendiente'); tx.append(sm);
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = h ? 'Repetir' : 'Hacer'; b.disabled = running || jCorriendo;
+    b.onclick = () => jEjecutar([i]);
+    li.append(m, tx, b); ol.append(li);
+  });
+  const pend = jTareas.filter((_, i) => !jHecho.hechas[i]).length;
+  const be = document.getElementById('jEmpezar'); be.disabled = running || jCorriendo || !pend;
+  be.textContent = !pend ? 'Jornada completada' : (pend < jTareas.length ? `Seguir la jornada (${pend})` : 'Empezar la jornada');
+}
+async function jEjecutar(lista){
+  if (!live){ askTeam(''); return; }
+  if (running || jCorriendo) return;
+  jCorriendo = true; jParar = false; const est = document.getElementById('jEstado');
+  for (const [n, i] of lista.entries()){
+    if (jParar) break;
+    jPintar(i); est.textContent = `Tarea ${n + 1} de ${lista.length}: ${jTareas[i].t}`;
+    historial = []; ultimoOk = false;
+    try { await askTeam(jPrompt(jTareas[i])); } catch {}
+    if (ultimoOk){ jHecho.hechas[i] = new Date().toISOString(); jGuardar(); }
+    else { est.textContent = `«${jTareas[i].t}» no se completó. Puedes pulsar «Hacer» para repetirla.`; break; }
+  }
+  jCorriendo = false;
+  if (jTareas.every((_, i) => jHecho.hechas[i])) est.textContent = 'Jornada completada. Los informes están en «Informes anteriores».';
+  else if (jParar) est.textContent = 'Jornada detenida. Pulsa «Seguir la jornada» para continuar.';
+  jPintar();
+}
+document.getElementById('jEmpezar').onclick = () => jEjecutar(jTareas.map((_, i) => i).filter(i => !jHecho.hechas[i]));
+stopBtn.addEventListener('click', () => { jParar = true; });
+document.getElementById('jEditar').onclick = () => {
+  const ed = document.getElementById('jEdit'), btn = document.getElementById('jEditar');
+  if (!ed.hidden){ ed.hidden = true; btn.textContent = 'Editar tareas'; return; }
+  ed.innerHTML = ''; btn.textContent = 'Cerrar sin guardar';
+  const nota = document.createElement('p'); nota.className = 'jnota';
+  nota.textContent = 'Escribe a quién va cada tarea y qué tiene que hacer. {fecha} pone la fecha de hoy y {servicio} un servicio del catálogo distinto cada día. Deja el texto vacío para quitar una tarea.';
+  ed.append(nota);
+  const campos = [];
+  const add = (x = {t:'', q:''}) => {
+    const c = document.createElement('div'); c.className = 'jcampo';
+    const t = document.createElement('input'); t.value = x.t; t.placeholder = 'Quién · tarea (p. ej. Lars · Revisar diseños)'; t.maxLength = 80;
+    const q = document.createElement('textarea'); q.value = x.q; q.placeholder = 'Qué tiene que hacer y qué debe entregar'; q.maxLength = 1500;
+    c.append(t, q); ed.insertBefore(c, fila); campos.push([t, q]);
+  };
+  const fila = document.createElement('div'); fila.className = 'jrow';
+  const bA = document.createElement('button'); bA.type = 'button'; bA.textContent = 'Añadir tarea'; bA.onclick = () => add();
+  const bG = document.createElement('button'); bG.type = 'button'; bG.className = 'primary'; bG.textContent = 'Guardar';
+  const bR = document.createElement('button'); bR.type = 'button'; bR.textContent = 'Restaurar las de fábrica';
+  fila.append(bG, bA, bR); ed.append(fila);
+  jTareas.forEach(add);
+  bG.onclick = () => {
+    const nuevas = campos.map(([t, q]) => ({t: t.value.trim() || cut(q.value.trim(), 40), q: q.value.trim()})).filter(x => x.q);
+    if (!nuevas.length) return;
+    jTareas = nuevas; jHecho = {fecha: hoyISO(), hechas: {}}; jGuardar(); ed.hidden = true; btn.textContent = 'Editar tareas'; jPintar();
+  };
+  bR.onclick = () => { jTareas = J_BASE; jHecho = {fecha: hoyISO(), hechas: {}}; try { localStorage.removeItem('msl-jornada-tareas'); } catch {} jGuardar(); ed.hidden = true; btn.textContent = 'Editar tareas'; jPintar(); };
+  ed.hidden = false;
+};
+jPintar();
+
+// ---------- Catálogo de servicios en la oficina: ver y encargar tareas ----------
+const SV_BASE = 'https://www.megasoftlink.com/precios.html#';
+const SV_GRUPOS = [
+  {n:'Cámaras y seguridad', resp:'lars', s:[['security-cameras','Cámaras de seguridad'],['access-control','Control de acceso'],['floodlight-cameras','Cámaras con reflector'],['lpr-cameras','Cámaras de entrada y de placas'],['intercoms','Intercomunicadores'],['nvr-storage','NVR y almacenamiento'],['poe-cameras','Cámaras PoE'],['video-doorbells','Timbres con video']]},
+  {n:'Redes y Wi‑Fi', resp:'tomas', s:[['network-cabling','Cableado de red'],['cat6','Cableado Cat6'],['cat6a','Cableado Cat6A'],['fiber','Fibra óptica'],['ethernet','Ethernet'],['data-jacks','Tomas de datos'],['network-racks','Racks de red'],['network-troubleshooting','Diagnóstico de red'],['low-voltage','Bajo voltaje'],['cable-concealment','Ocultar cables'],['wifi-installation','Instalación de Wi‑Fi'],['commercial-wifi','Wi‑Fi comercial'],['residential-wifi','Wi‑Fi residencial']]},
+  {n:'Audio y video', resp:'kenji', s:[['tv-mounting','Montaje de TV'],['outdoor-tv','TV exterior'],['fireplace-tv','TV sobre chimenea'],['frame-tv','Samsung Frame TV'],['soundbar','Barra de sonido'],['home-theater','Cine en casa'],['projector','Proyector y pantalla'],['conference-av','AV para salas de juntas'],['digital-signage','Señalización digital'],['videowalls','Videowalls'],['whole-home-audio','Audio para toda la casa']]},
+  {n:'Teléfonos y comunicación', resp:'kenji', s:[['voip','Teléfonos de empresa y VoIP'],['paging-pa','Megafonía y PA']]},
+  {n:'Casa inteligente e IT', resp:'kenji', s:[['smart-home-locks','Casa inteligente y cerraduras'],['business-it','IT para empresas']]},
+  {n:'Autoservicio', resp:'lars', s:[['drive-thru-intercom','Intercomunicador de autoservicio']]},
+];
+const SV_TIPOS = [
+  {id:'propuesta', n:'Propuesta técnica para un cliente', quien:null, q:'{para}: prepara la propuesta técnica del servicio «{serv}» (equipos recomendados, alcance, pasos de instalación y qué hay que revisar en la evaluación en sitio). Sin precios inventados; el presupuesto va por escrito tras la evaluación.'},
+  {id:'clientes', n:'Buscar clientes para este servicio', quien:'virginia', q:'{para}: busca 3 clientes potenciales reales en Fulshear, Katy, Houston y alrededores que necesiten «{serv}», con la fuente de cada uno, por qué encaja y cómo hacer el primer contacto por teléfono, formulario o visita (sin correos en frío).'},
+  {id:'marketing', n:'Publicación de marketing', quien:'camille', q:'{para}: prepara una publicación para Google Business Profile, Facebook y Nextdoor sobre «{serv}», en inglés y español, con un consejo útil, la llamada a pedir presupuesto por WhatsApp +1 (346) 730-3111 y el enlace {url}.'},
+  {id:'respuesta', n:'Respuesta modelo para clientes', quien:'sofia', q:'{para}: escribe la respuesta modelo, en inglés y español, a las 3 preguntas más frecuentes de clientes sobre «{serv}», lista para WhatsApp y correo.'},
+  {id:'presupuesto', n:'Estructura del presupuesto escrito', quien:'amara', q:'{para}: prepara la plantilla del presupuesto escrito para «{serv}»: partidas, qué datos hay que tomar en la evaluación, garantía y condiciones. Deja los precios en blanco.'},
+  {id:'instalacion', n:'Plan de instalación y agenda', quien:'arturo', q:'{para}: prepara el plan de instalación típico de «{serv}»: duración, técnicos, materiales a llevar, lista de comprobación final y cómo agendarlo con el cliente.'},
+  {id:'web', n:'Mejorar su ficha en la web', quien:'kenji', q:'{para}: revisa la ficha de «{serv}» en {url} y propone mejoras para conseguir más solicitudes de presupuesto, con el texto y el código listos para pegar.'},
+];
+let svSel = null; const svCurso = new Map(), svHecho = new Set();
+try { JSON.parse(localStorage.getItem('msl-sv-hecho') || '[]').forEach(x => svHecho.add(x)); } catch {}
+function svPintar(){
+  const w = document.getElementById('svGrupos'); w.innerHTML = '';
+  for (const g of SV_GRUPOS){
+    const d = document.createElement('div'); d.className = 'svgr';
+    const h = document.createElement('h3'); h.textContent = g.n; const sm = document.createElement('small'); sm.textContent = g.s.length; h.append(sm);
+    const ul = document.createElement('ul');
+    for (const [a, nom] of g.s){
+      const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = nom;
+      const c = svCurso.get(a);
+      b.className = (svSel?.a === a ? 'sel ' : '') + (c ? 'curso ' : '') + (svHecho.has(a) ? 'hecho' : '');
+      if (c){ b.dataset.quien = '· ' + c; b.title = `${c} está trabajando en esto`; } else b.title = 'Encargar una tarea sobre este servicio';
+      b.onclick = () => svAbrir(g, a, nom);
+      li.append(b); ul.append(li);
+    }
+    d.append(h, ul); w.append(d);
+  }
+  const n = svCurso.size; document.getElementById('svEstado').textContent = n ? `${n} en curso ahora` : '37 servicios · toca uno para encargar una tarea';
+}
+function svAbrir(g, a, nom){
+  svSel = {g, a, nom};
+  document.getElementById('svNombre').textContent = nom;
+  const f = document.getElementById('svFicha'); f.href = SV_BASE + a;
+  const tipo = document.getElementById('svTipo'), para = document.getElementById('svPara');
+  if (!tipo.options.length) SV_TIPOS.forEach(x => tipo.add(new Option(x.n, x.id)));
+  if (!para.options.length) AGENTS.filter(x => x.id !== 'nora').forEach(x => para.add(new Option(`${x.name} · ${x.role}`, x.id)));
+  const ajustar = () => { const t = SV_TIPOS.find(x => x.id === tipo.value); para.value = t.quien || svSel.g.resp; };
+  tipo.onchange = ajustar; ajustar();
+  document.getElementById('svMsg').textContent = '';
+  document.getElementById('svPanel').hidden = false; svPintar();
+}
+function svTexto(){
+  const t = SV_TIPOS.find(x => x.id === document.getElementById('svTipo').value), quien = byId(document.getElementById('svPara').value);
+  const nota = document.getElementById('svNota').value.trim();
+  const q = t.q.replaceAll('{para}', quien.name).replaceAll('{serv}', svSel.nom).replaceAll('{url}', SV_BASE + svSel.a);
+  return {titulo: `${quien.name} · ${t.n}: ${svSel.nom}`, q: `Encargo de la oficina para ${quien.name} (${quien.role}). ${q}${nota ? ' Detalles: ' + nota : ''}`, quien};
+}
+document.getElementById('svCerrar').onclick = () => { svSel = null; document.getElementById('svPanel').hidden = true; svPintar(); };
+document.getElementById('svAhora').onclick = async () => {
+  if (!svSel) return; if (!live){ askTeam(''); return; }
+  if (running || jCorriendo){ document.getElementById('svMsg').textContent = 'El equipo está ocupado; espera a que termine o añádela a la jornada.'; return; }
+  const {q, quien} = svTexto(), a = svSel.a;
+  svCurso.set(a, quien.name); svPintar(); historial = []; ultimoOk = false;
+  document.getElementById('svMsg').textContent = `${quien.name} ya está trabajando. Sigue el avance en el Informe.`;
+  try { await askTeam(q); } catch {}
+  svCurso.delete(a); if (ultimoOk){ svHecho.add(a); try { localStorage.setItem('msl-sv-hecho', JSON.stringify([...svHecho])); } catch {} }
+  svPintar();
+};
+document.getElementById('svJornada').onclick = () => {
+  if (!svSel) return; const {titulo, q} = svTexto();
+  jTareas = [...jTareas, {t: titulo, q}]; jGuardar(); jPintar();
+  document.getElementById('svMsg').textContent = 'Añadida a la jornada diaria: el equipo la hará cada día al empezar la jornada.';
+};
+svPintar();
+
 // Controles de zoom y vista
 document.getElementById('zIn').onclick = () => zoomEn(Z * 1.4);
 document.getElementById('zOut').onclick = () => { if (sigue && Z / 1.4 < 1.6) salirVista(); else zoomEn(Z / 1.4); };
