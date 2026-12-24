@@ -126,6 +126,17 @@ nav.links a:hover::after{transform:scaleX(1)}
 @keyframes blink{50%{opacity:.3}}
 @media (max-width:520px){.chip{font-size:.64rem}.chip.c2{right:0}.chip.c1{left:0}}
 
+/* Catálogo completo de servicios */
+.cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.cat-g{color:var(--day-muted);background:var(--day-2);border:1px solid var(--day-line);border-radius:18px;padding:1.4rem;display:grid;gap:.8rem;align-content:start}
+.cat-g h3{margin:0;color:var(--day-ink);display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:1.05rem}
+.cat-g h3 small{font:600 .7rem/1 var(--f-mono);color:var(--link-deep);background:#dff8ec;border-radius:999px;padding:.3rem .55rem}
+.cat-g ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.45rem}
+.cat-g a{display:inline-block;padding:.42rem .75rem;border:1px solid var(--day-line);border-radius:999px;color:var(--day-ink);text-decoration:none;font-size:.88rem;background:#fff;transition:border-color .2s,color .2s,transform .2s}
+.cat-g a:hover,.cat-g a:focus-visible{border-color:var(--link-deep);color:var(--link-deep);transform:translateY(-1px)}
+.cat-cta{margin-top:1.8rem;text-align:center}
+@media (max-width:960px){.cat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.cat{grid-template-columns:minmax(0,1fr)}}
 /* Banda de servicios en movimiento */
 .marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--night-2)}
 .marquee .track{display:flex;gap:2.5rem;width:max-content;padding-block:1rem;animation:slide 32s linear infinite}
@@ -403,6 +414,86 @@ footer b{color:var(--ink)}
   </div>
 </section>
 
+<section class="band light white" id="catalog">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow" data-i18n="catEy">Full service list · Fulshear, Katy, Houston and nearby</p>
+      <h2 data-i18n="catTitle">Everything we install in your area</h2>
+      <p class="lead" data-i18n="catLead">Tap a service to see its details and prices. Every project is quoted in writing after the assessment.</p>
+    </div>
+    <div class="cat">
+      <div class="cat-g rv">
+        <h3><span data-i18n="cg1">Cameras and security</span> <small>8</small></h3>
+        <ul>
+          <li><a href="https://www.megasoftlink.com/precios.html#security-cameras" target="_blank" rel="noopener" data-i18n="c_security_cameras">Security cameras</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#access-control" target="_blank" rel="noopener" data-i18n="c_access_control">Access control</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#floodlight-cameras" target="_blank" rel="noopener" data-i18n="c_floodlight_cameras">Floodlight cameras</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#lpr-cameras" target="_blank" rel="noopener" data-i18n="c_lpr_cameras">Entry and license plate cameras</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#intercoms" target="_blank" rel="noopener" data-i18n="c_intercoms">Intercoms</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#nvr-storage" target="_blank" rel="noopener" data-i18n="c_nvr_storage">NVR and storage</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#poe-cameras" target="_blank" rel="noopener" data-i18n="c_poe_cameras">PoE cameras</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#video-doorbells" target="_blank" rel="noopener" data-i18n="c_video_doorbells">Video doorbells</a></li>
+        </ul>
+      </div>
+      <div class="cat-g rv">
+        <h3><span data-i18n="cg2">Networks and Wi‑Fi</span> <small>13</small></h3>
+        <ul>
+          <li><a href="https://www.megasoftlink.com/precios.html#network-cabling" target="_blank" rel="noopener" data-i18n="c_network_cabling">Network cabling</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#cat6" target="_blank" rel="noopener" data-i18n="c_cat6">Cat6 cabling</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#cat6a" target="_blank" rel="noopener" data-i18n="c_cat6a">Cat6A cabling</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#fiber" target="_blank" rel="noopener" data-i18n="c_fiber">Fiber optic cabling</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#ethernet" target="_blank" rel="noopener" data-i18n="c_ethernet">Ethernet</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#data-jacks" target="_blank" rel="noopener" data-i18n="c_data_jacks">Data jacks</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#network-racks" target="_blank" rel="noopener" data-i18n="c_network_racks">Network racks</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#network-troubleshooting" target="_blank" rel="noopener" data-i18n="c_network_troubleshooting">Troubleshooting</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#low-voltage" target="_blank" rel="noopener" data-i18n="c_low_voltage">Low voltage</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#cable-concealment" target="_blank" rel="noopener" data-i18n="c_cable_concealment">Cable concealment</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#wifi-installation" target="_blank" rel="noopener" data-i18n="c_wifi_installation">Wi‑Fi installation</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#commercial-wifi" target="_blank" rel="noopener" data-i18n="c_commercial_wifi">Commercial Wi‑Fi</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#residential-wifi" target="_blank" rel="noopener" data-i18n="c_residential_wifi">Residential Wi‑Fi</a></li>
+        </ul>
+      </div>
+      <div class="cat-g rv">
+        <h3><span data-i18n="cg3">Audio and video</span> <small>11</small></h3>
+        <ul>
+          <li><a href="https://www.megasoftlink.com/precios.html#tv-mounting" target="_blank" rel="noopener" data-i18n="c_tv_mounting">TV mounting</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#outdoor-tv" target="_blank" rel="noopener" data-i18n="c_outdoor_tv">Outdoor TV</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#fireplace-tv" target="_blank" rel="noopener" data-i18n="c_fireplace_tv">Fireplace TV</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#frame-tv" target="_blank" rel="noopener" data-i18n="c_frame_tv">Samsung Frame TV</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#soundbar" target="_blank" rel="noopener" data-i18n="c_soundbar">Soundbar mounting</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#home-theater" target="_blank" rel="noopener" data-i18n="c_home_theater">Home theater</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#projector" target="_blank" rel="noopener" data-i18n="c_projector">Projector and screen</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#conference-av" target="_blank" rel="noopener" data-i18n="c_conference_av">Conference room AV</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#digital-signage" target="_blank" rel="noopener" data-i18n="c_digital_signage">Digital signage</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#videowalls" target="_blank" rel="noopener" data-i18n="c_videowalls">Videowalls</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#whole-home-audio" target="_blank" rel="noopener" data-i18n="c_whole_home_audio">Whole‑home audio</a></li>
+        </ul>
+      </div>
+      <div class="cat-g rv">
+        <h3><span data-i18n="cg4">Phones and communication</span> <small>2</small></h3>
+        <ul>
+          <li><a href="https://www.megasoftlink.com/precios.html#voip" target="_blank" rel="noopener" data-i18n="c_voip">Business phones and VoIP</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#paging-pa" target="_blank" rel="noopener" data-i18n="c_paging_pa">Paging and PA</a></li>
+        </ul>
+      </div>
+      <div class="cat-g rv">
+        <h3><span data-i18n="cg5">Smart home and IT</span> <small>2</small></h3>
+        <ul>
+          <li><a href="https://www.megasoftlink.com/precios.html#smart-home-locks" target="_blank" rel="noopener" data-i18n="c_smart_home_locks">Smart home and locks</a></li>
+          <li><a href="https://www.megasoftlink.com/precios.html#business-it" target="_blank" rel="noopener" data-i18n="c_business_it">Business IT</a></li>
+        </ul>
+      </div>
+      <div class="cat-g rv">
+        <h3><span data-i18n="cg6">Self‑service</span> <small>1</small></h3>
+        <ul>
+          <li><a href="https://www.megasoftlink.com/precios.html#drive-thru-intercom" target="_blank" rel="noopener" data-i18n="c_drive_thru_intercom">Self‑service intercom</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="cat-cta rv"><a class="btn go" href="#contact" data-i18n="catCta">Don’t see what you need? Get a quote</a></p>
+  </div>
+</section>
+
 <section class="band cams" id="cameras">
   <div class="wrap">
     <figure class="nvr rv" aria-label="Example of a 4-camera recorder view on a TV">
@@ -584,6 +675,10 @@ footer b{color:var(--ink)}
           <label class="qz-card"><input type="checkbox" name="serv" value="Starlink"><span><b>Starlink</b><small data-i18n="o2s">Roof or pole install</small></span></label>
           <label class="qz-card"><input type="checkbox" name="serv" value="Mesh Wi‑Fi"><span><b>Wi‑Fi mesh</b><small data-i18n="o3s">House and backyard</small></span></label>
           <label class="qz-card"><input type="checkbox" name="serv" value="Smart home"><span><b data-i18n="o4">Smart home</b><small data-i18n="o4s">Locks, thermostats</small></span></label>
+          <label class="qz-card"><input type="checkbox" name="serv" value="Network cabling"><span><b data-i18n="o6">Network cabling</b><small data-i18n="o6s">Cat6, Cat6A, fiber, racks</small></span></label>
+          <label class="qz-card"><input type="checkbox" name="serv" value="TV / audio / video"><span><b data-i18n="o7">TV, audio &amp; video</b><small data-i18n="o7s">TV mounting, home theater, AV</small></span></label>
+          <label class="qz-card"><input type="checkbox" name="serv" value="Phones / VoIP"><span><b data-i18n="o8">Phones &amp; VoIP</b><small data-i18n="o8s">Business phones, paging</small></span></label>
+          <label class="qz-card"><input type="checkbox" name="serv" value="Business IT"><span><b data-i18n="o9">Business IT</b><small data-i18n="o9s">Support for your office</small></span></label>
           <label class="qz-card"><input type="checkbox" name="serv" value="Website / app"><span><b data-i18n="o5">Website / app</b><small data-i18n="o5s">Video call, anywhere in the US</small></span></label>
         </div>
       </fieldset>
@@ -762,6 +857,53 @@ footer b{color:var(--ink)}
 
   // ---------- Inglés / español ----------
   const ES = {
+    catEy:'Lista completa de servicios · Fulshear, Katy, Houston y alrededores',
+    catTitle:'Todo lo que instalamos en tu zona',
+    catLead:'Toca un servicio para ver sus detalles y precios. Cada proyecto se presupuesta por escrito después de la evaluación.',
+    catCta:'¿No ves lo que buscas? Pide presupuesto',
+    cg1:'Cámaras y seguridad',
+    c_security_cameras:'Cámaras de seguridad',
+    c_access_control:'Control de acceso',
+    c_floodlight_cameras:'Cámaras con reflector',
+    c_lpr_cameras:'Cámaras de entrada y de placas',
+    c_intercoms:'Intercomunicadores',
+    c_nvr_storage:'NVR y almacenamiento',
+    c_poe_cameras:'Cámaras PoE',
+    c_video_doorbells:'Timbres con video',
+    cg2:'Redes y Wi‑Fi',
+    c_network_cabling:'Cableado de red',
+    c_cat6:'Cableado Cat6',
+    c_cat6a:'Cableado Cat6A',
+    c_fiber:'Fibra óptica',
+    c_ethernet:'Ethernet',
+    c_data_jacks:'Tomas de datos',
+    c_network_racks:'Racks de red',
+    c_network_troubleshooting:'Diagnóstico de red',
+    c_low_voltage:'Bajo voltaje',
+    c_cable_concealment:'Ocultar cables',
+    c_wifi_installation:'Instalación de Wi‑Fi',
+    c_commercial_wifi:'Wi‑Fi comercial',
+    c_residential_wifi:'Wi‑Fi residencial',
+    cg3:'Audio y video',
+    c_tv_mounting:'Montaje de TV',
+    c_outdoor_tv:'TV exterior',
+    c_fireplace_tv:'TV sobre chimenea',
+    c_frame_tv:'Samsung Frame TV',
+    c_soundbar:'Montaje de barra de sonido',
+    c_home_theater:'Cine en casa',
+    c_projector:'Proyector y pantalla',
+    c_conference_av:'AV para salas de juntas',
+    c_digital_signage:'Señalización digital',
+    c_videowalls:'Videowalls',
+    c_whole_home_audio:'Audio para toda la casa',
+    cg4:'Teléfonos y comunicación',
+    c_voip:'Teléfonos de empresa y VoIP',
+    c_paging_pa:'Megafonía y PA',
+    cg5:'Casa inteligente e IT',
+    c_smart_home_locks:'Casa inteligente y cerraduras',
+    c_business_it:'IT para empresas',
+    cg6:'Autoservicio',
+    c_drive_thru_intercom:'Intercomunicador de autoservicio',
     nav1:'Servicios', navCam:'Cámaras', nav2:'Cómo trabajamos', nav4:'Soporte', cta:'Pide presupuesto',
     heroEyebrow:'Fulshear · Katy · Houston, Texas', heroTitle:'Míralo todo. <em>Siempre conectado.</em>',
     heroLead:'Cámaras de seguridad, Starlink y Wi‑Fi para casas y negocios, diseñados para tu espacio e instalados por técnicos certificados. Míralo todo en tu TV o en el teléfono, sin cuotas mensuales de nube.',
@@ -799,7 +941,7 @@ footer b{color:var(--ink)}
     fMsgPh:'Ejemplo: casa con patio, 4 cámaras y Wi‑Fi en el garaje', fSend:'Enviar por WhatsApp',
     fNote:'Te respondemos con una propuesta por escrito. Solo usamos tus datos para responderte.',
     qzTitle:'Pide tu presupuesto en 4 pasos', qz1:'¿Qué necesitas?', qz2:'¿Dónde es?', qz3:'¿Para cuándo lo necesitas?', qz4:'¿Cómo te contactamos?',
-    o1s:'Kits de 4 u 8, PTZ', o2s:'En techo o poste', o3s:'Casa y patio', o4s:'Cerraduras, termostatos', o5s:'Videollamada, en todo EE. UU.',
+    o1s:'Kits de 4 u 8, PTZ', o2s:'En techo o poste', o3s:'Casa y patio', o4s:'Cerraduras, termostatos', o5s:'Videollamada, en todo EE. UU.', o6:'Cableado de red', o6s:'Cat6, Cat6A, fibra, racks', o7:'TV, audio y video', o7s:'Montaje de TV, cine en casa, AV', o8:'Teléfonos y VoIP', o8s:'Teléfonos de empresa, megafonía', o9:'IT para empresas', o9s:'Soporte para tu oficina',
     pl1:'Casa', pl2:'Negocio o tienda', pl3:'Almacén', pl4:'Edificio o HOA', pl5:'Rancho o zona rural',
     w1:'Lo antes posible', w2:'Este mes', w3:'Solo estoy comparando', fPhone:'Teléfono (opcional)', back:'Atrás', next:'Continuar', fMail:'Enviar por correo',
     ftTag:'Cámaras, Starlink, Wi‑Fi, casas inteligentes y software.', ftTm:'Reolink y Starlink son marcas de sus respectivos dueños. Cada proyecto se presupuesta por escrito.',
@@ -826,7 +968,7 @@ footer b{color:var(--ink)}
   const form = document.getElementById('quote'), out = document.getElementById('q-out');
   const qsteps = [...form.querySelectorAll('.qz-step')], back = document.getElementById('qz-back'), next = document.getElementById('qz-next');
   const wa = document.getElementById('qz-wa'), mail = document.getElementById('qz-mail');
-  const ES2 = {'Security cameras':'Cámaras de seguridad','Smart home':'Casa inteligente','Website / app':'Web / app','Home':'Casa','Business / shop':'Negocio o tienda','Warehouse':'Almacén','Building / HOA':'Edificio o HOA','Ranch / rural':'Rancho o zona rural','As soon as possible':'Lo antes posible','This month':'Este mes','Just comparing options':'Solo estoy comparando','Other':'Otra'};
+  const ES2 = {'Security cameras':'Cámaras de seguridad','Network cabling':'Cableado de red','TV / audio / video':'TV, audio y video','Phones / VoIP':'Teléfonos y VoIP','Business IT':'IT para empresas','Smart home':'Casa inteligente','Website / app':'Web / app','Home':'Casa','Business / shop':'Negocio o tienda','Warehouse':'Almacén','Building / HOA':'Edificio o HOA','Ranch / rural':'Rancho o zona rural','As soon as possible':'Lo antes posible','This month':'Este mes','Just comparing options':'Solo estoy comparando','Other':'Otra'};
   const tr = v => lang === 'es' ? (ES2[v] || v) : v;
   let step = 1;
   const val = () => ({

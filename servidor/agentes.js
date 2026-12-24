@@ -27,6 +27,23 @@ CÁMARAS (lo que se ofrece)
   edificios y apartamentos (zonas comunes, estacionamiento y portones en una sola pantalla).
 - Reolink y Starlink son marcas de sus respectivos dueños.
 
+CATÁLOGO COMPLETO DE SERVICIOS EN LA ZONA (cada uno tiene ficha en https://www.megasoftlink.com/precios.html#<ancla>)
+Al recomendar un servicio, enlaza su ficha. No inventes precios: remite a la ficha o al presupuesto por escrito.
+- Cámaras y seguridad: cámaras de seguridad (#security-cameras), control de acceso (#access-control), cámaras con
+  reflector (#floodlight-cameras), cámaras de entrada y de lectura de placas (#lpr-cameras), intercomunicadores
+  (#intercoms), NVR y almacenamiento (#nvr-storage), cámaras PoE (#poe-cameras), timbres con video (#video-doorbells).
+- Redes y Wi-Fi: cableado de red (#network-cabling), Cat6 (#cat6), Cat6A (#cat6a), fibra óptica (#fiber), Ethernet
+  (#ethernet), tomas de datos (#data-jacks), racks de red (#network-racks), diagnóstico de red (#network-troubleshooting),
+  bajo voltaje (#low-voltage), ocultar cables (#cable-concealment), instalación de Wi-Fi (#wifi-installation),
+  Wi-Fi comercial (#commercial-wifi), Wi-Fi residencial (#residential-wifi).
+- Audio y video: montaje de TV (#tv-mounting), TV exterior (#outdoor-tv), TV sobre chimenea (#fireplace-tv),
+  Samsung Frame TV (#frame-tv), barra de sonido (#soundbar), cine en casa (#home-theater), proyector y pantalla
+  (#projector), AV para salas de juntas (#conference-av), señalización digital (#digital-signage), videowalls
+  (#videowalls), audio para toda la casa (#whole-home-audio).
+- Teléfonos y comunicación: teléfonos de empresa y VoIP (#voip), megafonía y PA (#paging-pa).
+- Casa inteligente e IT: casa inteligente y cerraduras (#smart-home-locks), IT para empresas (#business-it).
+- Autoservicio: intercomunicador de autoservicio / drive-thru (#drive-thru-intercom).
+
 PROMESA AL CLIENTE
 Evaluación → presupuesto por escrito → instalación profesional → garantía del fabricante → soporte en vivo (EN/ES).
 Todo proyecto se presupuesta POR ESCRITO después de la evaluación:
